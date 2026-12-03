@@ -8054,12 +8054,7 @@ RelationToMeShort = {
 			host ?= scope:second
 			scope:second = { is_female = yes }
 			liege ?= scope:second
-			scope:second = {
-				OR = {
-					government_has_flag = government_is_landless_adventurer
-					government_has_flag = government_is_merchant
-				}
-			}
+			scope:second = { government_has_flag = government_is_landless_adventurer }
 		}
 	}
 
@@ -8069,12 +8064,27 @@ RelationToMeShort = {
 			host ?= scope:second
 			scope:second = { is_male = yes }
 			liege ?= scope:second
-			scope:second = {
-				OR = {
-					government_has_flag = government_is_landless_adventurer
-					government_has_flag = government_is_merchant
-				}
-			}
+			scope:second = { government_has_flag = government_is_landless_adventurer }
+		}
+	}
+
+	text = {
+		localization_key = mistress
+		trigger = {
+			host ?= scope:second
+			scope:second = { is_female = yes }
+			liege ?= scope:second
+			scope:second = { government_has_flag = government_is_merchant }
+		}
+	}
+
+	text = {
+		localization_key = master
+		trigger = {
+			host ?= scope:second
+			scope:second = { is_male = yes }
+			liege ?= scope:second
+			scope:second = { government_has_flag = government_is_merchant }
 		}
 	}
 
@@ -9338,11 +9348,36 @@ RelationToMeAddress = {
 	}
 
 	text = {
+		trigger = {
+			government_has_flag = government_is_merchant
+			scope:second.liege ?= root
+		}
+		localization_key = form_of_address_my_mistressmaster
+	}
+
+	text = {
+		trigger = {
+			is_female = yes
+			government_has_flag = government_is_landless_adventurer
+			scope:second.liege ?= root
+		}
+		localization_key = relation_my_leader_female
+	}
+
+	text = {
+		trigger = {
+			is_male = yes
+			government_has_flag = government_is_landless_adventurer
+			scope:second.liege ?= root
+		}
+		localization_key = relation_my_leader_male
+	}
+
+	text = {
 		localization_key = relation_my_liege
 		trigger = {
-			scope:second = {
-				liege ?= root
-			}
+			is_landed = yes
+			scope:second.liege ?= root
 		}
 	}
 

@@ -1,5 +1,5 @@
 ﻿l_polish:
- merchant_name_001: "Kompania rodu o nazwie [new_merchant.GetHouse.GetBaseNameNoTooltip]"
+ merchant_name_001: "Kompania rodu [new_merchant.GetHouse.GetBaseNameNoTooltip]"
  # MERCHANT GOVERNMENT
  merchant_government: "Rząd kupiecki"
  merchant_government_with_icon: "@government_type_merchant! $merchant_government$"
@@ -38,9 +38,9 @@
  create_republic_title_effect_tt: "Otrzymuje [title|El] [republican|El] o [Concept('title_tier', 'poziomie')|E] [Concept('duchy', 'księstwa')|E]"
  # DOMICILE ARTIFACTS
  create_library_artifact: "Zyskujesz [domicile_artifact|El]: #V książkę#!"
- create_curio_artifact: "Zyskujesz [domicile_artifact|El]: #V cudo#!"
+ create_curio_artifact: "Zyskujesz [domicile_artifact|El]: #V unikat#!"
  create_creature_artifact: "Zyskujesz [domicile_artifact|El]: #V stworzenie#!"
- create_curio_or_book_artifact: "Zyskujesz [domicile_artifact|El]: #V cudo#! lub #V książkę#!"
+ create_curio_or_book_artifact: "Zyskujesz [domicile_artifact|El]: #V unikat#! lub #V książkę#!"
  msg_client_lost_title: "Klient utracony"
  msg_client_lost_desc: "[merchant.GetUINameNotMe] jest teraz [Concept('client', 'klientem')|E] osoby znanej jako [new_suzerain.GetUINameNotMe]"
  msg_patron_changed_title: "Zmiana patrona"
@@ -91,7 +91,7 @@
  caravaneer_passive_xp_title: "Doświadczenie ze szlaku handlowego"
  artisan_inspiration_xp_title: "Sfinansowano inspirację"
  generated_merchant_house_name: "[merchant_scope.GetCurrentLocation.GetBaronyNameExplicitlyNoTooltip]"
- every_merchant_house_in_market_custom: "Każdy [house|El] [Concept('merchant', 'kupiecki')|E] aktywny na [Concept('market', 'rynku')|E]"
+ every_merchant_house_in_market_custom: "Każdy inny [merchant|El] aktywny na [Concept('market', 'rynku')|E]"
  RELATED_ACTIONS_TRADE: "Powiązane działania"
  msg_commission_merchant_route_invalidated.t: "Koniec zlecenia handlowego"
  msg_commission_merchant_route_invalidated.desc: "Twoje [commission|El] otrzymane od osoby znanej jako [trade_route_owner.GetShortUINameNotMe] dobiegło końca."
@@ -106,7 +106,7 @@
  msg_trade_route_maturity_gained.desc_multiple: "Kilka twoich [Concept('profit_routes', 'szlaków komercyjnych')|E] zyskało [modifier|El] „[GetModifier('gdp_trade_route_maturity_modifier').GetNameWithTooltip]”"
  gdp_trade_route_maturity_modifier: "Umocniony szlak"
  fleeing_republic_merchant_created_message_eradicate_tt: "Osoba znana jako [new_merchant.GetShortUINameNotMe], okrzyknięta wrogiem publicznym, zrezygnowała z życia politycznego republiki, by uciec przed prześladowaniem, i obecnie żyje skromnie jako kupiec."
- creature_story_cycle_death: "Stworzenie w menażerii nie żyje"
+ creature_story_cycle_death: "Stworzenie menażeryjne nie żyje"
  company_in_debt_title: "Kompania zadłużona"
  company_in_debt_direction_title: "Zmiana wartości kompanii"
  trade_category_luxury_items_trade_route_trigger: "Musisz mieć [Concept('trade_route', 'szlak handlowy')|E], który obejmuje następującą [Concept('trade_category', 'kategorię handlu')|E]: [GetTradeGoodCategory('trade_category_luxury_items').GetName|l]"
@@ -161,5 +161,5 @@
  action_demand_repayment_combined_label: "[debtor.GetShortUINameNotMeNoTooltip], [gold_i] [loan.MakeScope.Var('amount_owed').GetValue|V0]"
  action_demand_repayment_combined_group_name: "$action_demand_repayment$"
  action_demand_repayment_combined_group_description: "Możesz zażądać spłaty długu w [gold_i|E] [Concept('gold', 'złocie')|E] od wielu dłużników\n\n$loan_inheritance_hint$\n\n$loan_repayment_help$"
- action_demand_repayment_combined_unimportant: "@alert_icon! #alert_trial Żaden z tych dłużników nie ma obecnie środków na spłatę swoich [Concept('loans', 'pożyczek')|E]#!"
+ action_demand_repayment_combined_unimportant: "@alert_icon! #alert_trial Żadnego z tych dłużników nie stać obecnie na spłatę [Concept('loans', 'pożyczek')|E]#!"
  action_demand_repayment_unimportant: "@alert_icon! #alert_trial [debtor.GetShortUINameNotMe] nie ma środków na spłatę tej [Concept('loan', 'pożyczki')|E]#! #weak ([gold_i|E] [debtor.GetGold|0N]/[loan.MakeScope.Var('amount_owed').GetValue|V0])#!"

@@ -31,6 +31,11 @@ saint_0001 = {
 			province:5965 = {
 				set_variable = hide_location_for_saint
 			}
+			set_dead_character_variable = {
+				name = no_corpse_left
+				value = yes
+				years = 1
+			}
 			pam_canonize_saint_effect = {	
 				CANONIZER = root
 				CANDIDATE = root
@@ -67,12 +72,6 @@ saint_0001 = {
 				title:c_jerusalem.holder.faith = {
 					add_saint = { character = character:saint_0001 }
 				}
-			}
-			title:c_jerusalem.holder = {
-				consume_saint_relic_charge = character:saint_0001
-				consume_saint_relic_charge = character:saint_0001
-				consume_saint_relic_charge = character:saint_0001
-				consume_saint_relic_charge = character:saint_0001 #Assumption of Mary, avoid some random blasphemy against our beloved mother
 			}
 			if = {
 				limit = {
@@ -216,7 +215,7 @@ saint_0005 = {
 	200.1.1 = {
 		birth = yes
 	}
-	258.1.1 = {
+	258.9.14 = {
 		death = yes
 		effect_even_if_dead = {
 			pam_canonize_saint_effect = {	
@@ -561,7 +560,7 @@ saint_0014 = {
 saint_0015 = {
 	name = "Anthony_regnal" # Anthony the Great - Has an order in game already (etipoia)
 	rite = "roman_rite"
-	culture = "egyptian" # Coptic
+	culture = "remenkimi" # Coptic
 	trait = diligent
 	trait = temperate
 	trait = education_learning_3

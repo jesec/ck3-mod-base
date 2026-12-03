@@ -149,6 +149,7 @@ try_set_up_new_gg_leader_effect = {
 						situation_participant_group:guelph_member = {
 							any_situation_group_participant = { 
 								count >= 1
+								is_landed = yes
 								NOT = { 
 									any_held_title = { this = title:k_papal_state }
 								}
@@ -160,6 +161,7 @@ try_set_up_new_gg_leader_effect = {
 					situation_participant_group:guelph_member = {
 						ordered_situation_group_participant = {
 							limit = { 
+								is_landed = yes
 								NOT = { 
 									any_held_title = { this = title:k_papal_state }
 								}
@@ -204,13 +206,17 @@ try_set_up_new_gg_leader_effect = {
 				limit = {
 					situation:guelph_ghibelline = {
 						situation_participant_group:ghibelline_member = {
-							any_situation_group_participant = { count >= 1 }
+							any_situation_group_participant = {
+								count >= 1
+								is_landed = yes
+							}
 						}
 					}
 				}
 				situation:guelph_ghibelline = {
 					situation_participant_group:ghibelline_member = {
 						ordered_situation_group_participant = {
+							limit = { is_landed = yes }
 							order_by = primary_title.tier
 							set_variable = ghibelline_leader
 							save_scope_as = new_gg_leader

@@ -378,6 +378,8 @@
 					primary_title = title:e_hre
 				}
 			}
+			#It is time... for Kaiser to turn draconic
+			#Should we set up the league?
 			random_list = {
 				50 = {
 					trigger = {
@@ -599,14 +601,9 @@
 		if = {
 			limit = {
 				gg_phase_is_pre_gg_trigger = no
-				NOT = {
-					any_situation_participant = { has_variable = guelph_leader }
-				}
-				situation_participant_group:guelph_member = {
-					any_situation_group_participant = {
-						NOT = {
-							any_held_title = { this = title:k_papal_state }
-						}
+				situation_participant_group:guelph_leader = {
+					NOT = {
+						any_situation_group_participant = { count >= 1 }
 					}
 				}
 			}
@@ -617,6 +614,7 @@
 			situation_participant_group:guelph_member = {
 				ordered_situation_group_participant = {
 					limit = {
+						is_landed = yes
 						NOT = {
 							any_held_title = { this = title:k_papal_state }
 						}
@@ -630,11 +628,10 @@
 		if = {
 			limit = {
 				gg_phase_is_pre_gg_trigger = no
-				NOT = {
-					any_situation_participant = { has_variable = ghibelline_leader }
-				}
-				situation_participant_group:ghibelline_member = {
-					any_situation_group_participant = { count >= 1 }
+				situation_participant_group:ghibelline_leader = {
+					NOT = {
+						any_situation_group_participant = { count >= 1 }
+					}
 				}
 			}
 			every_ruler = {
@@ -643,6 +640,7 @@
 			}
 			situation_participant_group:ghibelline_member = {
 				ordered_situation_group_participant = {
+					limit = { is_landed = yes }
 					order_by = primary_title.tier
 					set_variable = ghibelline_leader
 					recalculate_participant_group = situation:guelph_ghibelline

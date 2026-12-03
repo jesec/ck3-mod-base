@@ -13,28 +13,31 @@ ep3_story_cycle_restoring_rome = {
 		}
 	}
 
-	# We only pass on the story if the title heir is the Player
+	# Goes to whoever inherits the empire. If that isn't a player, the maintenance group below ends it the next day
 	on_owner_death = {
 		if = {
 			limit = {
 				story_owner = { has_title = title:h_roman_empire }
-				title:h_roman_empire.current_heir = { is_ai = no }
+				exists = title:h_roman_empire.current_heir
 			}
 			make_story_owner = title:h_roman_empire.current_heir
+			set_variable = roman_restoration_passed_on
 		}
 		else_if = {
 			limit = {
 				story_owner = { has_title = title:h_eastern_roman_empire }
-				title:h_eastern_roman_empire.current_heir = { is_ai = no }
+				exists = title:h_eastern_roman_empire.current_heir
 			}
 			make_story_owner = title:h_eastern_roman_empire.current_heir
+			set_variable = roman_restoration_passed_on
 		}
 		else_if = {
 			limit = {
 				story_owner = { has_title = title:e_byzantium }
-				title:e_byzantium.current_heir = { is_ai = no }
+				exists = title:e_byzantium.current_heir
 			}
 			make_story_owner = title:e_byzantium.current_heir
+			set_variable = roman_restoration_passed_on
 		}
 	}
 
@@ -65,16 +68,32 @@ ep3_story_cycle_restoring_rome = {
 	effect_group = {
 		days = 1
 		trigger = {
-			story_owner = { is_landed = no }
+			OR = {
+				story_owner = { is_landed = no }
+				has_variable = roman_restoration_passed_on
+			}
 		}
-		triggered_effect = {
-			trigger = { always = yes }
-			effect = {
-				#You became a landless adventurer with different lifestyles! Ending story prematurely.
-				story_owner = { save_scope_as = story_owner }
-				debug_log = "Roman Restoration invalidated"
-				debug_log_scopes = yes
-				end_story = yes
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					story_owner = {
+						is_landed = yes
+						is_ai = no
+					}
+				}
+				effect = {
+					remove_variable = roman_restoration_passed_on
+				}
+			}
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = {
+					#You went landless, or the empire went to an AI heir. Ending story prematurely.
+					story_owner = { save_scope_as = story_owner }
+					debug_log = "Roman Restoration invalidated"
+					debug_log_scopes = yes
+					end_story = yes
+				}
 			}
 		}
 	}

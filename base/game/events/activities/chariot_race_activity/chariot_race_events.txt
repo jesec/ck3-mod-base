@@ -2318,10 +2318,7 @@ chariot_race.0200 = {
 					}
 					add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_gain }
 					capital_county = {
-						add_county_modifier = {
-							modifier = emperor_chariot_race_speech_neutral_county_modifier
-							years = 10
-						}
+						add_popular_opinion = 10
 					}
 				}
 			}
@@ -3172,7 +3169,7 @@ chariot_race.0201 = {
 					root.house.house_head = {
 						NOR = {
 							this = root
-							this = scope:honorary_guest
+							scope:honorary_guest ?= this
 							this = scope:host
 						}
 					}
@@ -3213,7 +3210,7 @@ chariot_race.0201 = {
 					exists = root.primary_heir
 					root.primary_heir = {
 						NOR = {
-							this = scope:honorary_guest
+							scope:honorary_guest ?= this
 							this = scope:host
 						}
 					}
@@ -3260,7 +3257,7 @@ chariot_race.0201 = {
 					root.house.house_head = {
 						NOR = {
 							this = root
-							this = scope:honorary_guest
+							scope:honorary_guest ?= this
 							this = scope:host
 						}
 					}
@@ -3301,7 +3298,7 @@ chariot_race.0201 = {
 					exists = root.primary_heir
 					root.primary_heir = {
 						NOR = {
-							this = scope:honorary_guest
+							scope:honorary_guest ?= this
 							this = scope:host
 						}
 					}
@@ -3376,7 +3373,7 @@ chariot_race.0201 = {
 					exists = root.primary_heir
 					root.primary_heir = {
 						NOR = {
-							this = scope:honorary_guest
+							scope:honorary_guest ?= this
 							this = scope:host
 						}
 					}

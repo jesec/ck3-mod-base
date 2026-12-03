@@ -302,6 +302,21 @@
 					}
 				}
 
+				court_position_footer_vbox = {
+					name = "court_chronicler"
+					visible = "[And( GetVariableSystem.Exists( 'realm' ), CourtPositionType.IsShown( GetPlayer ) )]"
+
+					blockoverride "court_position_type"
+					{
+						datacontext = "[GetCourtPositionType( 'chronicler_court_position' )]"
+					}
+
+					blockoverride "appoint_onclick"
+					{
+						onclick = "[ShowAppointCourtPositionIfNoEmployee( GetPlayer.GetID, 'chronicler_court_position' )]"
+					}
+				}
+
 				scrollbox = {
 					name = "distant_legends_scrollbox"
 					visible = "[GetVariableSystem.Exists( 'distant' )]"

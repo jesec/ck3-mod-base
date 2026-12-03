@@ -166,7 +166,6 @@ merchant_company_upgrade_cost_tier_1_value = {
 		limit = { has_stock_registers_perk_trigger = yes }
 		multiply = 0.9
 	}
-	multiply = gdp_company_contractors_lodge_cost_mult_value
 }
 merchant_company_upgrade_cost_tier_2_value = {
 	value = 50
@@ -174,7 +173,6 @@ merchant_company_upgrade_cost_tier_2_value = {
 		limit = { has_stock_registers_perk_trigger = yes }
 		multiply = 0.9
 	}
-	multiply = gdp_company_contractors_lodge_cost_mult_value
 }
 merchant_company_upgrade_cost_tier_3_value = {
 	value = 110
@@ -182,7 +180,6 @@ merchant_company_upgrade_cost_tier_3_value = {
 		limit = { has_stock_registers_perk_trigger = yes }
 		multiply = 0.9
 	}
-	multiply = gdp_company_contractors_lodge_cost_mult_value
 }
 merchant_company_upgrade_cost_tier_4_value = {
 	value = 200
@@ -190,7 +187,6 @@ merchant_company_upgrade_cost_tier_4_value = {
 		limit = { has_stock_registers_perk_trigger = yes }
 		multiply = 0.9
 	}
-	multiply = gdp_company_contractors_lodge_cost_mult_value
 }
 merchant_company_upgrade_cost_tier_5_value = {
 	value = 320
@@ -198,7 +194,6 @@ merchant_company_upgrade_cost_tier_5_value = {
 		limit = { has_stock_registers_perk_trigger = yes }
 		multiply = 0.9
 	}
-	multiply = gdp_company_contractors_lodge_cost_mult_value
 }
 merchant_company_upgrade_cost_tier_6_value = {
 	value = 470
@@ -206,7 +201,6 @@ merchant_company_upgrade_cost_tier_6_value = {
 		limit = { has_stock_registers_perk_trigger = yes }
 		multiply = 0.9
 	}
-	multiply = gdp_company_contractors_lodge_cost_mult_value
 }
 
 # Half the cumulative internal upgrade gold, refunded when a location-bound building is lost on a company move
@@ -250,31 +244,6 @@ gdp_location_building_refund_tier_6_value = {
 	multiply = 0.5
 }
 
-# Contractors' Lodge: internal upgrades get 5% cheaper per built level
-gdp_company_contractors_lodge_cost_mult_value = {
-	value = 1
-	if = {
-		limit = { domicile ?= { has_domicile_parameter = company_contractors_lodge_5 } }
-		value = 0.75
-	}
-	else_if = {
-		limit = { domicile ?= { has_domicile_parameter = company_contractors_lodge_4 } }
-		value = 0.8
-	}
-	else_if = {
-		limit = { domicile ?= { has_domicile_parameter = company_contractors_lodge_3 } }
-		value = 0.85
-	}
-	else_if = {
-		limit = { domicile ?= { has_domicile_parameter = company_contractors_lodge_2 } }
-		value = 0.9
-	}
-	else_if = {
-		limit = { domicile ?= { has_domicile_parameter = company_contractors_lodge_1 } }
-		value = 0.95
-	}
-}
-
 merchant_company_move_cost_value = {
 	value = {
 		value = medium_gold_value
@@ -283,28 +252,35 @@ merchant_company_move_cost_value = {
 	}
 	if = {
 		limit = { company_size_value = 2 }
-		multiply = 1.25
-		desc = company_size_medium
+		multiply = {
+			value = 1.25
+			desc = company_size_medium
+		}
 	}
 	else_if = {
 		limit = { company_size_value = 3 }
-		multiply = 1.5
-		desc = company_size_large
+		multiply = {
+			value = 1.5
+			desc = company_size_large
+		}
 	}
 	else_if = {
 		limit = { company_size_value = 4 }
-		multiply = 2
-		desc = company_size_huge
+		multiply = {
+			value = 2
+			desc = company_size_huge
+		}
 	}
 	if = {
 		limit = {
 			domicile ?= { has_domicile_parameter = diaspora_network_cheaper_move }
 		}
-		multiply = 0.1
-		desc = merchant_company_diaspora_network_01_domicile_building
+		multiply = {
+			value = 0.1
+			desc = merchant_company_diaspora_network_01_domicile_building
+		}
 	}
 }
-
 # Squared distance a merchant can relocate their company in one move, by company size
 merchant_company_move_range_value = {
 	value = squared_distance_large
@@ -333,6 +309,7 @@ company_infirmary_physician_aptitude_02_value = 8
 company_infirmary_physician_aptitude_03_value = 12
 company_infirmary_physician_aptitude_04_value = 16
 company_infirmary_physician_aptitude_05_value = 20
+company_infirmary_physician_aptitude_06_value = 24
 
 # Merchant company Infirmary: Court Physician salary multiplier per level (not cumulative)
 company_infirmary_court_physician_salary_mult_01 = 0.9
@@ -340,6 +317,7 @@ company_infirmary_court_physician_salary_mult_02 = 0.8
 company_infirmary_court_physician_salary_mult_03 = 0.7
 company_infirmary_court_physician_salary_mult_04 = 0.6
 company_infirmary_court_physician_salary_mult_05 = 0.5
+company_infirmary_court_physician_salary_mult_06 = 0.4
 
 # Infirmary Court Physician salary reduction in percent per level, derived from the multipliers above, for loc
 company_infirmary_court_physician_salary_reduction_01 = {
@@ -365,5 +343,10 @@ company_infirmary_court_physician_salary_reduction_04 = {
 company_infirmary_court_physician_salary_reduction_05 = {
 	value = 1
 	subtract = company_infirmary_court_physician_salary_mult_05
+	multiply = 100
+}
+company_infirmary_court_physician_salary_reduction_06 = {
+	value = 1
+	subtract = company_infirmary_court_physician_salary_mult_06
 	multiply = 100
 }

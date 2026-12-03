@@ -44,7 +44,7 @@ emishi_horse_archers = {
 	}
 
 	can_recruit = {
-		culture = { has_cultural_parameter = unlock_emishi_horse_archers_units }
+		valid_for_maa_trigger = { PARAMETER = unlock_emishi_horse_archers_units }
 	}
 
 	buy_cost = { gold = light_cavalry_recruitment_cost }
@@ -166,7 +166,7 @@ fire_lancers = {
 
 	can_recruit = {
 		gunpowder_raise_limit_existing_gunpowder_units < gunpowder_raise_limit_existing_gunpowder_buildings	# one powder magazine must be owned to support three handgunner regiments, regardless of maa size
-		culture = { has_cultural_parameter = unlock_fire_lancers_units }
+		valid_for_maa_trigger = { PARAMETER = unlock_fire_lancers_units }
 	}
 	
 	terrain_bonus = {
@@ -372,6 +372,7 @@ zhanmadao_infantry = {
 			vassal_contract_has_flag = celestial_province_military
 			vassal_contract_has_flag = celestial_province_protectorate
 			is_independent_ruler = yes
+			NOT = { government_has_flag = government_is_celestial }
 		}
 		NOT = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }

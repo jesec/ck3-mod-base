@@ -94,3 +94,9 @@ macro = {
     replace_with = "Nor( And( CHARACTER.HasTrait( GetTrait( 'saint' ) ), CHARACTER.GetFaith.HasDoctrineByKey( 'abrahamic_hostility_doctrine' ) ), And( CHARACTER.GetGovernment.IsType( 'herder_government' ), CHARACTER.HasLandedTitles ) )"
 }
 
+macro = {
+    description = "Tests if a character's domicile uses the Asian domicile window style (frame, header, banners)"
+    definition = "UsesAsianDomicileStyle(CHARACTER)"
+    replace_with = "GetScriptedGui( 'domicile_uses_asian_style_gui' ).IsValid( GuiScope.SetRoot( CHARACTER.MakeScope ).End )"
+}
+

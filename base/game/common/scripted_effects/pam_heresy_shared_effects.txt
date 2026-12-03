@@ -42,7 +42,10 @@ pam_heresy_push_catalyst_effect = {
 	if = {
 		limit = { religion = religion:christianity_religion }
 		situation:the_christian_church ?= {
-			trigger_situation_catalyst = $CATALYST$
+			if = {
+				limit = { situation_has_catalyst = $CATALYST$ }
+				trigger_situation_catalyst = $CATALYST$
+			}
 		}
 	}
 }

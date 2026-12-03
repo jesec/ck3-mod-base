@@ -140,10 +140,7 @@ coerce_and_leverage_contribution_ongoing.0001 = {
 	option = {
 		name = coerce_and_leverage_contribution_ongoing.0001.b
 		scope:target_county = { 
-			add_county_modifier = {
-				modifier = spared_contribution_county_modifier
-				years = 15
-			}
+			add_popular_opinion = 10
 		}
 		stress_and_fulfillment_impact = {
 			greedy = medium_stress_impact_gain
@@ -199,22 +196,13 @@ coerce_and_leverage_contribution_ongoing.0010 = {
 			random_scheme = {
 				type = coerce_contribution
 				save_scope_as = my_scheme
-				scheme_target_title = { save_scope_as = target_title }
 			}
 		}
 		else = {
 			random_scheme = {
 				type = leverage_contribution
 				save_scope_as = my_scheme
-				scheme_target_title = { save_scope_as = target_title }
 			}
-		}
-		if = {
-			limit = { scope:target_title.tier != tier_county }
-			scope:target_title.title_capital_county ?= { save_scope_as = target_county }
-		}
-		else = {
-			scope:target_title ?= { save_scope_as = target_county }
 		}
 		cp:councillor_court_chaplain = {
 			assign_quirk_effect = yes

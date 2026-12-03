@@ -137,7 +137,10 @@ adoption.0003 = {
 			ADOPTER = scope:actor
 		}
 		if = {
-			limit = { exists = scope:adoptee_becomes_heir }
+			limit = {
+				exists = scope:adoptee_becomes_heir
+				is_valid_designated_heir = scope:recipient
+			}
 			set_designated_heir = scope:recipient
 		}
 		create_character_memory = {

@@ -250,7 +250,10 @@ improve_relationship_effect = {
 		else_if = {
 			limit = { has_relation_potential_rival = $TARGET$ }
 			remove_relation_potential_rival = $TARGET$
-			hidden_effect = { set_relation_potential_friend = $TARGET$ }
+			if = {
+				limit = { NOT = { has_relation_potential_friend = $TARGET$ } }
+				hidden_effect = { set_relation_potential_friend = $TARGET$ }
+			}
 			if = {
 				limit = {
 					is_ai = yes

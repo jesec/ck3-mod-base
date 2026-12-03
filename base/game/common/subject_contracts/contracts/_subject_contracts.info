@@ -14,6 +14,12 @@ subject_contract = {
 	# Default: no
 	defaults_to_highest_valid_level = yes/no
 
+	# Message types the engine sends instead of its "Obligation Invalidated" message when it resets this obligation to a level with a higher or lower score
+	# The message can use $OLD_OBLIGATION$, $NEW_OBLIGATION$, LEFT_CHARACTER (the liege) and RIGHT_CHARACTER (the subject)
+	# Default: none, the "Obligation Invalidated" message is sent
+	level_increased_message = message_type_key
+	level_decreased_message = message_type_key
+
 	# Trigger that checks whether this option can be modified. Blockers will be shown in the tooltip and the option won't be clickable, but it will still be visible.
 	# Scope support:
 	#	liege

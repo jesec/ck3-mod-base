@@ -361,6 +361,14 @@ supporter_stresses_detractor = {
 			name = detractor
 			location = scope:province 
 			is_ai = yes
+			save_temporary_scope_as = detractor_check
+			scope:activity = {
+				any_guest_subset = {
+					name = supporter
+					location = scope:province
+					this != scope:detractor_check
+				}
+			}
 		}
 	}
 
@@ -374,6 +382,14 @@ supporter_stresses_detractor = {
 			limit = {
 				location = scope:province
 				is_ai = yes
+				save_temporary_scope_as = detractor_check
+				scope:activity = {
+					any_guest_subset = {
+						name = supporter
+						location = scope:province
+						this != scope:detractor_check
+					}
+				}
 			}
 			save_scope_as = first
 		}
@@ -382,6 +398,7 @@ supporter_stresses_detractor = {
 			name = supporter
 			limit = {
 				location = scope:province
+				this != scope:first
 			}
 			save_scope_as = second
 		}

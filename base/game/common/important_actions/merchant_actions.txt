@@ -16,10 +16,7 @@
 						prestige >= merchant_competetiveness_prestige_value
 						patron_request_competitiveness_available_trigger = yes
 					}
-					AND = { # Wedding
-						gold >= merchant_marriage_gold_value
-						patron_request_marriage_available_trigger = yes
-					}
+					patron_request_marriage_available_trigger = yes # Wedding
 					AND = { # Hunt
 						gold >= medium_gold_value
 						patron_request_hunt_available_trigger = yes
@@ -48,11 +45,40 @@ action_can_make_loan_money_interaction = {
 	check_create_action = {
 		if = {
 			limit = {
-				government_has_flag = government_is_merchant
+				gdp_is_merchant_or_unlanded_patrician_trigger = yes
 			}
-			every_ruler = {
+			# Same pool as loan_money_interaction ai_targets: the domicile realm and bordering realms, limited to company range.
+			domicile.domicile_location.county.holder.top_liege = {
+				if = {
+					limit = {
+						gdp_loan_money_action_candidate_trigger = { LENDER = root }
+					}
+					add_to_list = loan_money_action_targets
+				}
+				every_vassal_or_below = {
+					limit = {
+						gdp_loan_money_action_candidate_trigger = { LENDER = root }
+					}
+					add_to_list = loan_money_action_targets
+				}
+				every_neighboring_top_liege_realm_owner = {
+					if = {
+						limit = {
+							gdp_loan_money_action_candidate_trigger = { LENDER = root }
+						}
+						add_to_list = loan_money_action_targets
+					}
+					every_vassal_or_below = {
+						limit = {
+							gdp_loan_money_action_candidate_trigger = { LENDER = root }
+						}
+						add_to_list = loan_money_action_targets
+					}
+				}
+			}
+			every_in_list = {
+				list = loan_money_action_targets
 				limit = {
-					gold <= gdp_loan_money_debt_threshold_value
 					root = {
 						is_character_interaction_potentially_accepted = {
 							interaction = loan_money_interaction
@@ -72,6 +98,14 @@ action_can_make_loan_money_interaction = {
 	unimportant = {
 		scope:recipient = {
 			OR = {
+				scope:actor = {
+					NOT = {
+						is_character_interaction_potentially_accepted = {
+							interaction = loan_money_interaction
+							recipient = scope:recipient
+						}
+					}
+				}
 				monthly_character_income < tiny_income_multiplier_value
 				OR = {
 					has_trait = deceitful
@@ -228,6 +262,52 @@ action_can_make_sponsor_war_interaction = {
 	effect = {
 		open_interaction_window = {
 			interaction = sponsor_war_interaction 
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
+action_can_make_patrician_sponsor_war_interaction = {
+	priority = 350
+	combine_into_one = yes
+	check_create_action = {
+		if = {
+			limit = {
+				gdp_is_unlanded_patrician_trigger = yes
+				liege ?= { is_at_war = yes }
+				OR = {
+					liege = {
+						maa_regiments_count < maa_regiments_max_count
+					}
+					NOT = { has_character_modifier = merchant_patron_fund_mercenaries_modifier }
+				}
+				gold > sponsor_war_value
+				is_character_interaction_potentially_accepted = {
+					interaction = sponsor_war_interaction
+					recipient = liege
+				}
+			}
+			try_create_important_action = {
+				important_action_type = action_can_make_patrician_sponsor_war_interaction
+				actor = root
+				recipient = liege
+			}
+		}
+	}
+	unimportant = {
+		root = {
+			NOT = {
+				is_character_interaction_potentially_accepted = {
+					interaction = sponsor_war_interaction
+					recipient = scope:recipient
+				}
+			}
+		}
+	}
+	effect = {
+		open_interaction_window = {
+			interaction = sponsor_war_interaction
 			actor = scope:actor
 			recipient = scope:recipient
 		}
@@ -741,7 +821,7 @@ action_move_company_nearby_market = {
 						county = { save_temporary_scope_as = county_temp }
 						trade_market = {
 							save_temporary_scope_as = market_temp
-							trade_market_owner.duchy = { save_temporary_scope_as = duchy_temp }
+							trade_market_capital.duchy = { save_temporary_scope_as = duchy_temp }
 						}
 					}
 				}
@@ -766,7 +846,7 @@ action_move_company_nearby_market = {
 								add = province_size_level
 							}
 						}
-						title_province.barony.trade_market.trade_market_owner.title_province ?= {
+						title_province.barony.trade_market.trade_market_capital.title_province ?= {
 							try_create_important_action = {
 								important_action_type = action_move_company_nearby_market
 								actor = root
@@ -950,6 +1030,10 @@ action_can_merchant_ransom = {
 					is_at_war_with = imprisoner
 					imprisoner = { is_at_war_with = root }
 				}
+				gdp_merchant_diplo_range_trigger = {
+					TARGET = imprisoner
+					MERCHANT = scope:merchant
+				}
 			}
 			try_create_important_action = {
 				important_action_type = action_can_merchant_ransom
@@ -1110,5 +1194,256 @@ action_distribution_route_fulfills_no_needs = {
 	}
 	effect = {
 		open_view = trade_window
+	}
+}
+
+### Trade competition
+# Shares are estimates, see gdp_trade_competitor_average_share_value
+
+action_main_trade_competitors = {
+	icon = action_trade_red
+	priority = 190
+	combine_into_one = yes
+	check_create_action = {
+		if = {
+			limit = {
+				gdp_is_trade_ruler_trigger = yes
+				any_trade_route = { is_profit_route = yes }
+			}
+			gdp_gather_trade_competitors_effect = yes
+			ordered_in_list = {
+				list = trade_competitors_temp
+				limit = { gdp_trade_competitor_share_upper_bound_value >= gdp_main_trade_competitor_min_share_value }
+				order_by = gdp_trade_competitor_average_share_value
+				max = 5
+				check_range_bounds = no
+				if = {
+					limit = { gdp_trade_competitor_average_share_value >= gdp_main_trade_competitor_min_share_value }
+					gdp_save_trade_competitor_peak_effect = yes
+					if = {
+						limit = {
+							exists = scope:trade_competitor_market_temp
+							exists = scope:trade_competitor_good_temp
+						}
+						try_create_important_action = {
+							important_action_type = action_main_trade_competitors
+							actor = root
+							recipient = this
+							market = scope:trade_competitor_market_temp
+							good = scope:trade_competitor_good_temp
+						}
+					}
+				}
+			}
+		}
+	}
+	# Competition costs you nothing on full routes that carry only their primary good
+	unimportant = {
+		scope:recipient = { gdp_trade_competitor_limits_route_trigger = no }
+	}
+	effect = {
+		scope:recipient = {
+			open_view_data = { view = character }
+		}
+	}
+}
+
+action_can_disrupt_trade_routes = {
+	icon = action_trade_green
+	priority = 250
+	combine_into_one = yes
+	check_create_action = {
+		if = {
+			limit = {
+				has_gdp_dlc_trigger = yes
+				gdp_disrupt_trade_routes_scheme_owner_valid_trigger = yes
+				any_trade_route = {
+					is_profit_route = yes
+					OR = {
+						current_capacity < max_capacity
+						any_traded_good = { count > 1 }
+					}
+				}
+			}
+			gdp_gather_trade_competitors_effect = yes
+			ordered_in_list = {
+				list = trade_competitors_temp
+				limit = {
+					gdp_trade_competitor_share_upper_bound_value >= gdp_main_trade_competitor_min_share_value
+					root = {
+						can_start_scheme = {
+							type = gdp_disrupt_trade_routes
+							target_character = prev
+						}
+					}
+					gdp_trade_competitor_limits_route_trigger = yes
+				}
+				order_by = gdp_trade_competitor_average_share_value
+				max = 5
+				check_range_bounds = no
+				if = {
+					limit = { gdp_trade_competitor_average_share_value >= gdp_main_trade_competitor_min_share_value }
+					gdp_save_trade_competitor_peak_effect = yes
+					if = {
+						limit = {
+							exists = scope:trade_competitor_market_temp
+							exists = scope:trade_competitor_good_temp
+						}
+						try_create_important_action = {
+							important_action_type = action_can_disrupt_trade_routes
+							actor = root
+							recipient = this
+							market = scope:trade_competitor_market_temp
+							good = scope:trade_competitor_good_temp
+						}
+					}
+				}
+			}
+		}
+	}
+	unimportant = { gdp_trade_competition_action_unimportant_trigger = yes }
+	effect = {
+		open_interaction_window = {
+			interaction = start_gdp_disrupt_trade_routes_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
+action_can_steal_goods_expertise = {
+	icon = action_trade_green
+	priority = 250
+	combine_into_one = yes
+	check_create_action = {
+		if = {
+			limit = {
+				gdp_steal_market_insights_scheme_owner_valid_trigger = yes
+				any_trade_route = { is_profit_route = yes }
+			}
+			gdp_gather_trade_competitors_effect = yes
+			# Effects cannot run in trade good scope, so check the primary goods from the category side
+			every_trade_good_category = {
+				limit = {
+					has_trade_good_category_xp_track = yes
+					save_temporary_scope_as = route_category_temp
+					root = {
+						any_trade_route = {
+							is_profit_route = yes
+							primary_trade_good ?= {
+								any_trade_category = { this = scope:route_category_temp }
+							}
+						}
+					}
+				}
+				add_to_temporary_list = player_route_categories_temp
+			}
+			# The scheme targets house heads, so a competitor stands in for their house
+			every_in_list = {
+				list = trade_competitors_temp
+				house.house_head ?= {
+					add_to_temporary_list = expertise_targets_temp
+				}
+			}
+			ordered_in_list = {
+				list = expertise_targets_temp
+				limit = {
+					gdp_steal_expertise_route_category_count_value > 0
+					root = {
+						is_character_interaction_valid = {
+							interaction = steal_market_insights_interaction
+							recipient = prev
+						}
+						can_start_scheme = {
+							type = steal_market_insights
+							target_character = prev
+						}
+					}
+				}
+				# Success raises every category the target leads in, not just the route ones
+				order_by = gdp_steal_expertise_category_count_value
+				max = 5
+				check_range_bounds = no
+				save_temporary_scope_as = expertise_target_temp
+				ordered_in_list = {
+					list = player_route_categories_temp
+					limit = { gdp_steal_expertise_category_gap_value > 0 }
+					order_by = gdp_steal_expertise_category_gap_value
+					save_temporary_scope_as = expertise_category_temp
+				}
+				try_create_important_action = {
+					important_action_type = action_can_steal_goods_expertise
+					actor = root
+					recipient = this
+					category = scope:expertise_category_temp
+				}
+			}
+		}
+	}
+	unimportant = { gdp_trade_competition_action_unimportant_trigger = yes }
+	effect = {
+		open_interaction_window = {
+			interaction = steal_market_insights_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
+action_can_hostile_takeover = {
+	icon = action_trade_green
+	priority = 200
+	combine_into_one = yes
+	check_create_action = {
+		if = {
+			limit = {
+				gdp_hostile_takeover_scheme_owner_valid_trigger = yes
+				any_trade_route = { is_profit_route = yes }
+			}
+			gdp_gather_trade_competitors_effect = yes
+			# The scheme targets the competitor's house head, so cheap company checks run on them before the interaction check
+			ordered_in_list = {
+				list = trade_competitors_temp
+				limit = {
+					gdp_trade_competitor_share_upper_bound_value >= gdp_main_trade_competitor_min_share_value
+					house.house_head ?= {
+						save_temporary_scope_as = takeover_target_temp
+						shared_hostile_takeover_participant_valid_trigger = yes
+						company_size_value <= root.company_size_value
+					}
+					root = {
+						can_start_scheme = {
+							type = hostile_takeover
+							target_character = scope:takeover_target_temp
+						}
+						is_character_interaction_valid = {
+							interaction = start_hostile_takeover_interaction
+							recipient = scope:takeover_target_temp
+						}
+					}
+				}
+				order_by = gdp_trade_competitor_average_share_value
+				max = 3
+				check_range_bounds = no
+				if = {
+					limit = { gdp_trade_competitor_average_share_value >= gdp_main_trade_competitor_min_share_value }
+					house.house_head = {
+						try_create_important_action = {
+							important_action_type = action_can_hostile_takeover
+							actor = root
+							recipient = this
+						}
+					}
+				}
+			}
+		}
+	}
+	unimportant = { gdp_trade_competition_action_unimportant_trigger = yes }
+	effect = {
+		open_interaction_window = {
+			interaction = start_hostile_takeover_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
 	}
 }

@@ -34,7 +34,9 @@
 
  game_concept_clerical_title: "Clerical Title"
  game_concept_clerical_titles: "Clerical Titles"
- # game_concept_clerical_title_i: "@ecumenical_council!" #TODO_PAM
+ game_concept_clerical_title_short: "Title"
+ game_concept_clerical_titles_short: "Titles"
+ game_concept_clerical_title_i: "@icon_clerical_region!"
 
  game_concept_the_christian_church: "The Christian Church"
  game_concept_the_christian_church_desc: "The Christian Church is the ecclesiastical body that oversees and guides the followers of Jesus Christ, represented as a [situation|E] that advances through a sequence of [the_christian_church_chapters_short|E].\n\nIts boundaries encompass every [archdiocese|E] in the world; every [christian|E] [ruler|E] of [county|E] rank or higher with any part of their [realm|E] inside an Archdiocese is a member, be they clergy or secular."
@@ -116,16 +118,21 @@
  game_concept_clerical_regions: "Clerical Regions"
  game_concept_clerical_region_possessive: "Clerical Region's"
  game_concept_clerical_regions_possessive: "Clerical Regions'"
+ game_concept_clerical_region_i: "@icon_clerical_region!"
  game_concept_clerical_region_desc: "A Clerical Region is a geographical region that falls under the jurisdiction of a [clerical_title|E]. Any member of the clergy within the region will be a [subordinate|E] to the holder of the [title|E] associated with the region.\n\nA [ruler|E] belongs to the Clerical Region that contains their [capital|E] [county|E], and a new region is founded upon the [capital|E] of its founder's [primary_title|E]. The region may cover multiple [realms|E] and have subordinates that are in different realms.\n\nA $game_concept_ruler$ may only hold one $game_concept_clerical_region$ at a time. If granted a new Region, the Ruler forfeits all their held land within the previous one."
 
  game_concept_clerical_region_capital: "Clerical Region Capital"
  game_concept_clerical_region_capitals: "Clerical Region Capitals"
+ game_concept_clerical_region_capital_short: "Capital"
+ game_concept_clerical_region_capitals_short: "Capitals"
  game_concept_clerical_region_capital_desc: "The Clerical Region Capital is the [county|E] a [clerical_region|E] was founded upon with an [ecclesiastical_estate|E], serving as the seat of the [clerical_title|E] that governs the region. Unlike a [de_jure_capital|E], it is fixed to the region and cannot be relocated."
 
  clerical_electors: "Clerical Electors"
 
  game_concept_archdiocese: "Archdiocese"
  game_concept_archdioceses: "Archdioceses"
+ game_concept_archdiocese_possessive: "Archdiocese's"
+ game_concept_archdioceses_possessive: "Archdioceses'"
 
  game_concept_grand_cathedral: "Grand Cathedral"
  game_concept_grand_cathedrals: "Grand Cathedrals"
@@ -192,14 +199,15 @@
  game_concept_cardinals_possessive: "Cardinals'"
  game_concept_cardinalate: "Cardinalate"
  game_concept_cardinalates: "Cardinalates"
- game_concept_cardinal_desc: "A [clergy|e] member selected by the Pope to help further exert the will of [the_christian_church|e]. All members of the [college_of_cardinals|E] are both candidates and electors for the Papacy and have a [papabile_score|E]."
+ game_concept_cardinal_desc: "A $game_concept_cardinal$ is a [clergy|E] member selected by the Pope to help further exert the will of [the_christian_church|E]. All members of the [college_of_cardinals|E] are both candidates and [electors|E] for the Papacy with a [papabile_score_i][papabile_score|E].\n\nOnly the [head_of_faith|E] may select $game_concept_cardinals$, and held $game_concept_cardinalates$ become vacant upon death."
 
  game_concept_college_of_cardinals: "College of Cardinals"
- game_concept_college_of_cardinals_desc: "The $game_concept_college_of_cardinals$ is the body of [cardinals|E] who advise the Pope and elect the next [head_of_faith|E] of [the_christian_church|E].\n\nEvery [cardinal|E] is both a candidate and an elector for the Papacy."
+ game_concept_college_of_cardinals_desc: "The $game_concept_college_of_cardinals$ is the body of [cardinals|E] who advise the Pope and elect the next [head_of_faith|E] of [the_christian_church|E].\n\nEvery [cardinal|E] is both a candidate and an [elector|E] for the Papacy with a [papabile_score_i][papabile_score|E]."
 
  game_concept_papabile_score: "Papabile Score"
  game_concept_papabile_scores: "Papabile Scores"
- game_concept_papabile_score_desc: "All members of the [college_of_cardinals|E] have a $game_concept_papabile_score$ that takes into account their [traits|E], [piety_level|E], [rite|E] and the [opinion|E] of other cardinals.\n\n[cardinals|E] with the highest $game_concept_papabile_score$ are likely to receive more votes during a papal election.\n\nThe $game_concept_papabile_score$ can be increased via the #high $increase_papabile_score_interaction$#! [character_interaction|E] and the [GetDecisionWithKey('pam_promulgate_word_of_pious_deeds_decision').GetName] [decision|E]."
+ game_concept_papabile_score_i: "@icon_papabile_score!"
+ game_concept_papabile_score_desc: "All members of the [college_of_cardinals|E] have a $game_concept_papabile_score$, and [cardinals|E] with higher scores are likely to receive more votes during a papal election.\n\n$game_concept_papabile_score$ is derived from [traits|E], [piety_level|E], [rite|E], and the [opinion|E] of other $game_concept_cardinals$, and can be further increased via the #high $increase_papabile_score_interaction$#! [character_interaction|E] and the [GetDecisionWithKey('pam_promulgate_word_of_pious_deeds_decision').GetName] [decision|E]."
 
  game_concept_mainline_rite: "Mainline Rite"
  game_concept_mainline_rite_desc: "The Mainline [rite|E] represents the most prominent set of beliefs of a [faith|E]. A non-Mainline $game_concept_rite$ is considered to be [rite_divergent|E] from this $game_concept_rite$.\n\nWhich $game_concept_rite$ is Mainline depends on whether the $game_concept_faith$ has a [head_of_faith|E].\n\nIf the $game_concept_faith$ has a $game_concept_head_of_faith$, the Mainline $game_concept_rite$ is whichever one they follow. This means it can change when a successor of a different $game_concept_rite$ takes their place, including a potential [challenger_hof|E].\n\nWithout a $game_concept_head_of_faith$, any $game_concept_rite$ followed by more [counties|E] than the Mainline supplants it, provided it holds at least as many [holy_sites|E] as the $game_concept_rite$ it seeks to replace."
@@ -331,7 +339,7 @@ game_concept_grand_cathedral_desc: "A Grand Cathedral is a [great_district|E] ra
  game_concept_ec_conservatives: "$game_concept_ecumenical_council_conservatives$"
  game_concept_ecumenical_council_conservative_desc: "Conservatives are [activity_guests_short|E] at the [ecumenical_council|E] [activity|E] voting against the [activity_host_short|E] in their suggestions to change status of a [core_tenet|E] or a [doctrine|E].\n\nThey are directly opposed to the [ec_innovators|E], guests who are attempting to enact the changes.$game_concept_ecumenical_council_groups_help$"
 
- game_concept_request_ecclesiastical_title_expansion_interaction: "$request_ecclesiastical_title_expansion_interaction$"
+ game_concept_request_ecclesiastical_title_expansion_interaction: "Request $game_concept_clerical_region$ Expansion"
  game_concept_request_ecclesiastical_title_expansion_interaction_desc: "An [interaction|E] used by [ecclesiastical|E] [rulers|E] to expand their [clerical_region|E] into the [de_jure|E] [counties|E] of an adjacent [duchy|E].\n\nThis is only possible with the approval of the [head_of_faith|E]."
  game_concept_ecclesiastic_incite_holy_war_interaction: "$ecclesiastic_incite_holy_war_interaction$"
  game_concept_ecclesiastic_incite_holy_war_interaction_desc: "An [interaction|E] through which [ecclesiastical|E] [rulers|E] can make same-[faith|E] secular rulers declare [holy_war|E] on rulers of hostile faith."
@@ -359,3 +367,12 @@ game_concept_grand_cathedral_desc: "A Grand Cathedral is a [great_district|E] ra
  game_concept_military_holy_order_patronage: "Military Order Patronage"
  game_concept_military_holy_order_patronize: "Patronize"
  game_concept_military_holy_order_patron_desc: "A [military_holy_order|E]'s $game_concept_holy_order_patron$ is a [ruler|E] of [duke|E]-[title_tier|E] or higher who shares their [faith|E] and whose [realm|E] contains their Capital.\n\nThe $game_concept_holy_order_patron$ may call upon the support of the $game_concept_holy_order$ against religious enemies for free, instead of paying [piety|E].\n\nPatronage can be lost to [vassals|E] of [duke|E]-[title_tier|E] or higher, if control of the Order's Capital is ceded."
+
+ CLERICAL_REGION_CONCEPT: "[clerical_region|E]"
+ ARCHDIOCESE_CONCEPT: "[archdiocese|E]"
+ CLERICAL_REGION_CONCEPT_PLURAL: "[clerical_regions|E]"
+ ARCHDIOCESE_CONCEPT_PLURAL: "[archdioceses|E]"
+ CLERICAL_REGION_CONCEPT_POSSESSIVE: "[clerical_region_possessive|E]"
+ ARCHDIOCESE_CONCEPT_POSSESSIVE: "[archdiocese_possessive|E]"
+ CLERICAL_REGION_ARTICLE: "a"
+ ARCHDIOCESE_ARTICLE: "an"

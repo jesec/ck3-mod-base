@@ -378,33 +378,39 @@ types HouseRelationHistoryWindow
 		{
 			hbox = {
 				margin_right = 10
-				margin_top = 8
 				margin_left = -4
 
 				icon = {
-					size = { 52 52 }
+					size = { 42 42 }
 					texture = "[HouseRelation.GetLevel.GetRenderedIcon]"
 				}
 			}
 		}
 
 		blockoverride "title_text" {
-			margin = { 0 8 }
+			min_height = 42
+			align = left|vcenter
 			text = "[HouseRelation.GetNameNoTooltip]"
 			default_format = "#T"
 		}
 
+		blockoverride "subheading" {}
+
 		blockoverride "main_description" {
 			vbox = {
+				layoutpolicy_horizontal = expanding
+				margin_bottom = 15
+				set_parent_size_to_minimum = yes
+
 				block "description_prefix" {}
 				
 				textbox = {
 					name = "main_description"
+					using = DefaultTooltipText
 					layoutpolicy_horizontal = expanding
 					max_width = 400
 					margin_top = 5
-					margin_bottom = 15
-					using = DefaultTooltipText
+					autoresize = yes
 					multiline = yes
 					text = "[HouseRelation.GetTooltip]"
 					fonttintcolor = "[TooltipInfo.GetTintColor]"

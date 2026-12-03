@@ -8,10 +8,12 @@
 #
 on_assembly_vote_started = {
 	effect = {
+		# Send letter event to player assembly members
 		scope:title ?= {
 			every_full_assembly_member = {
 				limit = {
 					is_ai = no
+					this != scope:proposer
 				}
 				trigger_event = republic_event.0052
 			}
@@ -95,9 +97,26 @@ on_assembly_vote_ended = {
 					}
 				}
 			}
-			every_full_assembly_member = { 
+			every_full_assembly_member = {
+				# Notify of vote result. Proposer receives a toast, while other assembly members receives a letter event.
 				if = {
-					limit = { is_ai = no}
+					limit = {
+						is_ai = no
+						this = scope:proposer
+					}
+					if = {
+						limit = {
+							exists = scope:current_law
+							scope:current_law != scope:new_law
+						}
+						send_interface_toast = {
+							type = msg_voting_session_rejected_change
+							desc = voting_session_rejected_msg_desc
+						}
+					}
+				}
+				else_if = {
+					limit = { is_ai = no }
 					trigger_event = republic_event.0053
 				}
 			}

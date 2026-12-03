@@ -445,7 +445,7 @@
 
 							hbox = {
 								name = "governor_skills"
-								visible = "[HiredTroopItem.IsAdministrativeArmy]"
+								visible = "[And( HiredTroopItem.IsAdministrativeArmy, HiredTroopItem.GetTitle.GetHolder.GetGovernment.HasMechanic( 'administrative' ) )]"
 								datacontext = "[HiredTroopItem.GetTitle.GetHolder]"
 								layoutpolicy_horizontal = expanding
 								spacing = 5
@@ -574,7 +574,7 @@ types HiredTroopHolyOrderDetails
 
 				button_primary = {
 					name = "hire_button_non_interaction_admin"
-					visible = "[And(HiredTroopItem.IsAdministrativeArmy, GetPlayer.IsIndependentRuler)]"
+					visible = "[And3( HiredTroopItem.GetTitle.GetHolder.GetGovernment.HasMechanic( 'administrative' ), HiredTroopItem.IsAdministrativeArmy, GetPlayer.IsIndependentRuler )]"
 					onclick = "[HiredTroopItem.Hire]"
 					enabled = "[HiredTroopItem.CanBeHired]"
 					text = "HIRED_TROOPS_REQUEST_AS_EMPEROR"
@@ -598,7 +598,7 @@ types HiredTroopHolyOrderDetails
 
 				button_standard = {
 					name = "reassign_button"
-					visible = "[HiredTroopItem.CanBeReassigned]"
+					visible = "[And( HiredTroopItem.GetTitle.GetHolder.GetGovernment.HasMechanic( 'administrative' ), HiredTroopItem.CanBeReassigned )]"
 					onclick = "[HiredTroopDetailView.OpenTitleTroopAssignmentView]"
 					enabled = "[HiredTroopItem.CanBeHired]"
 					tooltip = "[HiredTroopItem.GetHireTooltip]"
@@ -613,8 +613,8 @@ types HiredTroopHolyOrderDetails
 
 					button_standard = {
 						name = "request_admin_troops_from_emperor"
-						visible = "[And( Not(Character.IsPlayer), Character.IsPlayerInteractionShown('request_emperor_title_troops_interaction') )]"
-						enabled = "[Character.IsPlayerInteractionValid('request_emperor_title_troops_interaction')]"
+						visible = "[And3( Not(Character.IsPlayer), Character.GetGovernment.HasMechanic( 'administrative' ), Character.IsPlayerInteractionShown('request_emperor_title_troops_interaction') )]"
+						enabled = "[Character.IsPlayerInteractionWithTargetTitleValid('request_emperor_title_troops_interaction', HiredTroopItem.GetTitle)]"
 						onclick = "[Character.OpenPlayerInteractionWithTargetTitle('request_emperor_title_troops_interaction', HiredTroopItem.GetTitle)]"
 						tooltip = "[Character.GetPlayerInteractionTooltip('request_emperor_title_troops_interaction')]"
 
@@ -625,7 +625,7 @@ types HiredTroopHolyOrderDetails
 					button_standard = {
 						name = "hire_peer_admin_vassal"
 						visible = "[Character.IsPlayerInteractionShown('request_ally_title_troops_interaction')]"
-						enabled = "[Character.IsPlayerInteractionValid('request_ally_title_troops_interaction')]"
+						enabled = "[Character.IsPlayerInteractionWithTargetTitleValid('request_ally_title_troops_interaction', HiredTroopItem.GetTitle)]"
 						onclick = "[Character.OpenPlayerInteractionWithTargetTitle('request_ally_title_troops_interaction', HiredTroopItem.GetTitle)]"
 						tooltip = "[Character.GetPlayerInteractionTooltip('request_ally_title_troops_interaction')]"
 

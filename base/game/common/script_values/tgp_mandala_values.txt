@@ -427,7 +427,12 @@ num_prowess_knights_t5 = 12
 #Trickster
 num_successful_schemes_devotion_payout = {
 	value = num_years_of_peace_devotion
-	multiply = var:num_successful_schemes
+	multiply = {
+		if = {
+			limit = { has_variable = num_successful_schemes }
+			add = var:num_successful_schemes
+		}
+	}
 }
 
 num_trickster_mandala_successful_schemes_t1 = 5

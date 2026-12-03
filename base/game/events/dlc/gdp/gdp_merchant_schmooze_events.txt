@@ -65,13 +65,6 @@ gdp_schmooze_events.1000 = {
 			scope:goods_route ?= {
 				random_trade_market_on_route = {
 					limit = {
-						NOT = { has_trade_market_modifier = activity_used_trade_market_luxury_items_modifier }
-						trade_market_production_of_trade_good_need_category = {
-							target = trade_good_category:trade_category_luxury_items
-							value > 0
-						}
-					}
-					alternative_limit = {
 						trade_market_production_of_trade_good_need_category = {
 							target = trade_good_category:trade_category_luxury_items
 							value > 0
@@ -99,12 +92,7 @@ gdp_schmooze_events.1000 = {
 			modifier = impressed_opinion
 			opinion = 20
 		}
-		scope:goods_market ?= {
-			add_trade_market_modifier = {
-				modifier = activity_used_trade_market_luxury_items_modifier
-				years = 10
-			}
-		}
+		remove_short_term_gold = minor_gold_value
 		gdp_log_schmooze_successful_effect = {
 			CHAR = scope:schmoozer
 			TARGET = scope:schmoozee
@@ -294,6 +282,7 @@ gdp_schmooze_events.1010 = {
 					NOT = { this = root }
 					exists = domicile
 					government_has_flag = government_is_merchant
+					any_trade_route = {}
 					save_temporary_scope_as = schmoozee_temp
 					NOT = {
 						root = {
@@ -307,7 +296,7 @@ gdp_schmooze_events.1010 = {
 				weight = {
 					base = 100
 					modifier = {
-						gold < medium_gold_value
+						gold < minor_gold_value
 						add = -99
 					}
 				}
@@ -346,14 +335,14 @@ gdp_schmooze_events.1010 = {
 	option = {
 		name = gdp_schmooze_events.1010.a
 		trigger = {
-			scope:schmoozee = { gold >= medium_gold_value }
+			scope:schmoozee = { gold >= minor_gold_value }
 		}
 		show_as_unavailable = {
-			scope:schmoozee = { gold < medium_gold_value }
+			scope:schmoozee = { gold < minor_gold_value }
 		}
 		scope:schmoozee = {
 			pay_short_term_gold = {
-				gold = medium_gold_value
+				gold = minor_gold_value
 				target = scope:schmoozer
 			}
 		}
@@ -401,10 +390,8 @@ gdp_schmooze_events.1010 = {
 
 	option = {
 		name = gdp_schmooze_events.1010.b
-		trigger = { gold >= medium_gold_value }
-		show_as_unavailable = { gold < medium_gold_value }
 		pay_short_term_gold = {
-			gold = medium_gold_value
+			gold = minor_gold_value
 			target = scope:schmoozee
 		}
 		if = {

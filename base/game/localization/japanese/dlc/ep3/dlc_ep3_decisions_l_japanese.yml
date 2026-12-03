@@ -128,7 +128,7 @@
  ep3_decisions_event.0007.a.tt: "凱旋式が終わる"
  #Find a Charioteer
  ep3_decisions_event.1000.t: "[GetCourtPositionType('charioteer_court_position').GetNameNoTooltip|U]の任命"
- ep3_decisions_event.1000.desc: "使用人たちが御者候補を連れてきた。選ばれた者は、ヒッポドロームで私の代行者として輝かしい栄光を受けることになる。\n[mediocre_charioteer.GetFirstName]は経験不足だが、有望な候補ではあるだろう。一方で[good_charioteer.GetFirstName]には実績がある。"
+ ep3_decisions_event.1000.desc: "使用人たちが御者候補を連れてきた。選ばれた者は、ヒッポドロームで私の代行者として輝かしい栄光を受けることになる。\n\n[mediocre_charioteer.GetFirstName]は経験不足だが、有望な候補ではあるだろう。一方で[good_charioteer.GetFirstName]には実績がある。"
  ep3_decisions_event.1000.desc.stolen_charioteer: "\n\n[stolen_charioteer.GetEmployer.GetTitledFirstNamePossessive]の御者、[stolen_charioteer.GetFirstName]を説得することも#EMP できる#!だろう。[stolen_charioteer.GetSheHe]も、もっと待遇の良い仕事を探しているかもしれない…"
  ep3_decisions_event.1000.a: "[mediocre_charioteer.GetFirstNameNoTooltip]には信頼する価値がある…金を払う価値もだ。"
  ep3_decisions_event.1000.a.aptitude: "[mediocre_charioteer.GetUINamePossessive]の[aptitude|E]は[mediocre_charioteer.GetCourtPositionAptitude( GetCourtPositionType( 'charioteer_court_position' ) )]である"
@@ -155,7 +155,7 @@
  admin_confirmation_costs_refunded: "$admin_confirmation_decision$のコストが払い戻された"
  admin_confirmation_rank_tt: "あなたは[governor|E]である"
  admin_confirmation_liege_tt: "あなたは[THIS.Char.GetTopLiege.GetTitleAsNameNoTooltip]の[direct_vassal|E]である（[THIS.Char.GetTopLiege.GetFirstNameRegnal]）"
- admin_confirmation_time_tt: "あなたは[primary_title|E]（[THIS.Char.GetPrimaryTitle.GetNameNoTier]）を少なくとも#V 1#! 年間保持している"
+ admin_confirmation_time_tt: "あなたは[primary_title|E]#weak （[THIS.Char.GetPrimaryTitle.GetNameNoTier]）#!を少なくとも#V 1#!年間保持している"
  admin_confirmation_decision.tt.if_accepted: "[CHARACTER.GetLiege.GetTitledFirstName]があなたの謁見を受け入れた場合："
  #General Loc Strings
  admin_confirmation_event_header: "正式任命："
@@ -308,8 +308,8 @@
  treasure_map_contract_decision_confirm: "何が見つかるか楽しみだ！"
  DECISION_ALREADY_EXCAVATING_TREASURE: "すでに宝を発掘中である"
  #Restore Backwater Counties Decision
- restore_backwater_counties_decision: "[ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]を復興する"
- restore_backwater_counties_decision_desc: "この数世紀で[ROOT.Char.GetPrimaryTitle.GetNameNoTier]は地に落ち、最盛期の栄光はもはや見る影もなくなってしまった。\n\nだが我々は、先祖代々の土地をかつてのような姿に戻すべく、たゆまぬ努力を続けてきた。[ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]の栄光を取り戻すのだ！"
+ restore_backwater_counties_decision: "[GetTitleByKey('k_hellas').GetAdjectiveNoTooltip]の栄光を取り戻す"
+ restore_backwater_counties_decision_desc: "この数世紀で[GetTitleByKey('k_hellas').GetNameNoTierNoTooltip]は地に落ち、最盛期の栄光はもはや見る影もなくなってしまった。\n\nだが我々は、我々の土地をかつてのような姿に戻すべく、たゆまぬ努力を続けてきた。[GetTitleByKey('k_hellas').GetNameNoTierNoTooltip]の栄光を取り戻すのだ！"
  restore_backwater_counties_decision_tooltip: "[prosperity|E]が#V 50#!以上の[counties|E]すべてから[GetModifier('backwater_county_modifier').GetNameWithTooltip]の[county_modifier|E]を削除する"
  restore_backwater_counties_decision_confirm: "確定"
  greek_backwater_modifier_removal_tt: "[GetModifier('backwater_county_modifier').GetNameWithTooltip]を持ち、[prosperity|E]が#HIGH 50#!を超えるのすべての[county|E]がこの[county_modifier|E]を失う"

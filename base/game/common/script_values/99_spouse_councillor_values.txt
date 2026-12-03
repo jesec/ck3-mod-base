@@ -28,34 +28,36 @@ inverted_spouse_skill_rating_4 = {
 
 spouse_default_task_diplomacy_scale = {
 	add = diplomacy
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 5
@@ -75,34 +77,36 @@ spouse_default_task_diplomacy_scale = {
 
 spouse_default_task_martial_scale = {
 	add = martial
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 5
@@ -122,34 +126,36 @@ spouse_default_task_martial_scale = {
 
 spouse_default_task_intrigue_scale = {
 	add = intrigue
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 5
@@ -169,34 +175,36 @@ spouse_default_task_intrigue_scale = {
 
 spouse_default_task_learning_scale = {
 	add = learning
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 5
@@ -216,34 +224,36 @@ spouse_default_task_learning_scale = {
 
 spouse_default_task_stewardship_scale = {
 	add = stewardship
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 5
@@ -263,34 +273,36 @@ spouse_default_task_stewardship_scale = {
 
 spouse_task_court_politics_scale = {
 	add = diplomacy
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 2
@@ -310,34 +322,36 @@ spouse_task_court_politics_scale = {
 
 spouse_task_chivalry_scale = {
 	add = martial
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 2
@@ -357,34 +371,36 @@ spouse_task_chivalry_scale = {
 
 spouse_task_court_intrigue_scale = {
 	add = intrigue
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 2
@@ -404,34 +420,36 @@ spouse_task_court_intrigue_scale = {
 
 spouse_task_manage_domain_scale = {
 	add = stewardship
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 2
@@ -451,34 +469,36 @@ spouse_task_manage_domain_scale = {
 
 spouse_task_patronage_scale = {
 	add = learning
+	save_temporary_value_as = councillor_base_skill
 	scope:councillor_liege = {
 		if = {
 			limit = {
 				has_perk = loyalty_and_respect_perk
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = better_spouses }
-				}
-				multiply = 1.5
-			}
-			else = {
-				multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
 			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
-		else_if = {
+		if = {
 			limit = {
 				culture = { has_cultural_parameter = better_spouses }
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified # for performance reasons, to avoid checking trigger again
 		}
 		if = {
 			limit = {
 				has_personal_tenet_flag = tenet_divine_marriage_spouse_contribution
 			}
-			multiply = 1.25
+			add = {
+				value = scope:councillor_base_skill
+				multiply = 0.25
+			}
 			save_temporary_value_as = has_been_modified
 		}
 		divide = 2

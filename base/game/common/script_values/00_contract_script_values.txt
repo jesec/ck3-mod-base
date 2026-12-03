@@ -71,10 +71,13 @@ laamp_contracts_weight_up_criminal_value = {
 	}
 	# Otherwise, make criminal contracts a bit less likely — unless you're in dire straits...
 	else_if = {
-		limit = { gold >= 0 }
+		limit = {
+			gold >= 100
+			NOT = { exists = var:ep3_laamp_decision_1000_is_visiting }
+		}
 		add = {
 			value = task_contract_weight_standard_bonus_value
-			multiply = -0.75
+			multiply = 0.25
 		}
 	}
 }
@@ -85,10 +88,13 @@ laamp_contracts_weight_up_criminal_massive_value = {
 	}
 	# Otherwise, make criminal contracts a bit less likely — unless you're in dire straits...
 	else_if = {
-		limit = { gold >= 0 }
+		limit = {
+			gold >= 100
+			NOT = { exists = var:ep3_laamp_decision_1000_is_visiting }
+		}
 		add = {
 			value = task_contract_weight_massive_bonus_value
-			multiply = -0.75
+			multiply = 0.25
 		}
 	}
 }

@@ -706,7 +706,7 @@ types TradeRoutePlannerTypes
 
 							button_icon_view_trade_market = {
 								parentanchor = right|vcenter
-								position = { -8 0 }
+								position = { -8 3 }
 							}
 						}
 					}
@@ -796,7 +796,9 @@ types TradeRoutePlannerTypes
 			layoutpolicy_horizontal = expanding
 			alwaystransparent = no
 			spacing = 4
-			tooltip = "TRADE_ROUTE_PLANNER_ROUTE_NEEDS_ROW_TT"
+			tooltipwidget = {
+				trade_route_need_row_tooltip = {}
+			}
 
 			button_expand = {
 				onclick = "[TradeRouteNeed.ToggleExpanded]"
@@ -864,7 +866,9 @@ types TradeRoutePlannerTypes
 			layoutpolicy_horizontal = expanding
 			alwaystransparent = no
 			spacing = 4
-			tooltip = "TRADE_ROUTE_PLANNER_ROUTE_NEEDS_ROW_TT"
+			tooltipwidget = {
+				trade_route_need_row_tooltip = {}
+			}
 
 			button_expand = {
 				onclick = "[TradeNeedsCounty.ToggleExpanded]"
@@ -909,7 +913,9 @@ types TradeRoutePlannerTypes
 		layoutpolicy_horizontal = expanding
 		alwaystransparent = no
 		spacing = 4
-		tooltip = "TRADE_ROUTE_PLANNER_ROUTE_NEEDS_ROW_TT"
+		tooltipwidget = {
+			trade_route_need_row_tooltip = {}
+		}
 
 		coa_trade_needs_holding = {}
 
@@ -923,36 +929,55 @@ types TradeRoutePlannerTypes
 		trade_route_need_change_cell = {}
 	}
 
+	# datacontext: TradeRouteNeed, TradeNeedGoodAmount
+	type trade_route_need_good_amount_icon = widget {
+		size = { 22 22 }
+
+		icon = {
+			visible = "[TradeNeedGoodAmount.HasGood]"
+			size = { 22 22 }
+			texture = "[TradeNeedGoodAmount.GetTradeGoodType.GetSmallIcon]"
+		}
+
+		icon = {
+			visible = "[Not( TradeNeedGoodAmount.HasGood )]"
+			size = { 22 22 }
+			texture = "[TradeRouteNeed.GetCategory.GetSmallIcon]"
+		}
+	}
+
 	type trade_route_need_change_cell = hbox {
-		spacing = 2
+		alwaystransparent = no
+		spacing = 6
+		tooltipwidget = {
+			trade_route_need_change_tooltip = {}
+		}
 
 		hbox = {
-			min_width = 56
+			min_width = 80
 			spacing = 6
 
-			datamodel = "[TradeNeedColumn.GetDraftGoods]"
-			item = {
-				hbox = {
-					spacing = 2
+			hbox = {
+				visible = "[EqualTo_int32( GetDataModelSize( TradeNeedColumn.GetDraftGoods ), '(int32)1' )]"
 
-					icon = {
-						visible = "[TradeNeedGoodAmount.HasGood]"
-						size = { 22 22 }
-						texture = "[TradeNeedGoodAmount.GetTradeGoodType.GetSmallIcon]"
-					}
-
-					# A category share the replay could not tie to one good
-					icon = {
-						visible = "[Not( TradeNeedGoodAmount.HasGood )]"
-						size = { 22 22 }
-						texture = "[TradeRouteNeed.GetCategory.GetSmallIcon]"
-					}
-
-					text_single = {
-						text = "[SelectLocalization( LessThan_CFixedPoint( TradeNeedGoodAmount.GetAmount, '(CFixedPoint)0' ), 'TRADE_ROUTE_PLANNER_ROUTE_NEEDS_LOSS', 'TRADE_ROUTE_PLANNER_ROUTE_NEEDS_GAIN' )]"
-						align = nobaseline
-					}
+				datamodel = "[TradeNeedColumn.GetDraftGoods]"
+				item = {
+					trade_route_need_good_amount_icon = {}
 				}
+			}
+
+			icon = {
+				visible = "[GreaterThan_int32( GetDataModelSize( TradeNeedColumn.GetDraftGoods ), '(int32)1' )]"
+				size = { 22 22 }
+				texture = "[TradeRouteNeed.GetCategory.GetSmallIcon]"
+			}
+
+			expand = {}
+
+			text_single = {
+				text = "[SelectLocalization( TradeNeedColumn.IsLostByDraft, 'TRADE_ROUTE_PLANNER_ROUTE_NEEDS_COVERED_LOSS', 'TRADE_ROUTE_PLANNER_ROUTE_NEEDS_COVERED' )]"
+				align = nobaseline
+				alwaystransparent = yes
 			}
 		}
 
@@ -968,14 +993,177 @@ types TradeRoutePlannerTypes
 				using = Mask_Rough_Edges
 			}
 
+			icon = {
+				visible = "[TradeNeedColumn.IsLostByDraft]"
+				size = { 100% 100% }
+				texture = "gfx/interface/colors/white.dds"
+				using = Color_Red_Transparent
+				using = Mask_Rough_Edges
+			}
+
 			text_single = {
 				visible = "[TradeNeedColumn.IsMetByDraft]"
 				size = { 56 26 }
 				autoresize = no
 				text = "TRADE_NEEDS_CELL_MET"
 				align = nobaseline|center
+				alwaystransparent = yes
 			}
 		}
+	}
+
+	type trade_route_need_change_tooltip = object_tooltip_pop_out {
+		blockoverride "header_additions" {
+			hbox = {
+				margin_top = 2
+				margin_right = 6
+
+				icon = {
+					visible = "[Not( TradeRouteNeed.IsCategory )]"
+					size = { 26 26 }
+					texture = "[TradeRouteNeed.GetGood.GetSmallIcon]"
+				}
+
+				icon = {
+					visible = "[TradeRouteNeed.IsCategory]"
+					size = { 26 26 }
+					texture = "[TradeRouteNeed.GetCategory.GetSmallIcon]"
+				}
+			}
+		}
+
+		blockoverride "title_text" {
+			text = "TRADE_ROUTE_PLANNER_ROUTE_NEEDS_GOOD_TITLE"
+			default_format = "#T"
+		}
+
+		blockoverride "concept_link" {
+			text = "[building_need|E]"
+		}
+
+		blockoverride "main_description" {
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				margin_top = 5
+				spacing = 4
+
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 400
+					text = "TRADE_ROUTE_PLANNER_ROUTE_NEEDS_AMOUNTS"
+				}
+
+				vbox = {
+					visible = "[GreaterThan_int32( GetDataModelSize( TradeNeedColumn.GetDraftGoods ), '(int32)1' )]"
+					layoutpolicy_horizontal = expanding
+					margin_top = 8
+					spacing = 4
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						text = "TRADE_ROUTE_PLANNER_ROUTE_NEEDS_GOODS_HEADER"
+						default_format = "#S"
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						margin_left = 12
+						spacing = 2
+
+						datamodel = "[TradeNeedColumn.GetDraftGoods]"
+						item = {
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 6
+
+								trade_route_need_good_amount_icon = {}
+
+								text_single = {
+									text = "[SelectLocalization( LessThan_CFixedPoint( TradeNeedGoodAmount.GetAmount, '(CFixedPoint)0' ), 'TRADE_ROUTE_PLANNER_ROUTE_NEEDS_LOSS', 'TRADE_ROUTE_PLANNER_ROUTE_NEEDS_GAIN' )]"
+									align = nobaseline
+								}
+
+								expand = {}
+							}
+						}
+					}
+				}
+
+				vbox = {
+					block "trade_route_need_effect_changes_visible" {
+						visible = "[DataModelHasItems( TradeNeedColumn.GetDraftEffectHoldings )]"
+					}
+					layoutpolicy_horizontal = expanding
+					margin_top = 8
+					spacing = 4
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						text = "TRADE_ROUTE_PLANNER_ROUTE_NEEDS_EFFECTS_HEADER"
+						default_format = "#S"
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						datamodel = "[TradeNeedColumn.GetDraftEffectHoldings]"
+						spacing = 4
+
+						item = {
+							vbox_trade_route_need_effect_holding = {
+								layoutpolicy_horizontal = expanding
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# A holding with each of its buildings whose need effect the route draft gains or loses listed below. datacontext: TradeNeedEffectHolding
+	type vbox_trade_route_need_effect_holding = vbox {
+		spacing = 2
+
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			text = "[TradeNeedEffectHolding.GetDisplayName]"
+			align = nobaseline
+		}
+
+		vbox = {
+			datamodel = "[TradeNeedEffectHolding.GetEffectChanges]"
+			layoutpolicy_horizontal = expanding
+			margin_left = 12
+			spacing = 2
+
+			item = {
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					alwaystransparent = no
+					text = "[TradeNeedEffectChange.GetDisplayName]"
+					align = nobaseline
+
+					using = tooltip_se
+					tooltipwidget = {
+						trade_route_need_effect_change_tooltip = {}
+					}
+				}
+			}
+		}
+	}
+
+	type trade_route_need_row_tooltip = trade_route_need_change_tooltip {
+		blockoverride "trade_route_need_effect_changes_visible" {
+			visible = no
+		}
+	}
+
+	type trade_route_need_effect_change_tooltip = building_need_single_tooltip {
+		datacontext_from_model = {
+			datamodel = "[TradeNeedEffectChange.GetBuildingNeeds]"
+			index = 0
+		}
+		datacontext = "[GetPlayer]"
 	}
 
 	# Mode bodies: fixed size lives on the widget (not on hbox/vbox). Shell sizes from active mode.
@@ -1366,6 +1554,34 @@ types TradeRoutePlannerTypes
 
 							spacer = { size = { 6 0 } }
 
+							widget = {
+								visible = "[GreaterThan_int32( TradeRoutePlanner.GetAverageRoadTier, '(int32)0' )]"
+								size = { 24 24 }
+
+								icon = {
+									name = "road_tier_icon"
+									parentanchor = center
+									size = { 24 24 }
+
+									texture = "gfx/interface/icons/terrain_types/road_tiers.dds"
+									framesize = { 60 60 }
+									frame = "[Min_int32( TradeRoutePlanner.GetAverageRoadTier, '(int32)5' )]"
+								}
+
+								icon = {
+									parentanchor = center
+									texture = "gfx/interface/buttons/button_round_frame.dds"
+									size = { 24 24 }
+
+									modify_texture = {
+										texture = "gfx/interface/colors/blue.dds"
+									}
+								}
+							}
+
+							spacer = { size = { 6 0 } }
+
+							# Debug only: the route length breakdown is a diagnostic
 							debug_square = {
 								visible = "[InDebugMode]"
 								size = { 12 12 }
@@ -1385,21 +1601,6 @@ types TradeRoutePlannerTypes
 						}
 
 						expand = {}
-					}
-
-					vbox = {
-						layoutpolicy_horizontal = expanding
-						minimumsize = { -1 22 }		# match the label row height
-						hbox = {
-							layoutpolicy_horizontal = expanding
-							text_single = {
-								visible = "[GreaterThan_int32( GetDataModelSize( TradeRoutePlanner.GetRoadsOnRoute ), '(int32)0' )]"
-								text = "TRADE_ROUTE_PLANNER_ROADS_LABEL"
-								align = nobaseline
-								tooltip = "TRADE_ROUTE_PLANNER_ROADS_TOOLTIP"
-							}
-							expand = {}
-						}
 					}
 				}
 
@@ -1441,7 +1642,7 @@ types TradeRoutePlannerTypes
 							text_single = {
 								text = "TRADE_ROUTE_PLANNER_MONTHLY_PROFIT_LABEL"
 								using = Font_Size_Small
-								max_width = 105
+								max_width = 150
 							}
 						}
 
@@ -1473,7 +1674,14 @@ types TradeRoutePlannerTypes
 
 							datacontext = "[TradeRoutePlanner.GetExpectedProfitBreakdown]"
 							tooltip_visible = "[ValueBreakdown.HasTooltip]"
-							tooltipwidget = { widget_value_breakdown_tooltip = {} }
+							tooltipwidget = {
+								widget_value_breakdown_tooltip = {
+									blockoverride "header_text"
+									{
+										text = "TRADE_ROUTE_PLANNER_DRAFT_PROFIT_LABEL"
+									}
+								}
+							}
 
 							text_single = {
 								min_width = 90
@@ -1483,9 +1691,15 @@ types TradeRoutePlannerTypes
 							}
 
 							text_single = {
-								text = "TRADE_ROUTE_PLANNER_EXPECTED_PROFIT_LABEL"
-								max_width = 105
+								text = "TRADE_ROUTE_PLANNER_DRAFT_PROFIT_LABEL"
+								max_width = 150
 							}
+						}
+
+						warning_icon = {
+							visible = "[TradeRoutePlanner.HasInvalidEntrepotImports]"
+							size = { 30 30 }
+							tooltip = "[TradeRoutePlanner.GetInvalidEntrepotImportsTooltip]"
 						}
 					}
 
@@ -2247,6 +2461,7 @@ types TradeRoutePlannerTypes
 	type vbox_recommended_trades = vbox {
 		spacing = 8
 		margin = { 8 8 }
+		datacontext = "[TradeRoutePlanner.GetTradeRouteDraft]"
 
 		background = {
 			texture = "gfx/interface/skinned/tile_window_background_subwindow.dds"
@@ -2271,11 +2486,10 @@ types TradeRoutePlannerTypes
 			margin = { 4 0 }
 			spacing = 10
 
-			text_single = {
+			text_label_left = {
 				block "recommended_trades_header" {
 					text = "TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS"
 				}
-				align = nobaseline
 			}
 
 			expand = {}
@@ -2316,37 +2530,80 @@ types TradeRoutePlannerTypes
 									size = { 25 25 }
 									allow_outside = yes
 
-									icon = {
-										size = { 25 25 }
-										texture = "gfx/interface/icons/flat_icons/plus.dds"
-										alwaystransparent = yes
-										glow = {
-											glow_radius = 4
-											using = Glow_Standard
-											using = Color_Bright_Yellow
+									container = {
+										name = "add"
+										visible = "[Not( TradeRoutePlanner.HasTradeGoodToReplace )]"
+
+										icon = {
+											size = { 25 25 }
+											texture = "gfx/interface/icons/flat_icons/plus.dds"
+											alwaystransparent = yes
+											glow = {
+												glow_radius = 4
+												using = Glow_Standard
+												using = Color_Bright_Yellow
+											}
+											state = {
+												trigger_on_create = yes
+												name = max_glow
+												next = min_glow
+												duration = 1
+												using = Animation_Curve_Default
+												glow_alpha = 0.55
+											}
+											state = {
+												name = min_glow
+												next = max_glow
+												duration = 1.6
+												using = Animation_Curve_Default
+												glow_alpha = 0.15
+											}
 										}
-										state = {
-											trigger_on_create = yes
-											name = max_glow
-											next = min_glow
-											duration = 1
-											using = Animation_Curve_Default
-											glow_alpha = 0.55
-										}
-										state = {
-											name = min_glow
-											next = max_glow
-											duration = 1.6
-											using = Animation_Curve_Default
-											glow_alpha = 0.15
+
+										button_plus = {
+											size = { 25 25 }
+											parentanchor = center
+											alwaystransparent = yes
+											inherit_visual_state = yes
 										}
 									}
 
-									button_plus = {
-										size = { 25 25 }
-										parentanchor = center
-										alwaystransparent = yes
-										inherit_visual_state = yes
+									container = {
+										name = "replace"
+										visible = "[TradeRoutePlanner.HasTradeGoodToReplace]"
+
+										icon = {
+											size = { 25 25 }
+											texture = "gfx/interface/icons/flat_icons/replace.dds"
+											alwaystransparent = yes
+											glow = {
+												glow_radius = 6
+												using = Glow_Standard
+												using = Color_Bright_Yellow
+											}
+											state = {
+												trigger_on_create = yes
+												name = max_glow
+												next = min_glow
+												duration = 1
+												using = Animation_Curve_Default
+												glow_alpha = 0.25
+											}
+											state = {
+												name = min_glow
+												next = max_glow
+												duration = 1.6
+												using = Animation_Curve_Default
+												glow_alpha = 0.1
+											}
+										}
+
+										button_replace = {
+											size = { 25 25 }
+											parentanchor = center
+											alwaystransparent = yes
+											inherit_visual_state = yes
+										}
 									}
 								}
 
@@ -2371,6 +2628,22 @@ types TradeRoutePlannerTypes
 
 			expand = {}
 		}
+
+	
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 4 0 }
+			spacing = 10
+
+			text_single = {
+				text = "TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS_INSTRUCTION"
+				align = nobaseline
+				default_format = "#I"
+			}
+
+			expand = {}
+		}
+
 	}
 
 	type vbox_best_trades = vbox_recommended_trades {
@@ -2411,12 +2684,22 @@ types TradeRoutePlannerTypes
 
 				object_tooltip_pop_out = {
 
-					block "category_header" {
-						blockoverride "title_text" {
-							margin = { 0 5 }
-							text = TRADE_GOOD_CATEGORY_NAME_AND_LEVEL
-							default_format = "#T"
+					blockoverride "header_additions" {
+						hbox = {
+							margin_right = 7
+							margin_left = -7
+
+							icon = {
+								texture = "[TradeGoodCategory.GetIcon]"
+								size = { 40 40 }
+							}
 						}
+					}
+
+					blockoverride "title_text" {
+						margin = { 0 5 }
+						text = TRADE_GOOD_CATEGORY_NAME_AND_LEVEL
+						default_format = "#T"
 					}
 
 					blockoverride "main_description" {

@@ -120,11 +120,13 @@
 			subject = scope:target
 			NOT = { scope:target = { immune_to_factions_trigger = yes } }
 		}
+		peasant_war_county_revolt_cooldown_trigger = no
 	}
 
 	# Only the capital county of the faction target may join
 	can_county_join = {
 		this = scope:faction.faction_target.capital_county
+		peasant_war_county_revolt_cooldown_trigger = no
 	}
 
 	county_create_score = {

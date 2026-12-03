@@ -314,10 +314,17 @@ types BuildQueueTypes {
 				margin = { 8 10 }
 
 				icon_building = {
+					visible = "[Not( QueueOrConstructionItem.IsDomicile )]"
 					size = { 46 46 }
 					texture = "[QueueOrConstructionItem.GetBuildingType.GetTypeIcon]"
 				}
-
+				
+				icon_building = {
+					visible = "[QueueOrConstructionItem.IsDomicile]"
+					size = { 46 46 }
+					datacontext = "[QueueOrConstructionItem.GetDomicileBuildingType.GetAssetNoValidate( QueueOrConstructionItem.GetDomicile )]"
+					texture = "[DomicileBuildingAsset.GetIcon]"
+				}
 			}
 
 			#Building Name
@@ -335,7 +342,7 @@ types BuildQueueTypes {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					text = "BUILD_QUEUE_ITEM_LOCATION_NO_TOOLTIP"
+					text = "[SelectLocalization( QueueOrConstructionItem.IsDomicile, 'BUILD_QUEUE_ITEM_NAME_LEVEL', 'BUILD_QUEUE_ITEM_LOCATION_NO_TOOLTIP' )]"
 					default_format = "#low"
 					align = left|nobaseline
 					max_width = 300
@@ -485,7 +492,14 @@ types BuildQueueTypes {
 				margin_left = -4
 
 				icon_flat_standard = {
+					visible = "[Not( QueueOrConstructionItem.IsDomicile )]"
 					texture = "[QueueOrConstructionItem.GetBuildingType.GetTypeIcon]"
+					size = { 52 49 }
+				}
+				icon_flat_standard = {
+					visible = "[QueueOrConstructionItem.IsDomicile]"
+					datacontext = "[QueueOrConstructionItem.GetDomicileBuildingType.GetAssetNoValidate( QueueOrConstructionItem.GetDomicile )]"
+					texture = "[DomicileBuildingAsset.GetIcon]"
 					size = { 52 49 }
 				}
 			}

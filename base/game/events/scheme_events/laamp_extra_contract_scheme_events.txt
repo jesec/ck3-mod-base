@@ -242,9 +242,19 @@ laamp_extra_contract_schemes.0002 = {
 					value = flag:culture
 				}
 				scope:task_contract_employer = {
-					vassal_contract_set_obligation_level = {
-						type = title_revocation_rights
-						level = 1
+					if = {
+						limit = {
+							liege ?= {
+								OR = {
+									faith = prev.faith
+									faith = { NOT = { has_doctrine_parameter = unlock_jizya_contract } }
+								}
+							}
+						}
+						vassal_contract_set_obligation_level = {
+							type = title_revocation_rights
+							level = 1
+						}
 					}
 				}				
 			}
@@ -570,6 +580,7 @@ laamp_extra_contract_schemes.0012 = {
 				random_scheme_agent_slot = {
 					limit = {
 						is_agent_slot_type = agent_lookout
+						is_filled = yes
 					}
 					slot_character = {
 						save_scope_as = agent_lookout
@@ -583,6 +594,7 @@ laamp_extra_contract_schemes.0012 = {
 				random_scheme_agent_slot = {
 					limit = {
 						is_agent_slot_type = agent_thief
+						is_filled = yes
 					}
 					slot_character = {
 						save_scope_as = agent_thief
@@ -596,6 +608,7 @@ laamp_extra_contract_schemes.0012 = {
 				random_scheme_agent_slot = {
 					limit = {
 						is_agent_slot_type = agent_infiltrator
+						is_filled = yes
 					}
 					slot_character = {
 						save_scope_as = agent_infiltrator
@@ -716,6 +729,7 @@ laamp_extra_contract_schemes.0013 = {
 				random_scheme_agent_slot = {
 					limit = {
 						is_agent_slot_type = agent_lookout
+						is_filled = yes
 					}
 					slot_character = {
 						save_scope_as = agent_lookout
@@ -729,6 +743,7 @@ laamp_extra_contract_schemes.0013 = {
 				random_scheme_agent_slot = {
 					limit = {
 						is_agent_slot_type = agent_thief
+						is_filled = yes
 					}
 					slot_character = {
 						save_scope_as = agent_thief
@@ -742,6 +757,7 @@ laamp_extra_contract_schemes.0013 = {
 				random_scheme_agent_slot = {
 					limit = {
 						is_agent_slot_type = agent_infiltrator
+						is_filled = yes
 					}
 					slot_character = {
 						save_scope_as = agent_infiltrator

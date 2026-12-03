@@ -138,22 +138,8 @@ types TradeNeedsTypes
 	type vbox_market_holding_needs = vbox {
 		layoutpolicy_horizontal = expanding
 
-		text_multi = {
-			visible = "[TradeNeedsList.ShouldShowNoNeedMessage]"
-			layoutpolicy_horizontal = expanding
-			autoresize = yes
-			margin = { 20 30 }
-
-			block "no_need_message_width" {
-				max_width = 360
-			}
-
-			text = "[SelectLocalization( TradeNeedsList.DoesMarketNeedGood, 'TRADE_NEEDS_NO_NEED_FOR_YOU_IN_MARKET', 'TRADE_NEEDS_NO_NEED_IN_MARKET' )]"
-			align = center|nobaseline
-		}
-
 		hbox = {
-			visible = "[And3( TradeNeedsList.HasGood, TradeNeedsList.ShouldShowHoldings, Not(TradeNeedsList.ShouldShowNoNeedMessage) )]"
+			visible = "[TradeNeedsList.HasGood]"
 			layoutpolicy_horizontal = expanding
 			margin = { 16 5 }
 
@@ -234,6 +220,21 @@ types TradeNeedsTypes
 					min_width = 5
 				}
 			}
+		}
+
+		text_multi = {
+			visible = "[TradeNeedsList.ShouldShowNoNeedMessage]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			autoresize = yes
+			margin = { 20 30 }
+
+			block "no_need_message_width" {
+				max_width = 360
+			}
+
+			text = "[SelectLocalization( TradeNeedsList.DoesMarketNeedGood, 'TRADE_NEEDS_NO_NEED_FOR_YOU_IN_MARKET', 'TRADE_NEEDS_NO_NEED_IN_MARKET' )]"
+			align = center|nobaseline
 		}
 
 		scrollbox = {
@@ -905,6 +906,7 @@ types TradeNeedsTypes
 		using = TradeMarket_Mouse_Entry
 
 		onclick = "[ToggleGameViewData( 'trade_market_window', TradeMarket.Self )]"
+		down = "[Or( TradeMarket.IsHovered, TradeMarket.IsSelected )]"
 
 		hbox = {
 			margin = { 8 0 }
@@ -935,7 +937,7 @@ types TradeNeedsTypes
 					name = "my_toll"
 					size = { 30 30 }
 					datacontext = "[TradeMarket.GetTollLevelForCharacter( GetPlayer )]"
-					visible = "[TradeMarket.GetLocationTitle.GetHolder.IsLocalPlayer]"
+					visible = "[TradeMarket.GetOwner.IsLocalPlayer]"
 
 					tooltipwidget = {
 						widget_market_tolls_tooltip_main_window = {

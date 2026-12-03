@@ -3,7 +3,7 @@
 ###################
 befriend_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 		is_travelling = no
 	}
 	random_events = {
@@ -71,7 +71,7 @@ befriend_ongoing = {
 ###########################
 befriend_dislike_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 		is_travelling = no
 	}
 	random_events = {
@@ -116,7 +116,7 @@ befriend_dislike_ongoing = {
 ##########################
 befriend_rival_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 		is_travelling = no
 	}
 	random_events = {

@@ -718,12 +718,19 @@ sprawl_se_asian_default = {
 	sprawl_patterns = { se_asian_low }
 }
 
+# For cultures without holding models of their own: sprawl follows the culture whose holding model they borrow
+sprawl_follow_holding = {
+	follow_holding_model = yes
+	graphical_culture = { steppe_building_gfx }
+	sprawl_patterns = { mena_big_pattern }
+}
+
 # For use with specific cities that don't want sprawl at all
 # 496 = Constantinople
 sprawl_empty = {
 	specific_provinces = { 
 		496
 	}
-	graphical_culture = { steppe_building_gfx tibetan_building_gfx }
+	graphical_culture = { tibetan_building_gfx }
 	sprawl_patterns = { empty_pattern }
 }

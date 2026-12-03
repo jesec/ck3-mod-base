@@ -41,6 +41,7 @@ set_up_new_loan_effect = {
 			INSTRUMENT = $INSTRUMENT$
 			ORIGINAL_DEBTOR = scope:debtor_temp # new loan, story_owner
 			ORIGINAL_LENDER = scope:lender_temp # new loan, same as LENDER
+			TRANSFER = no
 		}
 		loan_base_effect = {
 			LENDER = scope:lender_temp
@@ -58,6 +59,7 @@ set_up_new_loan_effect = {
 # YEARS_SINCE - and for how long (0 unless transferring loans)
 # ORIGINAL_DEBTOR - by whom originally (new story owner unless transferring loans)
 # ORIGINAL_LENDER - who was owed originally (same as LENDER unless transferring loans)
+# TRANSFER - yes when moving scope:old_loan_temp to a new debtor, which keeps its terms instead of lending again
 set_up_loan_story_effect = {
 	save_temporary_scope_as = debtor_temp
 	$LENDER$ ?= { save_temporary_scope_as = lender_temp }
@@ -93,7 +95,17 @@ set_up_loan_story_effect = {
 		}
 	}
 	# INSTRUMENT
-	if = { # use defined option if set 
+	if = { # amount_owed already includes the interest
+		limit = {
+			always = $TRANSFER$
+			exists = scope:old_loan_temp.var:instrument
+		}
+		scope:new_loan ?= {
+			set_variable = { name = instrument value = scope:old_loan_temp.var:instrument }
+			set_variable = { name = original_interest value = scope:old_loan_temp.var:original_interest }
+		}
+	}
+	else_if = { # use defined option if set 
 		limit = { $INSTRUMENT$ = flag:free }
 		loan_free_interest_effect = {
 			DEBTOR = scope:debtor_temp
@@ -446,7 +458,11 @@ loan_base_effect = {
 	$DEBTOR$ = { save_temporary_scope_as = debtor_temp }
 	save_temporary_scope_value_as = {
 		name = loan_debt_temp
-		value = scope:debtor_temp.gdp_loan_money_full_gold_value
+		value = scope:debtor_temp.gdp_loan_money_full_debt_amount
+	}
+	save_temporary_scope_value_as = {
+		name = loan_borrower_gold_temp
+		value = scope:debtor_temp.gold
 	}
 	$LENDER$ = {
 		save_temporary_scope_as = lender_temp
@@ -461,7 +477,7 @@ loan_base_effect = {
 				gold = $AMOUNT$
 			}
 		}
-		# Hook: If you don't loan the full debt amount, you only get a weak hook.
+		# Hook: If the borrower was solvent, or you don't loan the full debt amount, you only get a weak hook.
 		if = {
 			limit = {
 				OR = {
@@ -469,7 +485,10 @@ loan_base_effect = {
 					exists = scope:disguised
 					exists = scope:free
 				}
-				scope:loan_debt_temp > $AMOUNT$
+				OR = {
+					scope:loan_borrower_gold_temp > gdp_loan_money_debt_threshold_value
+					scope:loan_debt_temp > $AMOUNT$
+				}
 			}
 			if = {
 				limit = {
@@ -630,7 +649,7 @@ transfer_loan_effect = {
 			limit = { scope:old_loan_temp.var:instrument = flag:disguised }
 			add_character_flag = gdp_transfer_disguised_usury
 		}
-		if = { # Consolidate existing loans of the same instrument into one simple big loan - same lender
+		if = { # Consolidate existing loans of the same instrument into one simple big loan (same lender)
 			limit = {
 				any_owned_story = {
 					story_type = story_cycle_loan
@@ -649,10 +668,12 @@ transfer_loan_effect = {
 					add = scope:old_loan_temp.var:amount_owed
 				}
 			}
-			scope:old_loan_temp ?= { end_story = yes } # old story is deleted
+			# Clean up old story
+			scope:old_loan_temp ?= { end_story = yes }
 		}
 		else_if = { # Transfer without creating a new story (same debtor)
 			limit = { this = scope:old_loan_temp.story_owner }
+			### Tracking
 			scope:old_loan_temp = {
 				set_variable = {
 					name = lender
@@ -669,8 +690,15 @@ transfer_loan_effect = {
 					target = scope:new_debtor_temp
 				}
 			}
+			### Relation
+			if = {
+				limit = {
+					NOT = { has_relation_creditor = scope:new_lender_temp }
+				}
+				set_relation_creditor = scope:new_lender_temp
+			}
 		}
-		else = { # Transfer by creating a new story (same lender)
+		else = { # Transfer by creating a new story
 			set_variable = {
 				name = inheriting_loan
 				value = scope:old_loan_temp.var:original_debtor
@@ -683,6 +711,7 @@ transfer_loan_effect = {
 				YEARS_SINCE = scope:old_loan_temp.var:years_since
 				ORIGINAL_DEBTOR = scope:old_loan_temp.var:original_debtor
 				ORIGINAL_LENDER = scope:old_loan_temp.var:original_lender
+				TRANSFER = yes
 			}
 			scope:old_loan_temp ?= { end_story = yes } # old story is deleted
 		}
@@ -692,25 +721,183 @@ transfer_loan_effect = {
 			gdp_move_disguised_usury_secret_effect = yes
 		}
 	}
+	# Parcel out new hook
+	scope:new_lender_temp = {
+		if = {
+			limit = {
+				exists = scope:old_lender_temp
+				this != scope:old_lender_temp
+				scope:old_lender_temp = {
+					is_alive = yes
+					has_hook_of_type = {
+						target = scope:new_debtor_temp
+						type = strong_loan_hook
+					}
+				}
+				NOT = {
+					has_hook_of_type = {
+						target = scope:new_debtor_temp
+						type = strong_loan_hook
+					}
+				}
+				can_add_hook = {
+					target = scope:new_debtor_temp
+					type = strong_loan_hook
+				}
+			}
+			add_hook = {
+				target = scope:new_debtor_temp
+				type = strong_loan_hook
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_hook_of_type = {
+						target = scope:new_debtor_temp
+						type = strong_loan_hook
+					}
+				}
+				can_add_hook = {
+					target = scope:new_debtor_temp
+					type = weak_loan_hook
+				}
+			}
+			add_hook = {
+				target = scope:new_debtor_temp
+				type = weak_loan_hook
+			}
+		}
+	}
+	# Clean up any lingering invalid relations/hooks/trackers
+	scope:old_debtor_temp = {
+		if = {
+			limit = {
+				exists = scope:old_lender_temp
+				scope:old_lender_temp = { is_alive = yes }
+				NOT = {
+					any_owned_story = {
+						story_type = story_cycle_loan
+						var:lender ?= scope:old_lender_temp
+					}
+				}
+			}
+			hidden_effect = {
+				# Relation
+				if = {
+					limit = { has_relation_creditor = scope:old_lender_temp }
+					remove_relation_creditor = scope:old_lender_temp
+				}
+				scope:old_lender_temp = {
+					# Hooks
+					if = {
+						limit = {
+							scope:old_debtor_temp = { is_alive = yes } # prevent errors
+						}
+						if = {
+							limit = {
+								has_hook_of_type = {
+									target = scope:old_debtor_temp
+									type = strong_loan_hook
+								}
+							}
+							remove_hook = {
+								target = scope:old_debtor_temp
+								type = strong_loan_hook
+							}
+						}
+						if = {
+							limit = {
+								has_hook_of_type = {
+									target = scope:old_debtor_temp
+									type = weak_loan_hook
+								}
+							}
+							remove_hook = {
+								target = scope:old_debtor_temp
+								type = weak_loan_hook
+							}
+						}
+					}
+					# Trackers
+					if = {
+						limit = {
+							any_in_list = {
+								variable = owes_me_money
+								this = scope:old_debtor_temp
+							}
+						}
+						remove_list_variable = {
+							name = owes_me_money
+							target = scope:old_debtor_temp
+						}
+					}
+				}
+			}
+		}
+	}
 }
 
 repay_and_end_loan_story_effect = { # to handle repayment centrally
+	partially_repay_and_end_loan_story_effect = { AMOUNT = var:amount_owed }
+}
+
+partially_repay_and_end_loan_story_effect = { # lender accepts AMOUNT and forgives the rest
 	save_temporary_scope_as = loan_temp
 	var:lender = { save_temporary_scope_as = lender_temp }
 	story_owner = { save_temporary_scope_as = debtor_temp }
+	save_temporary_scope_value_as = {
+		name = repaid_gold_temp
+		value = {
+			value = $AMOUNT$
+			max = scope:loan_temp.var:amount_owed
+		}
+	}
+	save_temporary_scope_value_as = {
+		name = forgiven_gold_temp
+		value = {
+			value = scope:loan_temp.var:amount_owed
+			subtract = scope:repaid_gold_temp
+		}
+	}
 	scope:lender_temp = {
 		send_interface_toast = {
 			type = event_toast_effect_neutral
-			title = loan_repaid_toast_title
+			title = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { scope:forgiven_gold_temp > 0 }
+						desc = loan_settled_toast_title
+					}
+					desc = loan_repaid_toast_title
+				}
+			}
 			right_icon = scope:debtor_temp
 			scope:debtor_temp = {
 				send_interface_toast = {
 					type = event_toast_effect_neutral
-					title = loan_repaid_toast_title
+					title = {
+						first_valid = {
+							triggered_desc = {
+								trigger = { scope:forgiven_gold_temp > 0 }
+								desc = loan_settled_toast_title
+							}
+							desc = loan_repaid_toast_title
+						}
+					}
 					right_icon = scope:lender_temp
 					pay_short_term_gold = {
-						gold = scope:loan_temp.var:amount_owed
+						gold = scope:repaid_gold_temp
 						target = scope:lender_temp
+					}
+					if = {
+						limit = { scope:forgiven_gold_temp > 0 }
+						custom_description = {
+							text = gdp_loan_cut_losses_forgiven_tt
+							subject = scope:debtor_temp
+							object = scope:lender_temp
+							value = scope:forgiven_gold_temp
+						}
 					}
 				}
 			}
@@ -724,7 +911,7 @@ repay_and_end_loan_story_effect = { # to handle repayment centrally
 					value = lifestyle_merchant_xp_gain_minor_value
 				}
 				merchant_creditor_capstone_prestige_effect = yes
-				gdp_merchant_creditor_loan_acumen_effect = { GOLD = scope:loan_temp.var:amount_owed }
+				gdp_merchant_creditor_loan_acumen_effect = { GOLD = scope:repaid_gold_temp }
 			}
 		}
 	}

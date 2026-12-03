@@ -12,14 +12,11 @@
 
 	allowed_against_character = {
 		scope:attacker = {
-			joined_faction = {
+			joined_faction ?= {
 				faction_leader = scope:attacker
 				any_faction_county_member = {
 					holder = {
-						OR = {
-							is_vassal_or_below_of = scope:defender
-							this = scope:defender
-						}
+						target_is_same_character_or_above = scope:defender
 					}
 				}
 			}

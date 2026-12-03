@@ -35,6 +35,12 @@ manage_new_luxury_contract_effect = {
 		limit = {
 			is_ai = yes
 			exists = scope:luxury_contract
+			NOT = {
+				AND = {
+					is_landed = yes
+					is_at_war = yes
+				}
+			}
 		}
 		accept_task_contract = scope:luxury_contract
 	}
@@ -47,9 +53,13 @@ save_random_region_province_effect = {
 			region = $REGION$
 			limit = {
 				duchy.title_capital_county ?= this
+				title_province ?= { gdp_contract_location_outside_own_realm_trigger = { MERCHANT = root } }
 				any_county_province = { gdp_find_curio_poi_province_trigger = yes }
 			}
-			alternative_limit = { duchy.title_capital_county ?= this }
+			alternative_limit = {
+				duchy.title_capital_county ?= this
+				title_province ?= { gdp_contract_location_outside_own_realm_trigger = { MERCHANT = root } }
+			}
 			weight = {
 				base = 1
 				modifier = { add = prosperity_level }
@@ -81,6 +91,7 @@ save_random_region_province_effect = {
 			region = $REGION$
 			limit = {
 				duchy.title_capital_county ?= this
+				title_province ?= { gdp_contract_location_outside_own_realm_trigger = { MERCHANT = root } }
 				exists = root.var:target_animal_type
 				title_province ?= {  
 					switch = {

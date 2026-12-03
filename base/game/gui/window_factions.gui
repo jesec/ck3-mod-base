@@ -282,7 +282,7 @@ window = {
 					# Outer container for factions against players liege
 					scrollbox = {
 						name = "against_liege"
-						visible = "[Or( GetVariableSystem.Exists( 'my_factions' ), And( FactionsWindow.IsPrimaryTitleTitular, Not( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_ecclesiastical' ) ) ) )]"
+						visible = "[GetVariableSystem.Exists( 'my_factions' )]"
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
 
@@ -807,19 +807,19 @@ types  FactionWindow
 				### Faction at war
 				hbox = {
 					layoutpolicy_horizontal = expanding
-	
+
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						name = "faction_in_war"
 						visible = "[Faction.IsAtWar]"
 						margin_top = 10
 						spacing = -2
-	
+
 						icon = {
 							texture = "gfx/interface/icons/character_interactions/icon_coax_to_war.dds"
 							size = { 64 64 }
 						}
-	
+
 						text_multi = {
 							layoutpolicy_horizontal = expanding
 							text = "FACTIONS_WINDOW_FACTION_AT_WAR"
@@ -829,7 +829,7 @@ types  FactionWindow
 							autoresize = yes
 						}
 					}
-	
+
 					expand = {}
 				}
 

@@ -937,6 +937,37 @@ burgher_form_civic_league_effect = {
 	}
 }
 
+burgher_self_rule_save_liege_effect = {
+	clear_saved_scope = $SAVE_AS$
+	$HOLDER$ = {
+		if = {
+			limit = {
+				is_independent_ruler = no
+				top_liege = { gdp_can_have_free_cities_trigger = yes }
+			}
+			top_liege = { save_scope_as = $SAVE_AS$ }
+		}
+		else_if = {
+			limit = { highest_held_title_tier > tier_duchy }
+			save_scope_as = $SAVE_AS$
+		}
+		else_if = {
+			limit = {
+				liege ?= { highest_held_title_tier > tier_duchy }
+			}
+			liege = { save_scope_as = $SAVE_AS$ }
+		}
+		else_if = {
+			limit = {
+				liege ?= {
+					liege ?= { highest_held_title_tier > tier_duchy }
+				}
+			}
+			liege.liege = { save_scope_as = $SAVE_AS$ }
+		}
+	}
+}
+
 burgher_win_self_rule_effect = {
 	$LEADER$ = { save_scope_as = burgher_ruler }
 	$COUNTY$ = { save_scope_as = freed_county }
@@ -947,12 +978,9 @@ burgher_win_self_rule_effect = {
 
 		$COUNTY$.holder = { save_scope_as = former_holder }
 
-		scope:freed_county = { add_to_list = burgher_won_titles }
-
-		ep3_become_landed_save_liege_effect = {
-			TITLE_GIVER = scope:former_holder
-			ALWAYS_INDEPENDENT = no
-			TITLE_LIST = burgher_won_titles
+		burgher_self_rule_save_liege_effect = {
+			HOLDER = scope:former_holder
+			SAVE_AS = new_liege
 		}
 
 		create_title_and_vassal_change = {
@@ -1004,9 +1032,8 @@ burgher_win_self_rule_effect = {
 				exists = scope:new_liege
 				OR = {
 					scope:new_liege = scope:former_holder
-					AND = {
-						exists = scope:former_holder.liege
-						scope:new_liege = scope:former_holder.liege
+					scope:former_holder = {
+						any_liege_or_above = { this = scope:new_liege }
 					}
 				}
 			}

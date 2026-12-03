@@ -1,0 +1,27 @@
+﻿### Brief: key ( database key )
+# Cells for holding sprawl buildings, used by sprawl_patterns in common/holding_sprawl_graphics.
+# Each node holds at most one building, so the node count caps the building count.
+# Tiers fill nodes in file order, highest priority first, so list the nodes to fill first at the top.
+# Randomized tiers, resource buildings and trade posts take random nodes.
+# Nodes outside the province, near its border, on steep slopes, or too close to the holding
+# or its districts stay empty.
+# A pattern with no nodes removes all sprawl, resources included.
+# Preview: game/tools/sprawl_pattern_viewer/sprawl_pattern_viewer.html
+#
+key = {
+	### Brief: node ( x y rotation, repeatable )
+	# Offset from the holding in map units, and the building's rotation in degrees.
+	# Follows the holding's rotation and scale.
+	#
+	node = { 3.6 1.7 45 }
+}
+
+## Examples ##
+
+small_pattern = {
+	node = { 3.6 1.7 0 }
+	node = { -3.5 -2.6 90 }
+	node = { 0.1 4.4 180 }
+}
+
+empty_pattern = {}

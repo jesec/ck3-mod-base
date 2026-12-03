@@ -61,7 +61,7 @@
  JAPAN_DEMAND_ADMINISTRATIVE_WAR_NAME: "[ConcatIfNeitherEmpty('$ORDER|q$', ' ')][ATTACKER.GetPrimaryTitle.GetAdjective|U]e erzwungene Verwaltungseingliederung von [DEFENDER.GetPrimaryTitle.GetBaseNameNoTier]"
  JAPAN_DEMAND_ADMINISTRATIVE_WAR_NAME_BASE: "[ATTACKER.GetPrimaryTitle.GetAdjective|U]-[DEFENDER.GetPrimaryTitle.GetName]"
  japan_demand_administrative_cb_victory_desc: "Alle Lande von [defender.GetShortUIName|U] werden beschlagnahmt und an [Select_CString(attacker.GetTopLiege.IsFemale, 'die', 'den')] [attacker.GetTopLiege.GetTitleAsNameNoTooltip] zurückgegeben."
- japan_demand_administrative_cb_victory_vassal_desc: "Euer Dienst für „[attacker.GetTopLiege.GetPrimaryTitle.GetDefinitiveNameNoTooltip]“ wird Anerkennung finden."
+ japan_demand_administrative_cb_victory_vassal_desc: "Euer Dienst für [attacker.GetTopLiege.GetPrimaryTitle.GetNameNoTooltip] wird Anerkennung finden."
  japan_demand_administrative_cb_white_peace_desc: "[defender.GetShortUIName|U] bleibt ein [soryo|E]-[vassal|E]."
  japan_demand_administrative_cb_defeat_desc: "Da [attacker.GetShortUIName] kein [attacker.GetTopLiege.GetTitleAsNameNoTooltip] ist, bleibt [defender.GetShortUIName] ein [soryo|E]-[vassal|E]."
  japan_demand_administrative_cb_defeat_desc_independence: "Da [attacker.GetShortUIName|U] [Select_CString(attacker.GetTopLiege.IsFemale, 'die', 'der')] [attacker.GetTopLiege.GetTitleAsNameNoTooltip] ist, werden [defender.GetShortUIName] und alle [Concept('allies', 'Verbündeten')|E] [Concept('independent', 'unabhängige')|E] [soryo|E]-[realms|E]."
@@ -97,7 +97,7 @@
  japan_imperial_reconquest_cb_ended_invalid.desc: "[war.GetName] endete: [defender.GetShortUIName|U] hat sich dem [realm|E] angeschlossen oder hält keine gültige Ziel-[county|E]"
  japan_imperial_reconquest_cb_warning_japan_tt: "@warning_icon! #X Wenn Ihr den [war|E] verliert, werden [defender.GetShortUIName] und [recipient.Custom('DE_PRO_POS_S_3P')]e [Concept('allies', 'Verbündeten')|E] [Concept('independent', 'unabhängige')|E] [soryo|E]-[realms|E]#!"
  japan_imperial_reconquest_cb_neighbour_tt: "[defender.GetShortUIName|U] hält keine angrenzende [county|E]"
- tgp_japan_reconquest_war_valid_de_jure_tt: "Ziel muss ein [Concept('de_jure', 'De-jure')|E]-Teil von [GetTitleByKey('e_japan').GetDefinitiveName] sein"
+ tgp_japan_reconquest_war_valid_de_jure_tt: "Ziel muss ein [Concept('de_jure', 'De-jure')|E]-Teil von [GetTitleByKey('e_japan').GetName] sein"
  japan_imperial_reconquest_cb_cost_tt: "[counties|E]"
  ##################################################
  # MAINTAIN SORYO WAR
@@ -137,7 +137,7 @@
  # CEREMONIAL CLAIMANT FACTION WAR
  ##################################################
  ceremonial_claimant_faction_war: "Zeremonien-Anspruchstellerfraktion"
- CEREMONIAL_CLAIMANT_WAR_NAME: "Krieg um den Anspruch von [CLAIMANT.GetTitledFirstName] auf [TITLE.GetDefinitiveName]"
+ CEREMONIAL_CLAIMANT_WAR_NAME: "Krieg um den Anspruch von [CLAIMANT.GetTitledFirstName] auf [TITLE.GetName]"
  ceremonial_claimant_faction_war_victory_desc: "Der [claimant|E] wird [ceremonial_liege|E]."
  ceremonial_claimant_faction_war_white_peace_desc: "Der [ceremonial_liege|E] bleibt unverändert. Ein [Concept('revoke_title_reason', 'Titelaberkennungsgrund')|E] wird gegen alle aufständischen Vasallen vergeben."
  ceremonial_claimant_faction_war_defeat_desc: "Der [ceremonial_liege|E] bleibt unverändert. Alle aufständischen [vassals|E] werden [imprisoned|El]."

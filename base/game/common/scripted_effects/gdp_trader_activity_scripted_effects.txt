@@ -170,19 +170,23 @@ gdp_trader_start_round_effect = {
 		}
 		# Already at the target market? Start the scheme directly.
 		if = {
-			limit = { location = scope:gdp_next_market.trade_market_owner.title_province }
+			limit = { location = scope:gdp_next_market.trade_market_capital.title_province }
 			gdp_trader_start_work_scheme_effect = yes
 		}
 		# Otherwise travel there; scheme starts on arrival via on_gdp_trader_arrived_at_market.
 		else = {
 			gdp_trader_cancel_owned_travel_effect = yes
 			start_travel_plan = {
-				destination = scope:gdp_next_market.trade_market_owner.title_province
+				destination = scope:gdp_next_market.trade_market_capital.title_province
 				on_arrival_on_action = on_gdp_trader_arrived_at_market
 				on_arrival_destinations = first
 			}
 			current_travel_plan ?= { set_variable = gdp_trader_travel_plan }
 		}
+	}
+	else_if = {
+		limit = { NOT = { exists = assigned_trade_route } }
+		remove_variable = gdp_trader_return_request_grace
 	}
 }
 
@@ -280,6 +284,8 @@ gdp_trader_scheme_invalidated_effect = {
 			}
 		}
 		else_if = {
+			limit = { NOT = { exists = assigned_trade_route } }
+			remove_variable = gdp_trader_return_request_grace
 			limit = {
 				current_travel_plan ?= {
 					travel_plan_owner = prev
@@ -554,6 +560,7 @@ gdp_trader_request_return_home_effect = {
 		limit = {
 			stress >= gdp_trader_stress_letter_threshold_value
 			NOT = { has_character_flag = gdp_trader_stress_return_requested }
+			NOT = { has_variable = gdp_trader_return_request_grace }
 			assigned_trade_route.trade_route_owner ?= {
 				is_ai = no
 				NOT = { this = scope:trader }
@@ -592,11 +599,23 @@ gdp_return_trade_envoys_effect = {
 		limit = { has_trader = yes }
 		trader = {
 			remove_character_flag = gdp_trader_stress_return_requested
+			remove_variable = gdp_trader_return_request_grace
 			every_scheme = {
 				limit = { gdp_trader_is_activity_scheme_trigger = yes }
 				end_scheme = yes
 			}
 			gdp_trader_cancel_owned_travel_effect = yes
+		}
+	}
+}
+
+# Character scope (trader)
+gdp_trader_start_return_request_grace_effect = {
+	if = {
+		limit = { NOT = { has_variable = gdp_trader_return_request_grace } }
+		set_variable = {
+			name = gdp_trader_return_request_grace
+			years = 5
 		}
 	}
 }
@@ -607,6 +626,8 @@ gdp_send_trade_envoys_effect = {
 	every_trade_route = {
 		limit = { has_trader = yes }
 		trader = {
+			remove_variable = gdp_trader_return_request_grace
+			gdp_trader_start_return_request_grace_effect = yes
 			gdp_trader_start_round_effect = yes
 		}
 	}
@@ -625,6 +646,7 @@ gdp_trade_envoys_resume_idle_traders_effect = {
 						any_scheme = { gdp_trader_is_activity_scheme_trigger = yes }
 					}
 				}
+				gdp_trader_start_return_request_grace_effect = yes
 				gdp_trader_start_round_effect = yes
 			}
 		}

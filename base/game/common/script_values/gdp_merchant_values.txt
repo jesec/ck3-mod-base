@@ -162,7 +162,7 @@ merchant_promote_diligence_decision_cooldown_years_value = {
 	value = 20
 	if = {
 		limit = { has_perk = large_levies_perk }
-		value = 10
+		subtract = 10
 	}
 }
 merchant_promote_diligence_unity_loss_value = {
@@ -340,48 +340,61 @@ merchant_chance_score_value = {
 	}
 }
 
-# value based on how well/poorly the war being sponsored is going for the ruler (use on the merchant)
+# value based on how well/poorly the war being sponsored is going for the ruler (use on the merchant, or on an unlanded patrician sponsoring their liege)
 sponsor_war_value = {
-	value = suzerain.medium_gold_value
-	suzerain = {
-		save_temporary_scope_as = patron_temp
-		every_character_war = {
-			if = {
-				limit = { is_defender = scope:patron_temp }
-				add = {
-					value = 0
-					if = {
-						limit = { defender_war_score > attacker_war_score }
-						add = defender_war_score
-						divide = -2
-					}
-					else = {
-						add = attacker_war_score
-						multiply = 0.5
-					}
-					max = 50
-					min = -50
+	if = {
+		limit = { gdp_is_unlanded_patrician_trigger = yes }
+		liege ?= {
+			add = medium_gold_value
+			add = sponsor_war_ruler_war_score_value
+		}
+	}
+	else = {
+		value = suzerain.medium_gold_value
+		suzerain = { add = sponsor_war_ruler_war_score_value }
+	}
+	min = 50
+}
+
+# Ruler scope: the ruler whose war is being sponsored
+sponsor_war_ruler_war_score_value = {
+	value = 0
+	save_temporary_scope_as = sponsored_ruler_temp
+	every_character_war = {
+		if = {
+			limit = { is_defender = scope:sponsored_ruler_temp }
+			add = {
+				value = 0
+				if = {
+					limit = { defender_war_score > attacker_war_score }
+					add = defender_war_score
+					divide = -2
 				}
+				else = {
+					add = attacker_war_score
+					multiply = 0.5
+				}
+				max = 50
+				min = -50
 			}
-			else = {
-				add = {
-					value = 0
-					if = {
-						limit = { attacker_war_score > defender_war_score }
-						add = attacker_war_score
-						divide = -2
-					}
-					else = {
-						add = defender_war_score
-						multiply = 0.5
-					}
-					max = 50
-					min = -50
+		}
+		else = {
+			add = {
+				value = 0
+				if = {
+					limit = { attacker_war_score > defender_war_score }
+					add = attacker_war_score
+					divide = -2
 				}
+				else = {
+					add = defender_war_score
+					multiply = 0.5
+				}
+				max = 50
+				min = -50
 			}
 		}
 	}
-	min = 50
 }
 
 merchant_marriage_gold_value = {
@@ -1545,29 +1558,38 @@ binding_oaths_broken_word_acumen_loss_value = {
 
 gdp_loan_money_debt_threshold_value = -25
 
-# Loan Gold cap so that we allow players to loan partial debts
-gdp_loan_money_max_gold_value = {
-	value = major_gold_value
-	multiply = {
-		value = highest_held_title_tier
-		add = -1
-		min = 1
+
+gdp_loan_money_gold_value = {
+	add = major_gold_value
+	min = 50
+	add = {
+		value = 20
+		multiply = gdp_loan_money_gold_value_scale_by_tier
+		subtract = 20
 	}
-	multiply = 0.5
+	if = {
+		limit = { ai_greed > 0 }
+		add = {
+			value = ai_greed
+			divide = 4
+		}
+	}
+}
+
+gdp_loan_money_gold_value_scale_by_tier = {
+	value = 0
+	if = {
+		limit = { exists = primary_title }
+		add = primary_title.tier
+	}
+	min = 1
 }
 
 # Total amount of gold to clear debt
-gdp_loan_money_full_gold_value = {
+gdp_loan_money_full_debt_amount = {
 	value = gold
 	multiply = -1
 	min = 0
-	ceiling = yes
-}
-
-# Player gold limit, to make large debts more manageable
-gdp_loan_money_gold_value = {
-	value = gdp_loan_money_full_gold_value
-	max = gdp_loan_money_max_gold_value
 	ceiling = yes
 }
 
@@ -1579,24 +1601,28 @@ gdp_loan_principal_value = {
 				exists = scope:disguised
 				exists = scope:free
 			}
-			gold < 0
 		}
+		# If the recipient is in debt, and we can clear the debt, we should. The AI always will.
 		if = {
 			limit = {
+				gold <= gdp_loan_money_debt_threshold_value
 				OR = {
 					scope:actor ?= { is_ai = yes }
-					scope:actor.gold >= gdp_loan_money_full_gold_value
+					scope:actor.gold >= gdp_loan_money_full_debt_amount
 				}
 			}
-			value = gdp_loan_money_full_gold_value
+			value = gdp_loan_money_full_debt_amount
+			# Plus a little extra for charity
+			add = miniscule_gold_value
 		}
-		else = {
-			value = gdp_loan_money_gold_value
-		}
+		else = { value = gdp_loan_money_gold_value }
 	}
-	else = {
-		value = major_gold_value
-	}
+	else = { value = gdp_loan_money_gold_value }
+}
+
+gdp_loan_money_war_chest_gold_after_loan_value = {
+	value = war_chest_gold
+	add = gdp_loan_principal_value
 }
 
 gdp_loan_open_interest_rate_value = {
@@ -1644,6 +1670,62 @@ gdp_loan_ruinous_debt_value = {
 gdp_loan_less_interest_value = {
 	value = var:amount_owed
 	subtract = var:original_interest
+}
+
+# Debtor scope
+gdp_loan_cut_losses_gold_value = {
+	value = current_gold_value
+	min = 0
+}
+
+# Debtor scope, in demand_repayment_interaction
+gdp_demand_repayment_oldest_owed_value = {
+	value = 0
+	ordered_owned_story = {
+		limit = {
+			story_type = story_cycle_loan
+			var:lender = scope:actor
+			var:years_since >= 2
+		}
+		order_by = var:years_since
+		add = var:amount_owed
+	}
+}
+
+# Debtor scope, in demand_repayment_interaction; share of the loan forgiven by Cut Losses, 0 to 1
+gdp_demand_repayment_cut_losses_forgiven_share_value = {
+	value = gdp_demand_repayment_oldest_owed_value
+	subtract = gdp_loan_cut_losses_gold_value
+	divide = {
+		value = gdp_demand_repayment_oldest_owed_value
+		min = 1
+	}
+	min = 0
+	max = 1
+}
+
+# Debtor scope, in sell_loan_interaction; everything still owed to scope:actor
+gdp_sell_loan_owed_value = {
+	value = 0
+	every_owned_story = {
+		limit = {
+			story_type = story_cycle_loan
+			var:lender ?= scope:actor
+		}
+		add = var:amount_owed
+	}
+}
+
+# Chance that the buyer uncovers disguised interest, in sell_loan_interaction
+gdp_sell_loan_discovery_chance_value = {
+	value = 20
+	add = {
+		value = scope:recipient.stewardship
+		subtract = scope:actor.intrigue
+		multiply = 2
+	}
+	min = 5
+	max = 75
 }
 
 gdp_commission_route_cost_value = {
@@ -1837,3 +1919,235 @@ merchant_trade_hook_sponsor_repayment_value = {
 }
 
 merchant_sponsor_construction_xp_value = 3
+
+### Current Situation trade competition
+# root is the player throughout. Shares are estimates from base character Competitiveness, without trader, route or market bonuses and without route demand.
+# Only primary goods count, as secondary goods only get the capacity the primary good leaves. Every market and route weighs the same.
+
+# Smallest estimated share of the player's trade for a competitor to be listed
+gdp_main_trade_competitor_min_share_value = 0.05
+
+gdp_trade_competitiveness_value = {
+	value = trade_competitiveness
+}
+
+# Number of market and primary good pairs on root's profit routes
+gdp_player_trade_pair_count_value = {
+	value = 0
+	every_trade_route = {
+		limit = {
+			is_profit_route = yes
+			exists = primary_trade_good
+		}
+		every_trade_market_on_route = { add = 1 }
+	}
+}
+
+# this = trade good, scope:trade_competitor_temp = competitor, scope:player_market_temp = a market on one of root's routes
+# The competitor's Competitiveness over that of every trade ruler carrying this good through the market, root included
+gdp_trade_competitor_pair_share_value = {
+	value = 0
+	save_temporary_scope_as = player_good_temp
+	if = {
+		limit = {
+			scope:trade_competitor_temp = {
+				potential_trade_rival = {
+					target = root
+					trade_market = scope:player_market_temp
+					trade_good_type = scope:player_good_temp
+				}
+			}
+		}
+		add = scope:trade_competitor_temp.trade_competitiveness
+		divide = {
+			value = root.trade_competitiveness
+			scope:player_market_temp = {
+				every_potential_trade_rival_in_market = {
+					target = root
+					trade_good_type = scope:player_good_temp
+					limit = { gdp_is_trade_ruler_trigger = yes }
+					add = trade_competitiveness
+				}
+			}
+			min = 1
+		}
+	}
+}
+
+# this = trade market the competitor contests, scope:trade_competitor_temp = competitor
+# Summed pair shares over the primary goods of root's profit routes through this market
+gdp_trade_competitor_market_share_value = {
+	value = 0
+	save_temporary_scope_as = player_market_temp
+	root = {
+		every_trade_route = {
+			limit = {
+				is_profit_route = yes
+				any_trade_market_on_route = { this = scope:player_market_temp }
+			}
+			primary_trade_good ?= {
+				add = gdp_trade_competitor_pair_share_value
+			}
+		}
+	}
+}
+
+# this = competitor. Average pair share over root's profit routes: the competitor's estimated cut of root's trade
+# The pair count comes from gdp_gather_trade_competitors_effect when it ran, otherwise it is counted here
+gdp_trade_competitor_average_share_value = {
+	value = 0
+	save_temporary_scope_as = trade_competitor_temp
+	root = {
+		every_trade_route = {
+			limit = { is_profit_route = yes }
+			save_temporary_scope_as = player_route_temp
+			every_trade_market_on_route = {
+				limit = { gdp_trade_competitor_contests_market_trigger = yes }
+				save_temporary_scope_as = player_market_temp
+				scope:player_route_temp.primary_trade_good ?= {
+					add = gdp_trade_competitor_pair_share_value
+				}
+			}
+		}
+	}
+	divide = {
+		value = 0
+		if = {
+			limit = { exists = scope:player_trade_pair_count_temp }
+			add = scope:player_trade_pair_count_temp
+		}
+		else = {
+			root = {
+				add = gdp_player_trade_pair_count_value
+			}
+		}
+		min = 1
+	}
+}
+
+# this = competitor. Cheap upper bound on gdp_trade_competitor_average_share_value, to skip its per-market sums
+# A pair share can be no more than the competitor's Competitiveness over theirs plus root's
+gdp_trade_competitor_share_upper_bound_value = {
+	value = 0
+	save_temporary_scope_as = trade_competitor_temp
+	root = {
+		every_trade_route = {
+			limit = {
+				is_profit_route = yes
+				primary_trade_good ?= { save_temporary_scope_as = player_good_temp }
+			}
+			every_trade_market_on_route = {
+				limit = {
+					save_temporary_scope_as = player_market_temp
+					scope:trade_competitor_temp = {
+						potential_trade_rival = {
+							target = root
+							trade_market = scope:player_market_temp
+							trade_good_type = scope:player_good_temp
+						}
+					}
+				}
+				add = 1
+			}
+		}
+	}
+	multiply = scope:trade_competitor_temp.trade_competitiveness
+	divide = {
+		value = root.trade_competitiveness
+		add = scope:trade_competitor_temp.trade_competitiveness
+		min = 1
+	}
+	divide = {
+		value = 0
+		if = {
+			limit = { exists = scope:player_trade_pair_count_temp }
+			add = scope:player_trade_pair_count_temp
+		}
+		else = {
+			root = {
+				add = gdp_player_trade_pair_count_value
+			}
+		}
+		min = 1
+	}
+}
+
+# Loc only: root = player, scope:recipient = competitor
+gdp_main_trade_competitor_share_loc_value = {
+	value = 0
+	scope:recipient = {
+		add = gdp_trade_competitor_average_share_value
+	}
+}
+
+# this = trade good category, scope:expertise_target_temp = Steal Goods Expertise target
+# Target's company Expertise level in the category minus root's
+gdp_steal_expertise_category_gap_value = {
+	value = 0
+	save_temporary_scope_as = gap_category_temp
+	scope:expertise_target_temp = {
+		every_held_title = {
+			limit = { gdp_merchant_company_title_trigger = yes }
+			add = "trade_good_category_level(scope:gap_category_temp)"
+		}
+	}
+	root = {
+		every_held_title = {
+			limit = { gdp_merchant_company_title_trigger = yes }
+			subtract = "trade_good_category_level(scope:gap_category_temp)"
+		}
+	}
+}
+
+# this = Steal Goods Expertise target. Categories of root's primary route goods where the target's company is ahead. Expects list player_route_categories_temp
+gdp_steal_expertise_route_category_count_value = {
+	value = 0
+	save_temporary_scope_as = expertise_target_temp
+	every_in_list = {
+		list = player_route_categories_temp
+		limit = { gdp_steal_expertise_category_gap_value > 0 }
+		add = 1
+	}
+}
+
+# this = Steal Goods Expertise target. Every category where the target's company is ahead of root's
+gdp_steal_expertise_category_count_value = {
+	value = 0
+	save_temporary_scope_as = expertise_target_temp
+	every_trade_good_category = {
+		limit = {
+			has_trade_good_category_xp_track = yes
+			save_temporary_scope_as = category_temp
+			scope:expertise_target_temp = {
+				gdp_company_category_expertise_higher_than_trigger = { OTHER = root }
+			}
+		}
+		add = 1
+	}
+}
+
+# Character scope (trader). Share of the current scheme phase done, for the map pin progress ring
+gdp_trader_pin_scheme_progress_value = {
+	value = 0
+	every_scheme = {
+		limit = { gdp_trader_is_activity_scheme_trigger = yes }
+		add = {
+			value = scheme_progress
+			divide = {
+				value = scheme_phase_duration
+				min = 1
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Character scope (trader). Above 0 while a scheme runs, so the map pin shows the progress ring
+gdp_trader_pin_scheme_count_value = {
+	value = 0
+	every_scheme = {
+		limit = { gdp_trader_is_activity_scheme_trigger = yes }
+		add = 1
+	}
+}

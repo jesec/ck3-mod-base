@@ -643,9 +643,9 @@ carnival_house_relation_good = {
 				is_ai = yes
 				is_adult = yes
 				is_powerful_vassal = yes
-				house = { save_temporary_scope_as = first_house }
 			}
 			save_scope_as = first
+			house = { save_scope_as = first_house }
 		}
 		random_attending_character = {
 			limit = {
@@ -728,10 +728,10 @@ carnival_house_relation_bad = {
 				is_ai = yes
 				is_adult = yes
 				is_powerful_vassal = yes
-				house = { save_temporary_scope_as = first_house }
 				
 			}
 			save_scope_as = first
+			house = { save_scope_as = first_house }
 		}
 		random_attending_character = {
 			limit = {
@@ -770,7 +770,7 @@ carnival_house_relation_bad = {
 				}
 				reverse_add_opinion = {
 					modifier = bad_house_diplomacy_opinion
-					target = scope:first
+					target = scope:second
 				}
 			}
 		}
@@ -786,6 +786,7 @@ carnival_brawl = {
 			is_ai = yes
 			is_male = yes
 			is_adult = yes
+			can_start_single_combat_trigger = yes
 			NOT = { has_trait = wounded }
 			save_temporary_scope_as = combatant_01
 			any_courtier_or_guest = {
@@ -793,6 +794,7 @@ carnival_brawl = {
 				is_ai = yes
 				is_male = yes
 				is_adult = yes
+				can_start_single_combat_trigger = yes
 				NOT = { has_trait = wounded }
 			}
 		}
@@ -800,6 +802,7 @@ carnival_brawl = {
 			is_ai = yes
 			is_male = yes
 			is_adult = yes
+			can_start_single_combat_trigger = yes
 			NOT = { has_trait = wounded }
 			this != scope:combatant_01
 		}
@@ -816,6 +819,7 @@ carnival_brawl = {
 				is_ai = yes
 				is_male = yes
 				is_adult = yes
+				can_start_single_combat_trigger = yes
 				NOT = { has_trait = wounded }
 			}
 			save_scope_as = ruler_01
@@ -825,6 +829,7 @@ carnival_brawl = {
 					is_ai = yes
 					is_male = yes
 					is_adult = yes
+					can_start_single_combat_trigger = yes
 					NOT = { has_trait = wounded }
 				}
 				save_scope_as = first
@@ -835,6 +840,7 @@ carnival_brawl = {
 				is_ai = yes
 				is_male = yes
 				is_adult = yes
+				can_start_single_combat_trigger = yes
 				NOT = { has_trait = wounded }
 				this != scope:first
 			}

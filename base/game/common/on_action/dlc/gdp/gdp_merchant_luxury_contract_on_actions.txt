@@ -7,7 +7,10 @@
 # Merchant government
 spawn_luxury_contract_on_action = {
 	trigger = {
-		has_realm_law = company_purpose_caravaneer
+		OR = {
+			has_realm_law = company_purpose_caravaneer
+			gdp_is_patrician_trigger = yes
+		}
 	}
 	# Select a random eligible contract to create
 	random_on_action = {

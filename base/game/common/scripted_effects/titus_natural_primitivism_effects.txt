@@ -60,13 +60,20 @@ natural_primitivism_promote_court_naturism_effect = {
 }
 
 natural_primitivism_renounce_court_naturism_effect = {
-	hidden_effect = {
-		remove_character_flag = natural_primitivism_promoted_naturism_active
-	}
-	remove_character_modifier = natural_primitivism_court_naturism_modifier
+	natural_primitivism_dissolve_court_naturism_effect = yes
 	add_character_modifier = {
 		modifier = natural_primitivism_court_naturism_self_conscious_modifier
 		years = 5
+	}
+}
+
+natural_primitivism_dissolve_court_naturism_effect = {
+	hidden_effect = {
+		remove_character_flag = natural_primitivism_promoted_naturism_active
+	}
+	if = {
+		limit = { has_character_modifier = natural_primitivism_court_naturism_modifier }
+		remove_character_modifier = natural_primitivism_court_naturism_modifier
 	}
 	if = {
 		limit = { exists = capital_county }
@@ -84,10 +91,7 @@ natural_primitivism_renounce_court_naturism_effect = {
 	}
 	hidden_effect = {
 		every_courtier = {
-			limit = {
-				is_adult = yes
-				has_character_flag = natural_primitivism_rejected_court_naturism
-			}
+			limit = { has_character_flag = natural_primitivism_rejected_court_naturism }
 			remove_character_flag = natural_primitivism_rejected_court_naturism
 		}
 	}

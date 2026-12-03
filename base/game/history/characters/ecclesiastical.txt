@@ -6525,6 +6525,10 @@ et_milano_1066_1 = {
 	rite = ambrosian_rite
 	culture = cisalpine
 	father = velate_2 # Luitfredo
+	trait = education_learning_4
+	trait = deceitful
+	trait = ambitious
+	trait = arbitrary
 	1014.1.1 = { birth = yes }
 	1054.7.16 = {
 		rite = ambrosian_rite
@@ -6534,16 +6538,24 @@ et_milano_1066_1 = {
 	}
 	1066.6.27 = {
 		trait = murderer # St. Arialdo (arialdo_1)
+		trait = excommunicated # for murder of St. Arialdo
+		set_variable = {
+			name = requested_my_excommunication
+			value = character:2008 # Pope Alexander II
+		}
+		set_variable = {
+			name = excommunication_issuer
+			value = character:2008 # Pope Alexander II
+		}
+		set_variable = {
+			name = excommunication_reason
+			value = flag:clergy_hostility
+		}
 	}
 	1067.8.1 = {
 		remove_trait = excommunicated # lifted by Papal Legates
 	}
 	1071.8.23 = { death = yes }
-	trait = education_learning_4
-	trait = deceitful
-	trait = ambitious
-	trait = arbitrary
-	trait = excommunicated # for murder of St. Arialdo
 }
 
 et_milano_1066_2 = {
@@ -10329,7 +10341,21 @@ et_trier_867_1 = {
 	rite = carolingian_christianity
 	culture = franconian
 	805.1.1 = { birth = yes }
-	863.1.1 = { trait = excommunicated }
+	863.1.1 = {
+		trait = excommunicated
+		set_variable = {
+			name = requested_my_excommunication
+			value = character:7853 # Pope Nicolaus I
+		}
+		set_variable = {
+			name = excommunication_issuer
+			value = character:7853 # Pope Nicolaus I
+		}
+		set_variable = {
+			name = excommunication_reason
+			value = flag:clergy_hostility
+		}
+	}
 	868.1.1 = { death = yes }
 	trait = education_learning_2
 	trait = stubborn
@@ -15253,6 +15279,240 @@ et_tyre_1178_6 = {
 	culture = french
 	1067.1.1 = { birth = yes }
 	1124.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_1 = {
+	name = "Lucianus"
+	rite = roman_rite
+	culture = roman
+	215.1.1 = { birth = yes }
+	272.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_2 = {
+	name = "Carpophorus"
+	rite = roman_rite
+	culture = roman
+	220.1.1 = { birth = yes }
+	288.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_3 = {
+	name = "Cyrus"
+	rite = roman_rite
+	culture = roman
+	234.1.1 = { birth = yes }
+	299.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_4 = {
+	name = "Mensurius"
+	rite = roman_rite
+	culture = roman
+	247.1.1 = { birth = yes }
+	311.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_5 = {
+	name = "Caecilianus"
+	rite = roman_rite
+	culture = roman
+	264.1.1 = { birth = yes }
+	330.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_6 = {
+	name = "Rufus"
+	rite = roman_rite
+	culture = roman
+	277.1.1 = { birth = yes }
+	340.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_7 = {
+	name = "Gratus"
+	rite = roman_rite
+	culture = roman
+	286.1.1 = { birth = yes }
+	350.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_8 = {
+	name = "Restitutus"
+	rite = roman_rite
+	culture = roman
+	298.1.1 = { birth = yes }
+	365.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_9 = {
+	name = "Geneclius"
+	rite = roman_rite
+	culture = roman
+	326.1.1 = { birth = yes }
+	393.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_10 = {
+	name = "Aurelius"
+	rite = roman_rite
+	culture = roman
+	352.1.1 = { birth = yes }
+	430.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_11 = {
+	name = "Capreolus"
+	rite = roman_rite
+	culture = roman
+	371.1.1 = { birth = yes }
+	435.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_12 = {
+	name = "Quodvultdeus"
+	rite = roman_rite
+	culture = roman
+	391.1.1 = { birth = yes }
+	454.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_13 = {
+	name = "Deogratius"
+	rite = roman_rite
+	culture = roman
+	396.1.1 = { birth = yes }
+	458.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_14 = {
+	name = "Eugenius"
+	rite = roman_rite
+	culture = roman
+	436.1.1 = { birth = yes }
+	505.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_15 = {
+	name = "Bonifatius"
+	rite = roman_rite
+	culture = roman
+	459.1.1 = { birth = yes }
+	535.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_16 = {
+	name = "Primosus"
+	rite = roman_rite
+	culture = roman
+	499.1.1 = { birth = yes }
+	565.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_17 = {
+	name = "Publianus"
+	rite = roman_rite
+	culture = roman
+	518.1.1 = { birth = yes }
+	585.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_18 = {
+	name = "Dominicus"
+	rite = roman_rite
+	culture = roman
+	541.1.1 = { birth = yes }
+	605.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_19 = {
+	name = "Fortunius"
+	rite = roman_rite
+	culture = roman
+	573.1.1 = { birth = yes }
+	646.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_20 = {
+	name = "Victorinus"
+	rite = roman_rite
+	culture = roman
+	588.1.1 = { birth = yes }
+	655.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_21 = {
+	name = "Stephanus"
+	rite = roman_rite
+	culture = baranis
+	813.1.1 = { birth = yes }
+	870.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_22 = {
+	name = "Donatus"
+	rite = roman_rite
+	culture = roman
+	181.1.1 = { birth = yes }
+	248.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_23 = {
+	name = "Agrippinus"
+	rite = roman_rite
+	culture = roman
+	177.1.1 = { birth = yes }
+	240.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_24 = {
+	name = "Reparatus"
+	rite = roman_rite
+	culture = roman
+	488.1.1 = { birth = yes }
+	552.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_867_25 = {
+	name = "Gregorius"
+	rite = roman_rite
+	culture = roman
+	605.1.1 = { birth = yes }
+	670.1.1 = { death = yes }
+	trait = education_learning_4
+}
+
+et_carthage_1066_1 = {
+	name = "Cyriacus"
+	rite = roman_rite
+	culture = baranis
+	1011.1.1 = { birth = yes }
+	1078.1.1 = { death = yes }
 	trait = education_learning_4
 }
 

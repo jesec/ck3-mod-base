@@ -1,0 +1,80 @@
+﻿### Brief: key ( database key )
+# Building meshes and sprawl placed around a holding on the map.
+#
+# Type used by a province ( first match wins ):
+#	1. The type listing the province in specific_provinces
+#	2. For each of the culture's building_gfx, in order: its type with the highest minimum_population reached
+#	3. "default" ( required )
+#
+# Sprawl population is calculated through code and currently looks like this:
+#	SPRAWL_BASE_VALUE + CAPITAL_HOLDING_SPRAWL_BONUS ( county capital only )
+#	+ county prosperity * SPRAWL_PROSPERITY_INTENSITY + SPRAWL_POPULATION_PER_SIZE[ settlement size ]
+#
+# Tiers only spawn above SPRAWL_SPAWN_THRESHOLD. Holdings with no_sprawl have 0.
+# Resource buildings and trade posts use the same pattern cells, whatever the population.
+#
+key = {
+	### Brief: graphical_culture ( list of flags )
+	# Building graphical cultures that use this type. Typos are not reported.
+	#
+	graphical_culture = { western_building_gfx norse_building_gfx }
+
+	### Brief: minimum_population ( fixed point, optional )
+	# Lowest sprawl population for this type. Lets one culture have different types by size.
+	# Default: 0
+	#
+	minimum_population = 40
+
+	### Brief: specific_provinces ( list of province ids, optional )
+	# Provinces that always use this type.
+	#
+	specific_provinces = { 496 }
+
+	### Brief: follow_holding_model ( bool, optional )
+	# For cultures that borrow other cultures' holding models: use the sprawl of the culture that owns
+	# the holding model shown ( matched by the asset's first mesh name in common/buildings ).
+	# Falls back to this type when there is no owner, so give it sprawl_patterns and no tiers.
+	# Default: no
+	#
+	follow_holding_model = yes
+
+	### Brief: sprawl_patterns ( list of database keys )
+	# Patterns from common/holding_sprawl_patterns, one picked per province. Each node holds one building.
+	# An empty or unknown pattern removes all sprawl, resources included.
+	# Preview: game/tools/sprawl_pattern_viewer/sprawl_pattern_viewer.html
+	#
+	sprawl_patterns = { western_pattern }
+
+	### Brief: tiers_to_randomize ( int, optional )
+	# Number of lowest-priority tiers placed in random cells. Other tiers fill cells in node order.
+	# Default: 0
+	#
+	tiers_to_randomize = 1
+
+	### Brief: tier ( block, optional, repeatable )
+	# Tiers run highest priority first. Each takes population_ratio of the population left
+	# and places one mesh per population_per_building.
+	#
+	tier = {
+		### Brief: priority ( int, optional )
+		# Default: 0
+		#
+		priority = 1
+
+		### Brief: population_ratio ( fixed point, optional )
+		# Share of the remaining population, 0 to 1.
+		# Default: 1
+		#
+		population_ratio = 0.6
+
+		### Brief: population_per_building ( fixed point, optional )
+		# Default: 1
+		#
+		population_per_building = 1
+
+		### Brief: meshes ( list of mesh names )
+		# One picked at random per building.
+		#
+		meshes = { "building_western_sprawl_09_mesh" "building_western_sprawl_10_mesh" }
+	}
+}

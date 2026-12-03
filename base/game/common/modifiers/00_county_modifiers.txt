@@ -6,12 +6,14 @@ siege_modifier = {
 	icon = county_modifier_prosperity_negative
 	prosperity_growth_factor = -5
 	county_fertility_growth_mult = -5
+	trade_category_all_production_mult = -0.5
 }
 
 occupation_modifier = {
 	icon = county_modifier_prosperity_negative
 	prosperity_growth_factor = -5
 	county_fertility_growth_mult = -5
+	trade_category_all_production_mult = -0.3
 }
 
 encouraged_improvement_modifier = {
@@ -42,14 +44,11 @@ reclaim_britannia_culture_modifier = {
 
 peasant_war_lost_county_modifier = {
 	icon = county_modifier_opinion_mixed
-	popular_opinion_add = 50
 	monthly_control_change_when_below_baseline_mult = -0.50
 }
 
 county_increased_opinion_modifier = {
 	icon = county_modifier_opinion_positive
-	stacking = yes
-	popular_opinion_add = 50
 	monthly_control_change_when_below_baseline_mult = 0.1
 }
 
@@ -113,7 +112,6 @@ county_chastised_beloved_adventurer_modifier = {
 
 county_increased_presence_modifier = {
 	icon = county_modifier_control_mixed
-	popular_opinion_add = -20
 	monthly_control_change_when_below_baseline_add = 0.75
 	travel_danger = -5
 }
@@ -125,8 +123,7 @@ county_confident_in_humanity_modifier = {
 }
 
 harassing_merchants_modifier = {
-	icon = county_modifier_opinion_negative
-	popular_opinion_add = -20
+	icon = travel_safety_negative
 	travel_danger = 5
 	prosperity_growth_factor = small_prosperity_growth_loss
 }
@@ -198,7 +195,6 @@ cared_for_war_widow = {
 
 ignored_war_widow = {
 	icon = county_modifier_prosperity_negative
-	popular_opinion_add = -5
 	prosperity_growth_factor = -0.3
 }
 
@@ -209,7 +205,6 @@ entertained_peasants = {
 
 scared_peasants = {
 	icon = county_modifier_control_mixed
-	popular_opinion_add = -5
 	monthly_control_change_when_below_baseline_add = 0.6
 	travel_danger = 5
 }
@@ -222,8 +217,8 @@ ugly_statue = {
 }
 
 destroyed_statue = {
-	icon = county_modifier_opinion_negative
-	popular_opinion_add = -5
+	icon = county_modifier_control_negative
+	monthly_control_change_when_below_baseline_add = -0.2
 }
 
 accurate_statue = {
@@ -235,8 +230,8 @@ accurate_statue = {
 
 
 released_criminal = {
-	icon = county_modifier_prosperity_negative
-	popular_opinion_add = -15
+	icon = travel_safety_negative
+	travel_danger = 5
 }
 
 martially_inspired = {
@@ -304,75 +299,4 @@ debase_coinage_county_modifier = {
 	prosperity_growth_factor = large_prosperity_growth_loss
 	prosperity_decline = -0.2
 	all_tax_mult = -0.1
-}
-
-bounty_of_the_nile_modifier = {
-	icon = fertility_positive
-	trade_category_cereals_production_mult = 0.5
-	trade_good_cotton_production_mult = 0.5
-	trade_good_flax_production_mult = 0.5
-	trade_good_sugar_production_mult = 0.5
-	county_capital_province_size_baseline_add = 20
-}
-
-fertile_desert_mountains_modifier = {
-	icon = fertility_positive
-	prosperity_growth_factor = 0.4
-	county_fertility_growth_mult = large_county_fertility_growth_gain
-	supply_limit_mult = 0.5
-	trade_category_cereals_production_mult = 0.35
-	trade_good_cotton_production_mult = 0.35
-	trade_good_flax_production_mult = 0.35
-	trade_good_sugar_production_mult = 0.35
-	popular_opinion_add = 5
-}
-
-granary_of_the_mediterranean_modifier = {
-	icon = fertility_positive
-	trade_category_cereals_production_mult = 0.5
-	trade_good_cotton_production_mult = 0.5
-	trade_good_flax_production_mult = 0.5
-	trade_good_sugar_production_mult = 0.5
-}
-
-granary_of_hindustan_modifier = {
-	icon = fertility_positive
-	trade_category_cereals_production_mult = 0.5
-	trade_good_cotton_production_mult = 0.5
-	trade_good_flax_production_mult = 0.5
-	trade_good_sugar_production_mult = 0.5
-	county_capital_province_size_baseline_add = 20
-}
-
-granary_of_the_south_modifier = {
-	icon = fertility_positive
-	trade_category_cereals_production_mult = 0.5
-	trade_good_cotton_production_mult = 0.5
-	trade_good_flax_production_mult = 0.5
-	trade_good_sugar_production_mult = 0.5
-	county_capital_province_size_baseline_add = 20
-}
-
-cedars_of_lebanon_modifier = {
-	icon = fertility_positive
-	trade_good_wood_production_mult = 0.5
-	trade_good_wood_buy_price_mult = -0.02
-	woodland_tax_mult = 0.05
-}
-
-pearl_fishing_banks_modifier = {
-	icon = trade_goods_positive
-	trade_good_gems_production_mult = 0.15
-}
-
-walrus_ivory_modifier = {
-	icon = trade_goods_positive
-	trade_good_ivory_production_mult = 0.15
-}
-
-naphta_modifier = {
-	icon = trade_goods_positive
-	trade_good_medicaments_production_mult = 0.15
-	temple_district_district_build_gold_cost = -0.1
-	religious_community_district_district_build_gold_cost = -0.1
 }

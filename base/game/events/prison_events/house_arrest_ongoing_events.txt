@@ -461,10 +461,11 @@ house_arrest_ongoing.0004 = {
 
 	trigger = {
 		NOT = { has_character_flag = had_event_house_arrest_ongoing_0004 }
-		any_relation = {
-			type = friend
-			is_available_healthy_ai_adult = yes
-			is_courtier_of = root.imprisoner
+		imprisoner = {
+			any_courtier = {
+				is_available_healthy_ai_adult = yes
+				has_relation_friend = root
+			}
 		}
 	}
 
@@ -576,12 +577,16 @@ house_arrest_ongoing.0005 = {
 
 	trigger = {
 		NOT = { has_character_flag = had_event_house_arrest_ongoing_0005 }
-		any_relation = {
-			type = rival
-			is_available_healthy_ai_adult = yes
+		imprisoner = {
 			OR = {
-				this = root.imprisoner
-				is_courtier_of = root.imprisoner
+				AND = {
+					is_available_healthy_ai_adult = yes
+					has_relation_rival = root
+				}
+				any_courtier = {
+					is_available_healthy_ai_adult = yes
+					has_relation_rival = root
+				}
 			}
 		}
 	}

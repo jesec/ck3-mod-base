@@ -11,7 +11,7 @@ fabricate_hook_method_success_outcome = {
 
 fabricate_hook_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 		is_travelling = no
 	}
 

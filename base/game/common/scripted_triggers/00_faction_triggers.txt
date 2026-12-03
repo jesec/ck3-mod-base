@@ -222,6 +222,17 @@ county_can_join_popular_faction_trigger = {
 	}	
 }
 
+county_recently_pacified_trigger = {
+	has_county_modifier = county_increased_opinion_modifier
+}
+
+peasant_war_county_revolt_cooldown_trigger = {
+	OR = {
+		county_recently_pacified_trigger = yes
+		has_county_modifier = peasant_war_lost_county_modifier
+	}
+}
+
 has_active_diarch_for_factions_trigger = {
 	exists = $TARGET$.diarch
 	NOT = { $TARGET$.faith = $TARGET$.diarch.faith }

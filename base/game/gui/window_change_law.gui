@@ -2,6 +2,9 @@
 #################### CHANGE LAW ######################
 ######################################################
 
+@assembly_voter_grid_item_width = 160
+@assembly_voter_grid_item_height = 170
+
 template Law_Window_Frame
 {
 	layer = middle
@@ -33,6 +36,7 @@ template Background_Law_Illustration
 		allow_outside = yes
 
 		icon = {
+			visible = "[GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_republic' )]"
 			alpha = 0.3
 			size = { 565 483 }
 			position = { 24 190 }
@@ -466,6 +470,7 @@ types LawChangeWindowTypes
 			margin_bottom = 12
 
 			text_single = {
+				min_height = 30
 				text = "LAW_CHANGE_WINDOW_ENACT_COST"
 				tooltip = "LAW_CHANGE_WINDOW_ENACT_COST_TOOLTIP"
 				using = Font_Size_Medium
@@ -611,7 +616,7 @@ types LawChangeWindowTypes
 
 			hbox = {
 				datamodel = "[LawChangeWindow.GetPartitionLaws]"
-				visible = "[Not(LawChangeWindow.HasVotingSession)]"
+				visible = "[And( Not( LawChangeWindow.HasVotingSession ), GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_clan' ) )]"
 				spacing = 10
 
 				item = {
@@ -623,14 +628,32 @@ types LawChangeWindowTypes
 				}
 			}
 
-			hbox = {
+			fixedgridbox = {
+				visible = "[And( Not( LawChangeWindow.HasVotingSession ), Not( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_clan' ) ) )]"
 				datamodel = "[LawChangeWindow.GetPartitionLaws]"
-				visible = "[LawChangeWindow.HasVotingSession]"
-				spacing = 10
+				addcolumn = 160
+				addrow = 90
+				datamodel_wrap = 3
+				flipdirection = yes
 
 				item = {
-					vbox = {
-						visible = "[LawChangeWindow.HasVotingSession]"
+					container = {
+						button_default_law_choice = {}
+						button_clan_law_choice = {}
+					}
+				}
+			}
+
+			fixedgridbox = {
+				visible = "[LawChangeWindow.HasVotingSession]"
+				datamodel = "[LawChangeWindow.GetPartitionLaws]"
+				addcolumn = 160
+				addrow = 90
+				datamodel_wrap = 3
+				flipdirection = yes
+
+				item = {
+					container = {
 						enabled = "[Not( LawChangeWindow.IsCurrentlyProposedLaw( GuiLaw.Self ) )]"
 						button_law_choice_no_negatives = {}
 					}
@@ -728,7 +751,7 @@ types LawChangeWindowTypes
 			visible = "[DataModelHasItems(LawChangeWindow.GetSingleHeirLaws)]"
 			spacing = 14
 			ignoreinvisible = yes
-			margin_left = 10
+
 			text_single = {
 				text = "LAW_CHANGE_WINDOW_SINGLE_HEIR_LAWS"
 			}
@@ -773,28 +796,29 @@ types LawChangeWindowTypes
 			margin_top = 16
 			margin_right = 12
 
-			flowcontainer = {
-				datamodel = "[LawChangeWindow.GetOtherLaws]"
+			fixedgridbox = {
 				visible = "[Not(LawChangeWindow.HasVotingSession)]"
-				wrap_count = 3
-				spacing = 10
-				ignoreinvisible = yes
+				datamodel = "[LawChangeWindow.GetOtherLaws]"
+				addcolumn = 160
+				addrow = 100
+				datamodel_wrap = 3
+				flipdirection = yes
 
 				item = {
 					container = {
-						visible = "[Not(LawChangeWindow.HasVotingSession)]"
 						button_default_law_choice = {}
 						button_clan_law_choice = {}
 					}
 				}
 			}
 
-			flowcontainer = {
-				datamodel = "[LawChangeWindow.GetOtherLaws]"
+			fixedgridbox = {
 				visible = "[LawChangeWindow.HasVotingSession]"
-				wrap_count = 3
-				spacing = 10
-				ignoreinvisible = yes
+				datamodel = "[LawChangeWindow.GetOtherLaws]"
+				addcolumn = 160
+				addrow = 90
+				datamodel_wrap = 3
+				flipdirection = yes
 
 				item = {
 					container = {
@@ -874,10 +898,12 @@ types LawChangeWindowTypes
 						margin_top = 5
 						spacing = 4
 
-						text_single = {
-							visible = "[LawChangeWindow.HasVotingSession]"
-							text = "LAW_CHANGE_WINDOW_SUBSTITUTED_LAW"
-							layoutpolicy_horizontal = expanding
+						block "substituted_law" {
+							text_single = {
+								visible = "[LawChangeWindow.HasVotingSession]"
+								text = "LAW_CHANGE_WINDOW_SUBSTITUTED_LAW"
+								layoutpolicy_horizontal = expanding
+							}
 						}
 
 						text_single = {
@@ -1013,115 +1039,107 @@ types LawChangeWindowTypes
 		}
 	}
 
-	type widget_assembly_member_approve = widget {
-		allow_outside = yes
+	type assembly_voting_member_item = widget {
+		size = { @assembly_voter_grid_item_width @assembly_voter_grid_item_height }
 
 		vbox = {
-			ignoreinvisible = yes
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 4 4 }
+
+			hbox = {
+				portrait_head = {
+					blockoverride "coa"
+					{
+
+					}
+				}
+
+				vbox = {
+					datacontext = "[Character.GetHouse]"
+					datacontext = "[DynastyHouse.GetHouseAspiration]"
+					layoutpolicy_vertical = expanding
+
+					expand = {}
+
+					background = {
+						spriteType = Corneredstretched
+						texture = "gfx/interface/colors/grey.dds"
+						using = Modify_Texture_Republic_Ambition_Color
+						alpha = 0.5
+
+						modify_texture = {
+							texture = "gfx/interface/component_masks/mark_brushed_vertical.dds"
+							blend_mode = alphamultiply
+							spriteType = Corneredtiled
+							spriteborder = { 4 9 }
+						}
+
+						modify_texture = {
+							texture = "gfx/interface/component_masks/patterns/mask_pattern_01_vertical.dds"
+							blend_mode = alphamultiply
+							alpha = 0.4
+						}
+					}
+
+					coa_house_tiny = {}
+
+					widget = {
+						size = { 48 48 }
+						icon = {
+							size = { 30 30 }
+							parentanchor = center
+							texture = "[HouseAspiration.GetSmallIcon]"
+							visible = "[HouseAspiration.IsValid]"
+
+							tooltipwidget = {
+								using = house_attribute_tooltip
+							}
+						}
+					}		
+
+					expand = {}			
+				}
+				
+			}
 
 			hbox = {
 				layoutpolicy_horizontal = expanding
-				layoutpolicy_vertical = expanding
+				margin = { 4 4 }
+				ignoreinvisible = no #account for button_round even if hidden
 
-				portrait_head = {
-					blockoverride "coa"
-					{
-
-					}
+				background = {
+					using = Background_Area_Dark
+					alpha = 0.6
 				}
+				
 
-				vbox = {
-
-					coa_house_tiny = {
-						datacontext = "[Character.GetHouse]"
-					}
-
-					button_round = {
-						size = { 40 40 }
-						visible = "[Not( ObjectsEqual( Character.Self, GetPlayer.Self ) )]"
-						onclick = "[ToggleFilteredCharacterInteractionMenu( Character.Self, 'assembly_interaction' )]"
-
-						button_replace = {
-							size = { 90% 90% }
-							parentanchor = center
-							alwaystransparent = yes
-							texture = "gfx/interface/icons/flat_icons/character_interactions.dds"
-						}
-					}
-				}
-
-			}
-
-			block "member_vote_label" {
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					margin_left = 10
-					max_width = 150
-
-					text = "[SelectLocalization( LawChangeWindow.IsProposer( Character.Self ), 'LAW_CHANGE_WINDOW_ASSEMBLY_PROPOSER', 'LAW_CHANGE_WINDOW_ASSEMBLY_APPROVE' )]"
-					tooltip = "[Character.GetAiLawApprovalDesc( GuiLaw.GetLaw )]"
+					autoresize = no
 					using = tooltip_se
-				}
-			}
-		}
-	}
+					align = nobaseline
+					margin_left = 8
 
-	type widget_assembly_member_disapprove = widget {
-		allow_outside = yes
-		vbox = {
-			hbox = {
-				portrait_head = {
-					blockoverride "coa"
-					{
 
+					block "member_vote_text" {
+						raw_tooltip = "blockoverride member_vote_text"
+						raw_text = "blockoverride member_vote_text"
+						default_format = "#D"
 					}
 				}
 
-				vbox = {
-					margin_left = -5
+				button_round = {
+					size = { 40 40 }
+					visible = "[Not( ObjectsEqual( Character.Self, GetPlayer.Self ) )]"
+					onclick = "[ToggleFilteredCharacterInteractionMenu( Character.Self, 'assembly_interaction' )]"
 
-					coa_house_tiny = {
-						datacontext = "[Character.GetHouse]"
+					button_replace = {
+						size = { 80% 80% }
+						parentanchor = center
+						alwaystransparent = yes
+						texture = "gfx/interface/icons/flat_icons/character_interactions.dds"
 					}
-
-					button_round = {
-						size = { 40 40 }
-						visible = "[Not( ObjectsEqual( Character.Self, GetPlayer.Self ) )]"
-						#TODO_GDP: Replace the interaction filter with correct voting-related interactions
-						onclick = "[ToggleFilteredCharacterInteractionMenu( Character.Self, 'assembly_interaction' )]"
-
-						button_replace = {
-							size = { 90% 90% }
-							parentanchor = center
-							alwaystransparent = yes
-							texture = "gfx/interface/icons/flat_icons/character_interactions.dds"
-						}
-					}
-				}
-			}
-
-			block "member_vote_label" {
-				text_single = {
-					visible = "[Or( LawChangeWindow.HasVotedReject( Character.Self ), LawChangeWindow.WouldVoteReject( Character.Self ) )]"
-					layoutpolicy_horizontal = expanding
-					margin_left = 10
-					max_width = 150
-
-					text = "[SelectLocalization( LawChangeWindow.IsProposer( Character.Self ), 'LAW_CHANGE_WINDOW_ASSEMBLY_PROPOSER', 'LAW_CHANGE_WINDOW_ASSEMBLY_OPPOSE' )]"
-					tooltip = "[Character.GetAiLawApprovalDesc( GuiLaw.GetLaw )]"
-					using = tooltip_se
-				}
-
-				text_single = {
-					visible = "[Or( LawChangeWindow.HasVotedUndecided( Character.Self ), LawChangeWindow.WouldVoteUndecided( Character.Self ) )]"
-					layoutpolicy_horizontal = expanding
-					margin_left = 10
-					max_width = 150
-
-					text = "[SelectLocalization( LawChangeWindow.IsProposer( Character.Self ), 'LAW_CHANGE_WINDOW_ASSEMBLY_PROPOSER', 'LAW_CHANGE_WINDOW_ASSEMBLY_UNDECIDED' )]"
-
-					tooltip = "[Character.GetAiLawApprovalDesc( GuiLaw.GetLaw )]"
-					using = tooltip_se
 				}
 			}
 		}
@@ -1226,20 +1244,13 @@ types LawChangeWindowTypes
 		}
 
 		vbox = {
-			spacing = 5
-			margin_bottom = 10
+			margin_bottom = 5
+			margin_top = 10
 
 			block "column_header" {
 				text_label_center = {
 					max_width = 300
 					text = "LAW_CHANGE_WINDOW_ASSEMBLY_MEMBERS_APPROVE"
-				}
-
-				text_multi = {
-					autoresize = yes
-					max_width = 300
-					text = "LAW_CHANGE_WINDOW_ASSEMBLY_MEMBERS_APPROVE_DESC"
-					default_format = "#weak"
 				}
 			}
 		}
@@ -1248,13 +1259,14 @@ types LawChangeWindowTypes
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
 
+			blockoverride "scrollbox_margins"
+			{
+				using = Assembly_Voter_Grid_Scroll_Margins
+			}
+
 			blockoverride "scrollbox_content" {
 				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					datamodel_wrap = 2
-					addcolumn = 160
-					addrow = 150
-					flipdirection = yes
+					using = Assembly_Voter_Grid_Properties
 
 					block "member_datamodel" {
 						datamodel = "[LawChangeWindow.GetApprovingMembers]"
@@ -1262,7 +1274,12 @@ types LawChangeWindowTypes
 
 					block "member_item" {
 						item = {
-							widget_assembly_member_approve = {}
+							assembly_voting_member_item = {
+								blockoverride "member_vote_text" {
+									tooltip = "[Character.GetAiLawApprovalDesc( GuiLaw.GetLaw )]"
+									text = "LAW_CHANGE_WINDOW_ASSEMBLY_APPROVE_LABEL"
+								}
+							}
 						}
 					}
 				}
@@ -1301,7 +1318,6 @@ types LawChangeWindowTypes
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin_left = 28
 
 				fixedgridbox = {
 					datamodel = "[LawChangeWindow.GetDissentingMembers]"
@@ -1331,20 +1347,13 @@ types LawChangeWindowTypes
 		}
 
 		vbox = {
-			spacing = 5
-			margin_bottom = 10
+			margin_bottom = 5
+			margin_top = 10
 
 			block "column_header" {
 				text_label_center = {
 					max_width = 300
 					text = "LAW_CHANGE_WINDOW_ASSEMBLY_MEMBERS_DISSENT"
-				}
-
-				text_multi = {
-					autoresize = yes
-					max_width = 300
-					text = "LAW_CHANGE_WINDOW_ASSEMBLY_MEMBERS_DISSENT_DESC"
-					default_format = "#weak"
 				}
 			}
 		}
@@ -1353,13 +1362,14 @@ types LawChangeWindowTypes
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
 
+			blockoverride "scrollbox_margins"
+			{
+				using = Assembly_Voter_Grid_Scroll_Margins
+			}
+
 			blockoverride "scrollbox_content" {
 				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					datamodel_wrap = 2
-					addcolumn = 160
-					addrow = 150
-					flipdirection = yes
+					using = Assembly_Voter_Grid_Properties
 
 					block "member_datamodel" {
 						datamodel = "[LawChangeWindow.GetDissentingMembers]"
@@ -1367,11 +1377,33 @@ types LawChangeWindowTypes
 
 					block "member_item" {
 						item = {
-							widget_assembly_member_disapprove = {}
+							assembly_voting_member_item = {
+								blockoverride "member_vote_text" {
+									tooltip = "[Character.GetAiLawApprovalDesc( GuiLaw.GetLaw )]"
+									text = "LAW_CHANGE_WINDOW_ASSEMBLY_REJECT_LABEL"
+								}
+							}
 						}
 					}
 				}
 			}
 		}
 	}
+}
+
+
+template Assembly_Voter_Grid_Properties
+{
+	layoutpolicy_horizontal = expanding
+	datamodel_wrap = 2
+	addcolumn = @assembly_voter_grid_item_width
+	addrow = @assembly_voter_grid_item_height
+	flipdirection = yes
+}
+
+
+template Assembly_Voter_Grid_Scroll_Margins
+{
+	margin_top = 5
+	margin_left = 5
 }

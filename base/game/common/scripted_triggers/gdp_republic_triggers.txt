@@ -200,7 +200,7 @@ gdp_is_assembly_head_trigger = {
 }
 
 gdp_is_popular_republic_head_trigger = {
-	custom_tooltip = {
+	custom_description = {
 		text = gdp_is_popular_republic_head_trigger_tt
 		gdp_is_assembly_head_trigger = yes
 		has_realm_law = republic_type_popular
@@ -208,7 +208,7 @@ gdp_is_popular_republic_head_trigger = {
 }
 
 gdp_is_republican_house_head_trigger = {
-	custom_tooltip = {
+	custom_description = {
 		text = gdp_is_republican_house_head_trigger_tt
 		government_has_flag = government_is_republic
 		is_house_head = yes
@@ -505,6 +505,13 @@ gdp_is_merchant_or_unlanded_patrician_trigger = {
 	}
 }
 
+gdp_is_landless_merchant_or_patrician_trigger = {
+	OR = {
+		is_landless_merchant = yes
+		gdp_is_patrician_trigger = yes
+	}
+}
+
 gdp_is_unlanded_patrician_trigger = {
 	gdp_is_patrician_trigger = yes
 	is_landed = no
@@ -625,7 +632,11 @@ gdp_is_planning_great_plaza_project_trigger = {
 
 gdp_can_plan_great_plaza_project_trigger = {
 	OR = {
-		can_plan_great_project = great_project_type:gdp_republic_great_plaza_project
+		AND = {
+			can_plan_great_project = great_project_type:gdp_republic_great_plaza_project
+			# Replacing a Grand Cathedral is allowed, but should not be prompted
+			capital_province ?= { has_great_district = no }
+		}
 		can_plan_great_project = great_project_type:gdp_republic_expand_great_plaza_project
 		can_plan_great_project = great_project_type:gdp_republic_great_plaza_loggia_project
 		can_plan_great_project = great_project_type:gdp_republic_great_plaza_statute_hall_project
@@ -640,6 +651,47 @@ gdp_can_plan_great_plaza_project_trigger = {
 		can_plan_great_project = great_project_type:gdp_republic_great_plaza_fountain_project
 		can_plan_great_project = great_project_type:gdp_republic_great_plaza_saint_sanctuary_project
 		can_plan_great_project = great_project_type:gdp_republic_great_plaza_basilica_project
+	}
+}
+
+# Great project scope. Is this one of the Great Plaza projects that need an existing plaza? Keep in sync with the two triggers above
+gdp_is_great_plaza_building_project_trigger = {
+	OR = {
+		great_project_type = gdp_republic_expand_great_plaza_project
+		great_project_type = gdp_republic_great_plaza_loggia_project
+		great_project_type = gdp_republic_great_plaza_statute_hall_project
+		great_project_type = gdp_republic_great_plaza_council_chamber_project
+		great_project_type = gdp_republic_great_plaza_debt_office_project
+		great_project_type = gdp_republic_great_plaza_civic_hospital_project
+		great_project_type = gdp_republic_great_plaza_weigh_house_project
+		great_project_type = gdp_republic_great_plaza_clock_tower_project
+		great_project_type = gdp_republic_great_plaza_civic_ward_project
+		great_project_type = gdp_republic_great_plaza_league_chapter_house_project
+		great_project_type = gdp_republic_great_plaza_podesta_residence_project
+		great_project_type = gdp_republic_great_plaza_fountain_project
+		great_project_type = gdp_republic_great_plaza_saint_sanctuary_project
+		great_project_type = gdp_republic_great_plaza_basilica_project
+	}
+}
+
+# Province scope. The Great Plaza needs a free great district slot; human rulers may also replace a Grand Cathedral or a Mandala Capital
+# RULER = the character planning or owning the project
+gdp_great_plaza_valid_great_district_trigger = {
+	trigger_if = {
+		limit = {
+			$RULER$ ?= { is_ai = no }
+		}
+		custom_tooltip = {
+			text = gdp_great_plaza_no_great_district_or_cathedral_tt
+			OR = {
+				has_great_district = no
+				province_has_district = great_project_cathedral_01_district
+				province_has_district = mandala_capital_01_district
+			}
+		}
+	}
+	trigger_else = {
+		has_great_district = no
 	}
 }
 
@@ -661,6 +713,55 @@ gdp_is_trade_league_member_trigger = {
 	is_confederation_member = yes
 	confederation ?= {
 		confederation_type = confederation_type:trade_league
+	}
+}
+
+gdp_is_trade_league_member_led_by_other_trigger = {
+	gdp_is_trade_league_member_trigger = yes
+	exists = confederation.leading_title.holder
+	NOT = { confederation.leading_title.holder = this }
+}
+
+# Proclaimed as a commune by its current trade league within gdp_league_commune_bound_years_value
+gdp_is_bound_league_commune_trigger = {
+	gdp_is_trade_league_member_trigger = yes
+	confederation = { save_temporary_scope_as = bound_league_check }
+	capital_county ?= {
+		has_variable = league_commune_bound
+		var:league_commune_bound = scope:bound_league_check
+	}
+}
+
+# Trade league culture checks use the culture of each ruler's capital county, not the ruler's own
+gdp_capitals_share_culture_trigger = {
+	exists = $SECOND$.capital_county.culture
+	$FIRST$.capital_county.culture ?= {
+		this = $SECOND$.capital_county.culture
+	}
+}
+
+gdp_capitals_share_heritage_trigger = {
+	exists = $SECOND$.capital_county.culture
+	$FIRST$.capital_county.culture ?= {
+		has_same_culture_heritage = $SECOND$.capital_county.culture
+	}
+}
+
+gdp_capitals_share_language_trigger = {
+	exists = $SECOND$.capital_county.culture
+	$FIRST$.capital_county.culture ?= {
+		has_same_culture_language = $SECOND$.capital_county.culture
+	}
+}
+
+# A trade league only takes members whose capital shares its leader's heritage. The Hanseatic League is exempt.
+gdp_can_join_trade_league_heritage_trigger = {
+	OR = {
+		$LEADER$.confederation ?= { has_variable = is_hanseatic_league }
+		gdp_capitals_share_heritage_trigger = {
+			FIRST = $LEADER$
+			SECOND = $MEMBER$
+		}
 	}
 }
 
@@ -812,7 +913,7 @@ gdp_league_monopoly_cb_target_valid_trigger = {
 	custom_tooltip = {
 		text = league_monopoly_cb_market_seat_tt
 		title_province.barony.trade_market ?= {
-			trade_market_owner.county = scope:monopoly_cb_county
+			trade_market_capital.county = scope:monopoly_cb_county
 		}
 	}
 	custom_tooltip = {
@@ -849,7 +950,7 @@ gdp_league_affiliated_trigger = {
 gdp_league_contested_market_trigger = {
 	gdp_league_member_trading_in_market_trigger = { LEAGUE = $LEAGUE$ }
 	NOT = {
-		trade_market_owner.holder ?= {
+		trade_market_owner ?= {
 			gdp_league_affiliated_trigger = { LEAGUE = $RIVAL_LEAGUE$ }
 		}
 	}
@@ -1028,7 +1129,7 @@ gdp_league_expulsion_county_valid_trigger = {
 	save_temporary_scope_as = expulsion_county
 	title_province.barony.trade_market ?= {
 		save_temporary_scope_as = expulsion_county_market
-		trade_market_owner.county ?= scope:expulsion_county
+		trade_market_capital.county ?= scope:expulsion_county
 		gdp_league_expulsion_target_valid_trigger = {
 			MARKET = scope:expulsion_county_market
 			REALM_HEAD = $REALM_HEAD$

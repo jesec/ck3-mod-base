@@ -109,9 +109,6 @@ window = {
 									text = "[Select_CString( MenAtArmsTypeView.GetSelectedTitle.IsValid, MenAtArmsType.GetTitleRegimentCostString( GetPlayer ), MenAtArmsType.GetCostString( GetPlayer ) )]"
 									default_format = "#high"
 
-									tooltip = "[MenAtArmsTypeViewTypeItem.GetCreateWarning]"
-									tooltip_visible = "[Not(MenAtArmsTypeViewTypeItem.CanCreate)]"
-
 									background = {
 										visible = "[Not(MenAtArmsTypeViewTypeItem.CanCreate)]"
 
@@ -124,12 +121,14 @@ window = {
 								visible = "[Not(MenAtArmsTypeView.IsAnyMenAtArmsTypeSelected)]"
 								size = { 100% 100% }
 								onclick = "[MenAtArmsTypeViewTypeItem.OnClick]"
+								tooltip = "[MenAtArmsTypeViewTypeItem.GetCostTooltip]"
 							}
 
 							button_normal = {
 								visible = "[MenAtArmsTypeView.IsAnyMenAtArmsTypeSelected]"
 								size = { 100% 100% }
 								onclick = "[PdxGuiTriggerAllAnimations('add_maa_change')]"
+								tooltip = "[MenAtArmsTypeViewTypeItem.GetCostTooltip]"
 
 								state = {
 									name = _mouse_click

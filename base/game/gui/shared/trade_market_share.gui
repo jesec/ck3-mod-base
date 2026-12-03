@@ -104,6 +104,67 @@
 					text = "TRADE_MARKET_SHARE_TT_EXPLANATION"
 				}
 			}
+
+			block "competitors" {}
+		}
+	}
+
+	# The player's competitiveness for the share, then the strongest merchants trading it. datacontext: TradeMarketCompetition
+	type vbox_trade_market_share_competition = vbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 4
+		ignoreinvisible = yes
+
+		divider = {
+			layoutpolicy_horizontal = expanding
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 5
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				text = "TRADE_MARKET_SHARE_TT_PLAYER_COMPETITIVENESS"
+			}
+
+			text_single = {
+				text = "TRADE_MARKET_SHARE_TT_PLAYER_COMPETITIVENESS_VALUE"
+			}
+		}
+
+		vbox = {
+			visible = "[Not( IsDataModelEmpty( TradeMarketCompetition.GetTopCompetitors ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 2
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				text = "TRADE_MARKET_SHARE_TT_COMPETITORS_HEADER"
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+
+				datamodel = "[TradeMarketCompetition.GetTopCompetitors]"
+				item = {
+					hbox = {
+						datacontext = "[TradeMarketCompetitor.GetMerchant]"
+						layoutpolicy_horizontal = expanding
+						spacing = 5
+
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							text = "[Character.GetShortUIName]"
+						}
+
+						text_single = {
+							text = "TRADE_MARKET_SHARE_TT_COMPETITOR_COMPETITIVENESS"
+						}
+					}
+				}
+			}
 		}
 	}
 }

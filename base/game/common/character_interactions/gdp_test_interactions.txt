@@ -537,10 +537,7 @@ debug_spawn_domicile_artifact_interaction = {
 	common_interaction = yes
 	is_shown = {
 		debug_only = yes
-		scope:recipient = {
-			government_has_flag = government_is_merchant
-			exists = domicile
-		}
+		scope:recipient.domicile ?= { is_domicile_type = merchant_company }
 	}
 	is_valid_showing_failures_only = {
 		scope:recipient = {

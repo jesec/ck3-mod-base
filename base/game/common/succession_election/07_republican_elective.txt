@@ -87,25 +87,19 @@ republican_elective = {
 			is_adult = yes
 			is_imprisoned = no
 			is_incapable = no
+			OR = { # Must be part of the holder's realm or be the holder
+				this = scope:holder
+				any_liege_or_above = { this = scope:holder }
+			}
 			trigger_if = {
 				limit = {
-					highest_liege_matching_rule:uses_assembly ?= {
-						OR = {
-							has_realm_law = male_only_law
-							has_realm_law = male_preference_law
-						}
-					}
+					highest_liege_matching_rule:uses_assembly ?= { has_realm_law = male_only_law }
 				}
 				is_female = no
 			}
 			trigger_if = {
 				limit = {
-					highest_liege_matching_rule:uses_assembly ?= {
-						OR = {
-							has_realm_law = female_only_law
-							has_realm_law = female_preference_law
-						}
-					}
+					highest_liege_matching_rule:uses_assembly ?= { has_realm_law = female_only_law }
 				}
 				is_female = yes
 			}

@@ -400,6 +400,14 @@ festival_cohesion = {
 		random_attending_character = {
 			limit = {
 				has_activity_intent = raise_cohesion_intent
+				save_temporary_scope_as = first_candidate
+				scope:activity = {
+					any_attending_character = {
+						has_activity_intent = raise_cohesion_intent
+						this != scope:first_candidate
+						house = scope:first_candidate.house
+					}
+				}
 			}
 			save_scope_as = first
 		}

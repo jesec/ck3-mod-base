@@ -28,6 +28,20 @@ valid_merchant_contract_basic_trigger = {
 	}
 }
 
+# Merchant contracts that patricians can also take
+gdp_valid_trade_contract_taker_trigger = {
+	OR = {
+		government_has_flag = government_is_merchant
+		gdp_is_patrician_trigger = yes
+	}
+	is_available_quick = {
+		adult = yes
+		alive = yes
+		incapable = no
+		imprisoned = no
+	}
+}
+
 valid_to_accept_trade_opportunity_trigger = {
 	custom_tooltip = {
 		text = valid_to_accept_trade_opportunity_trigger
@@ -143,7 +157,7 @@ merchant_trade_opportunity_invalidated_message_trigger = {
 
 valid_trade_opportunity_to_continue_trigger = {
 	save_temporary_scope_as = task_contract
-	task_contract_taker = { valid_merchant_contract_basic_trigger = yes }
+	task_contract_taker = { gdp_valid_trade_contract_taker_trigger = yes }
 	var:task_contract_route.trader ?= task_contract_employer
 }
 

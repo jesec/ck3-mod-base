@@ -44,7 +44,17 @@ merchant_sponsor_construction_interaction = {
 				incapable = no
 			}
 			gold >= merchant_sponsor_construction_actor_cost_value
-			has_realm_law = company_purpose_artisan
+			custom_tooltip = {
+				text = merchant_sponsor_construction_artisan_tt
+				OR = {
+					has_realm_law = company_purpose_artisan
+					suzerain ?= scope:recipient
+					AND = {
+						exists = suzerain
+						scope:recipient = { target_is_liege_or_above = scope:actor.suzerain }
+					}
+				}
+			}
 		}
 		scope:recipient = {
 			is_available_quick = {

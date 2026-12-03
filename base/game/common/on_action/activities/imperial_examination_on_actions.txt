@@ -200,6 +200,9 @@ imperial_examination_exam_on_action = {
 
 
 imperial_examination_exam_entrant_events = {
+	trigger = {
+		involved_activity ?= scope:activity
+	}
 	# Entrants
 	random_events = {
 		100 = imperial_examination.5000
@@ -216,7 +219,7 @@ imperial_examination_exam_entrant_events = {
 
 palace_examination_prep_events = {
 	trigger = {
-		scope:activity = { has_current_phase = imperial_examination_phase_palace_examination }
+		scope:activity ?= { has_current_phase = imperial_examination_phase_palace_examination }
 	}
 	random_events = {
 		#Emperor

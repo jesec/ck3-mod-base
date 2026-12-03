@@ -56,7 +56,7 @@ unity_contract_task_contract_setup_scopes_effect = {
 		random_trade_market_on_route = {
 			# PREFER NOT OWN STOMPING GROUND
 			limit = {
-				NOT = { trade_market_owner.county.duchy = scope:merchant.capital_province.county.duchy }
+				NOT = { trade_market_capital.county.duchy = scope:merchant.capital_province.county.duchy }
 			}
 			# BUT PERMISSABLE AS FALLBACK
 			alternative_limit = { always = yes }
@@ -78,7 +78,7 @@ unity_contract_task_contract_setup_scopes_effect = {
 				}
 				# Prefer markets not owned by your patron
 				modifier = {
-					trade_market_owner.county.duchy = {
+					trade_market_capital.county.duchy = {
 						any_de_jure_county = { scope:merchant.suzerain?= holder }
 					}
 					add = -25
@@ -86,7 +86,7 @@ unity_contract_task_contract_setup_scopes_effect = {
 			} 
 			# SAVE MARKET
 			save_scope_as = market
-			trade_market_owner.county.duchy = {
+			trade_market_capital.county.duchy = {
 				random_de_jure_county = {
 					limit = {
 						NOT = { scope:merchant.suzerain = holder }
@@ -147,7 +147,7 @@ unity_contract_task_contract_setup_scopes_effect = {
 							weight = {
 								base = 1
 								# Prefer richer places
-								modifier = { add = province_size_level }
+								modifier = { add = title_province.province_size_level }
 							}
 							random_list = {
 								10 = {

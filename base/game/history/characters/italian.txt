@@ -8475,6 +8475,18 @@ gregorio_nomenclator = {
 	}
 	1059.1.24 = {
 		trait = excommunicated
+		set_variable = {
+			name = requested_my_excommunication
+			value = character:7940 # Pope Nicholas II
+		}
+		set_variable = {
+			name = excommunication_issuer
+			value = character:7940 # Pope Nicholas II
+		}
+		set_variable = {
+			name = excommunication_reason
+			value = flag:clergy_hostility
+		}
 	}
 	1079.5.4 = {
 		death = yes
@@ -15092,12 +15104,15 @@ gregorio_nomenclator = {
 
 
 167472 = {
-	name = "Docibile"
+	name = "Docibile" # Docibilis I, Hypatus of Gaeta
 	dynasty = 622 #Caetani
 	rite = roman_rite
 	culture = "italian"
 	840.1.1 = {
 		birth = "840.1.1"
+	}
+	859.1.1 = {
+		add_spouse = docibilian_1
 	}
 	914.1.1 = {
 		death = "914.1.1"
@@ -15112,11 +15127,119 @@ gregorio_nomenclator = {
 	rite = roman_rite
 	culture = "italian"
 	father = 167472
+	mother = docibilian_1
 	860.1.1 = {
 		birth = "860.1.1"
 	}
 	934.1.1 = {
 		death = "934.1.1"
+	}
+}
+
+docibilian_1 = {
+	name = "Matrona" # Wife of Docibilis I of Gaeta
+	female = yes
+	rite = roman_rite
+	culture = "italian"
+	842.1.1 = {
+		birth = yes
+	}
+	910.1.1 = {
+		death = yes
+	}
+}
+
+docibilian_2 = {
+	name = "Leone"
+	dynasty = 622 #Caetani
+	rite = roman_rite
+	culture = "italian"
+	father = 167472
+	mother = docibilian_1
+	862.1.1 = {
+		birth = yes
+	}
+	920.1.1 = {
+		death = yes
+	}
+}
+
+docibilian_3 = {
+	name = "Anatolio" # Duke of Terracina
+	dynasty = 622 #Caetani
+	rite = roman_rite
+	culture = "italian"
+	father = 167472
+	mother = docibilian_1
+	864.1.1 = {
+		birth = yes
+	}
+	930.1.1 = {
+		death = yes
+	}
+}
+
+docibilian_4 = {
+	name = "Bona"
+	female = yes
+	dynasty = 622 #Caetani
+	rite = roman_rite
+	culture = "italian"
+	father = 167472
+	mother = docibilian_1
+	866.1.1 = {
+		birth = yes
+	}
+	920.1.1 = {
+		death = yes
+	}
+}
+
+docibilian_5 = {
+	name = "Maria"
+	female = yes
+	dynasty = 622 #Caetani
+	rite = roman_rite
+	culture = "italian"
+	father = 167472
+	mother = docibilian_1
+	868.1.1 = {
+		birth = yes
+	}
+	925.1.1 = {
+		death = yes
+	}
+}
+
+docibilian_6 = {
+	name = "Eufemia"
+	female = yes
+	dynasty = 622 #Caetani
+	rite = roman_rite
+	culture = "italian"
+	father = 167472
+	mother = docibilian_1
+	870.1.1 = {
+		birth = yes
+	}
+	925.1.1 = {
+		death = yes
+	}
+}
+
+docibilian_7 = {
+	name = "Megalu"
+	female = yes
+	dynasty = 622 #Caetani
+	rite = roman_rite
+	culture = "italian"
+	father = 167472
+	mother = docibilian_1
+	872.1.1 = {
+		birth = yes
+	}
+	930.1.1 = {
+		death = yes
 	}
 }
 
@@ -15127,7 +15250,7 @@ gregorio_nomenclator = {
 	dynasty = 622 #Caetani
 	rite = roman_rite
 	culture = "italian"
-	father = 167472
+	father = 167473
 	880.1.1 = {
 		birth = "880.1.1"
 	}

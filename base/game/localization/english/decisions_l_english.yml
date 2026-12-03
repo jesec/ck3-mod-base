@@ -618,8 +618,8 @@
  all_vassals_will_convert:0 "All your vassals will change to [feudalism|E]"
  all_permafrost_will_clear: "All [counties|E] in the [realm|E] will lose [GetModifier('mpo_siberian_permafrost_modifier').GetNameWithTooltip] and [GetModifier('mpo_siberian_permafrost_modifier_bad').GetNameWithTooltip] [modifiers|E]"
 
- unify_italian_empire_decision_tooltip:0 "Sicily and Croatia are brought back under [de_jure|E] Italia."
- unify_italian_empire_decision_effect_tooltip:0 "Sicily and Croatia are brought back under [de_jure|E] Italia"
+ unify_italian_empire_decision_tooltip:0 "All [kingdoms|E] in [GetGeographicalRegion('world_europe_south_italy').GetNameNoTooltip] and [GetGeographicalRegion('custom_roman_illyricum').GetNameNoTooltip] become [de_jure|E] part of the [GetTitleByKey('e_italy').GetName]."
+ unify_italian_empire_decision_effect_tooltip:0 "All [kingdoms|E] in [GetGeographicalRegion('world_europe_south_italy').GetNameNoTooltip] and [GetGeographicalRegion('custom_roman_illyricum').GetNameNoTooltip] will become [de_jure|E] part of the [GetTitleByKey('e_italy').GetName]"
 
  create_outremer_empire_decision:0 "Form the Outremer Empire"
  create_outremer_empire_decision_confirm:0 "Finally, a genuinely holy land!"
@@ -1097,7 +1097,7 @@
  convert_to_local_culture_decision_desc:0 "Truth be told, there is little separating my traditions from those of the people in my capital. We observe the same holy days, the same public feasts, and our language has become almost the same."
  convert_to_local_culture_decision_confirm:1 "I acknowledge who I am"
  convert_to_local_culture_decision_tooltip:0 "Convert to the [culture|E] of your [capital|E]"
- converted_culture_msg_title:0 "[converting_character.GetShortUINameNoTooltip|U] Converted [culture|E]"
+ converted_culture_msg_title:0 "[converting_character.GetShortUINameNoTooltip|U] Converted $game_concept_culture$"
  converted_from_old_culture_to_new_culture_tt:0 "Converted from [old_culture.GetName] to [new_culture.GetName]"
  every_old_culture_vassal_holding_new_culture_land:0 "Every [vassal|E] sharing your [culture|E] that has [counties|E] of the new Culture"
  every_close_family_member_sharing_your_culture:1 "Every [close_family|E] member sharing your [culture|E]"
@@ -1759,7 +1759,7 @@
  mpo_pleasure_dome_not_settled: "You must be settled"
  mpo_pleasure_dome_slot_added.toast: "The decision is made"
  mpo_add_pleasure_dome_effect_tt: "The selected [holding|E] gains the [GetBuildingType('pleasure_dome').GetName] [special_district|E]"
- mpo_pleasure_dome_barony_decision_tt_first: "#weak The holding must be the capital of its [county|E], not be [leased|E], not already have a [special_district|E] Slot, and be in the [the_great_steppe|E]#!\n@warning_icon! #weak #color_red You will not be able to change this location at a later time!#!"
+ mpo_pleasure_dome_barony_decision_tt_first: "#weak The holding must be the capital of its [county|E], not be [leased|E], not already have a [special_district|E] Slot, and be in the [GetGeographicalRegion('world_steppe').GetName] [region|E]#!\n@warning_icon! #weak #color_red You will not be able to change this location at a later time!#!"
  mpo_pleasure_dome_barony_decision_tooltip: "Choose a barony for your [special_district|E]!"
  mpo_pleasure_dome_decision_steppe_admin: "You have the [GetLaw('meritocratic_bureaucracy_2').GetName] or [GetLaw('meritocratic_bureaucracy_3').GetName] [law|E]"
 
@@ -2053,11 +2053,11 @@ pick_becomes_unformed_monastic_order_leader_tt: "[chosen_leader.GetShortUIName] 
 
  visit_genizah_decision: "Peruse the Genizah"
  visit_genizah_decision_tooltip: "Scour the [Glossary( 'genizah', 'genizah_GLOSS' )] of your local [ROOT.Char.GetFaith.HouseOfWorship]" 
- visit_genizah_decision_desc: "Locked in the [ROOT.Char.GetFaith.HouseOfWorship], the [Glossary( 'genizah', 'genizah_GLOSS' )] is piled high with letters and documents, long-forgotten and recently discarded. Who knows what insights lay waiting among all that ink?"
+ visit_genizah_decision_desc: "Locked in the [ROOT.Char.GetFaith.HouseOfWorship], the [Glossary( 'genizah', 'genizah_GLOSS' )] is piled high with letters and documents, long-forgotten and recently discarded alike. Who knows what insights lay waiting among all that ink?"
  visit_genizah_decision_confirm: "What morsels await?"
  visit_genizah_tooltip_trade: "You might lose [stress|E], gain [piety|E], improve your [skills|E], or find [trade|E] insights"
  visit_genizah_tooltip: "You might lose [stress|E], gain [piety|E], or improve your [skills|E]"
- genizah_GLOSS: "A #bold Genizah#! is a storage room in a synagogue where discarded documents bearing a name of God are collected to avoid desecrating his name by their destruction.\n\nGod's name is invoked in all manner of papers, from private correspondence to public proclamations, making the genizah a trove of local history and information."
+ genizah_GLOSS: "A #bold Genizah#! is a storage room in a synagogue where discarded documents bearing a name of God are collected to avoid desecrating his name by their destruction.\n\nThe Lord's name is invoked in all manner of papers, from private correspondence to public proclamations, making the genizah a trove of local history and information."
  launch_undirected_great_holy_war_decision: "Call [ROOT.Char.GetFaith.GHWName]"
  launch_undirected_great_holy_war_decision_desc: "The infidel holds land that should belong to the faithful. As Head of Faith, it falls to me to summon every righteous sword and reclaim a kingdom in the name of [ROOT.Char.GetFaith.HighGodName]."
  launch_undirected_great_holy_war_decision_tooltip: "Begin the [preparation_phase|E] of an [undirected_great_holy_war|E] against a chosen [kingdom|E]"

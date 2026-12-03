@@ -69,10 +69,13 @@ pam_antipope_events.0001 = {
 						REASON = rival_declared_antipope
 					}
 				}
-				add_opinion = {
-					opinion = -25
-					target = root
-					modifier = angry_opinion
+				if = {
+					limit = { is_ai = yes }
+					add_opinion = {
+						opinion = -25
+						target = root
+						modifier = pam_declared_antipope_opinion
+					}
 				}
 			}
 		}

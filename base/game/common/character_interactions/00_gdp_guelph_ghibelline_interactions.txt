@@ -628,6 +628,7 @@ gg_recruit_partisan_interaction = {
 						scope:hook = yes
 						scope:strong_hook = yes
 					}	
+					has_usable_hook = scope:recipient
 				}
 				use_hook = scope:recipient
 			}
@@ -2113,6 +2114,10 @@ start_gg_replace_ruler_interaction = {
 					is_guelph_leader_trigger = yes
 					is_ghibelline_leader_trigger = yes
 				}
+			}
+			custom_tooltip = {
+				text = target_must_be_lower_or_equal_rank_tt
+				highest_held_title_tier <= scope:actor.highest_held_title_tier
 			}
 		}
 		trigger_if = {

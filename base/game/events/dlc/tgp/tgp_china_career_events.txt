@@ -394,12 +394,15 @@ tgp_china_career.0030 = {
 	option = {
 		name = tgp_china_career.0030.a
 
-		custom_tooltip = {
-			text = tgp_china_career.0030.a.tt
-			open_interaction_window = {
-				interaction = find_elder_interaction
-				actor = root
-				recipient = top_liege
+		if = {
+			limit = { government_allows = merit }
+			custom_tooltip = {
+				text = tgp_china_career.0030.a.tt
+				open_interaction_window = {
+					interaction = find_elder_interaction
+					actor = root
+					recipient = top_liege
+				}
 			}
 		}
 	}
@@ -439,6 +442,7 @@ tgp_china_career.0030 = {
 		name = tgp_china_career.0030.c
 
 		trigger = {
+			government_allows = merit
 			exists = scope:superior_fellow_disciple
 			scope:superior_fellow_disciple = {
 				opinion = {
@@ -463,6 +467,7 @@ tgp_china_career.0030 = {
 		name = tgp_china_career.0030.d
 
 		trigger = {
+			government_allows = merit
 			any_in_list = {
 				list = new_disciples
 				count >= 1

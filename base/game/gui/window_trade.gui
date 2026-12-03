@@ -342,11 +342,33 @@ window = {
 						}
 					}
 
+					hbox = {
+						visible = "[CanPlayerUseProfitMode]"
+						layoutpolicy_horizontal = expanding
+						margin_top = 5
+
+						expand = {}
+						button_sidepanel_left = {
+							layoutpolicy_horizontal = expanding
+							name = "open_competitors_button"
+							onclick = "[TradeWindow.GetCompetitorsLeaderboard.Toggle]"
+							alpha = "[Select_float( TradeWindow.GetCompetitorsLeaderboard.HasItems, '(float)1.0', '(float)0.5' )]"
+							tooltip = "TRADE_WINDOW_OPEN_COMPETITORS_BUTTON_TOOLTIP"
+							using = tooltip_ne
+							blockoverride "button_text"
+							{
+								text = "TRADE_WINDOW_OPEN_COMPETITORS_BUTTON"
+								max_width = 180
+							}
+						}
+						expand = {}
+					}
+
 					vbox = {
 						name = "routes_area"
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
-						margin = { 10 0 }
+
 						spacing = 4
 
 						spacer = {
@@ -751,31 +773,6 @@ window = {
 								}
 							}
 						}
-
-						spacer = {
-							size = { 0 7 }
-						}
-
-						hbox = {
-							visible = "[CanPlayerUseProfitMode]"
-							layoutpolicy_horizontal = expanding
-
-							expand = {}
-							button_sidepanel_left = {
-								layoutpolicy_horizontal = expanding
-								name = "open_competitors_button"
-								onclick = "[TradeWindow.GetCompetitorsLeaderboard.Toggle]"
-								alpha = "[Select_float( TradeWindow.GetCompetitorsLeaderboard.HasItems, '(float)1.0', '(float)0.5' )]"
-								tooltip = "TRADE_WINDOW_OPEN_COMPETITORS_BUTTON_TOOLTIP"
-								using = tooltip_ne
-								blockoverride "button_text"
-								{
-									text = "TRADE_WINDOW_OPEN_COMPETITORS_BUTTON"
-									max_width = 180
-								}
-							}
-							expand = {}
-						}
 					}
 				}
 
@@ -1014,38 +1011,225 @@ types TradeTypes
 		expand = {}
 	}
 
+	type widget_trade_route_profit_graph = widget {
+		block "graph_size"
+		{
+			size = { 472 56 }
+		}
+
+		background = {
+			texture = "gfx/interface/colors/black.dds"
+			alpha = 0.45
+			margin_right = -3
+			margin_left = -4
+		}
+
+		plotline = {
+			visible = "[TradeRouteItem.HasProfitHistory]"
+			gfxtype = plotlinefillgfx
+			size = { 100% 100% }
+			plotpoints = "[TradeRouteItem.GetProfitHistoryPoints]"
+			color = "[TradeGoodCategory.GetColor]"
+			alpha = 0.35
+			alwaystransparent = yes
+		}
+
+		plotline = {
+			visible = "[TradeRouteItem.HasProfitHistory]"
+			gfxtype = linegfx
+			size = { 100% 100% }
+			plotpoints = "[TradeRouteItem.GetProfitHistoryPoints]"
+			using = MiddleLine
+			width = 2
+			color = "[TradeGoodCategory.GetColor]"
+			alwaystransparent = yes
+		}
+
+		block "profit_graph_months"
+		{
+			widget = {
+				visible = "[TradeRouteItem.HasProfitHistory]"
+				size = { 100% 100% }
+				datamodel = "[TradeRouteItem.GetProfitHistoryMonths]"
+
+				item = {
+					widget = {
+						block "column_position"
+						{
+							position = "[TradeRouteProfitMonth.GetColumnPosition]"
+						}
+						block "column_size"
+						{
+							size = "[TradeRouteProfitMonth.GetColumnSize]"
+						}
+
+						widget = {
+							visible = "[TradeRouteProfitMonth.HasMarker]"
+							parentanchor = top|hcenter
+							widgetanchor = center
+							block "marker_offset"
+							{
+								position = "[TradeRouteProfitMonth.GetMarkerOffset]"
+							}
+							size = { 12 12 }
+							alwaystransparent = yes
+
+							icon = {
+								parentanchor = center
+								size = { 14 14 }
+								texture = "gfx/interface/colors/white.dds"
+								color = { 0 0 0 1 }
+								alwaystransparent = yes
+
+								modify_texture = {
+									texture = "gfx/interface/icons/symbols/graph_point.dds"
+									blend_mode = alphamultiply
+								}
+							}
+
+							icon = {
+								parentanchor = center
+								size = { 10 10 }
+								texture = "gfx/interface/colors/white.dds"
+								color = "[TradeGoodCategory.GetColor]"
+								alwaystransparent = yes
+
+								modify_texture = {
+									texture = "gfx/interface/icons/symbols/graph_point.dds"
+									blend_mode = alphamultiply
+								}
+							}
+						}
+
+						button = {
+							position = "[TradeRouteProfitMonth.GetHoverPosition]"
+							size = "[TradeRouteProfitMonth.GetHoverSize]"
+							tooltip = "[TradeRouteProfitMonth.GetTooltip]"
+							using = tooltip_above
+							alpha = 0
+
+							state = {
+								name = _mouse_enter
+								alpha = 1
+								duration = 0.1
+								using = Animation_Curve_Default
+							}
+
+							state = {
+								name = _mouse_leave
+								alpha = 0
+								duration = 0.1
+								using = Animation_Curve_Default
+							}
+
+							icon = {
+								parentanchor = hcenter
+								size = { 2 100% }
+								texture = "gfx/interface/colors/white.dds"
+								alpha = 0.6
+								alwaystransparent = yes
+							}
+						}
+					}
+				}
+			}
+		}
+
+		text_single = {
+			visible = "[Not( TradeRouteItem.HasProfitHistory )]"
+			parentanchor = center
+			text = "TRADE_ROUTE_PROFIT_HISTORY_EMPTY"
+			default_format = "#weak"
+			align = nobaseline
+		}
+
+		icon = {
+			parentanchor = center
+			size = { 99% 100% }
+			texture = "gfx/interface/component_masks/mask_frame_solid.dds"
+			spriteType = Corneredstretched
+			spriteborder = { 5 5 }
+			color = { 0.4 0.4 0.44 1 }
+			alwaystransparent = yes
+		}
+
+	}
+
+	type hbox_trade_route_profit_history = hbox {
+		margin = { 10 4 }
+		spacing = 2
+
+		vbox = {
+			minimumsize = { 25 -1 }
+			maximumsize = { 25 -1 }
+			layoutpolicy_vertical = expanding
+
+			text_single = {
+				visible = "[TradeRouteItem.HasProfitHistory]"
+				layoutpolicy_horizontal = expanding
+				text = "[TradeRouteItem.GetProfitHistoryMaxGold|1]"
+				align = right|nobaseline
+				using = Font_Size_Tiny
+				default_format = "#weak"
+			}
+
+			expand = {}
+
+			text_single = {
+				visible = "[TradeRouteItem.HasProfitHistory]"
+				layoutpolicy_horizontal = expanding
+				text = "TRADE_ROUTE_PROFIT_HISTORY_AXIS_ZERO"
+				align = right|nobaseline
+				using = Font_Size_Tiny
+				default_format = "#weak"
+			}
+		}
+
+		widget_trade_route_profit_graph = {}
+	}
+
 	type widget_profit_trade_route_item = widget {
 		datacontext = "[TradeRouteItem.GetTradeRoute]"
 		datacontext = "[TradeRouteItem.GetFocusTradeGoodNeedCategory]"
 		layoutpolicy_horizontal = expanding
-		size = { 510 200 }
+		using = Create_Resetting_Fold_Out
+		size = "[Select_CVector2f( And( Not( TradeRoute.IsCommissionRoute ), PdxGuiFoldOut.IsUnfolded ), '(CVector2f)510,264', '(CVector2f)510,200' )]"
 
 		vbox = {
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
+			ignoreinvisible = yes
 
 			using = Background_Trade_Route_Item_Frame
 
-			background = {
-				visible = "[And( Not( TradeRoute.IsCommissionRoute ), TradeRouteItem.GetTrader.GetCharacter.IsValid )]"
-				using = Background_Trade_Good_Banner_Right_Tinted
-				margin_bottom = -160
-				margin_left = -3
-				margin_top = 2
+			widget = {
 				layoutpolicy_horizontal = expanding
-				layoutpolicy_vertical = expanding
-				color = "[TradeGoodCategory.GetColor]"
-			}
+				alwaystransparent = yes
 
-			background = {
-				visible = "[And( Not( TradeRoute.IsCommissionRoute ), Not( TradeRouteItem.GetTrader.GetCharacter.IsValid ) )]"
-				using = Background_Trade_Good_Banner_Right_Tinted
-				margin_bottom = -160
-				margin_left = -3
-				margin_top = 2
-				layoutpolicy_horizontal = expanding
-				layoutpolicy_vertical = expanding
-				color = "[TradeGoodCategory.GetColor]"
+				widget = {
+					size = { 100% 40 }
+					alwaystransparent = yes
+
+					background = {
+						visible = "[And( Not( TradeRoute.IsCommissionRoute ), TradeRouteItem.GetTrader.GetCharacter.IsValid )]"
+						using = Background_Trade_Good_Banner_Right_Tinted
+						margin_left = -3
+						margin_top = 2
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						color = "[TradeGoodCategory.GetColor]"
+					}
+
+					background = {
+						visible = "[And( Not( TradeRoute.IsCommissionRoute ), Not( TradeRouteItem.GetTrader.GetCharacter.IsValid ) )]"
+						using = Background_Trade_Good_Banner_Right_Tinted
+						margin_left = -3
+						margin_top = 2
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						color = "[TradeGoodCategory.GetColor]"
+					}
+				}
 			}
 
 			background = {
@@ -1212,6 +1396,7 @@ types TradeTypes
 													button_ignore = none
 													using = TradeMarket_Mouse_Entry
 													onclick = "[OpenGameViewData( 'trade_market_window', TradeMarket.Self )]"
+													down = "[Or( TradeMarket.IsHovered, TradeMarket.IsSelected )]"
 
 													modify_texture = {
 														alpha = 0.4
@@ -1303,6 +1488,29 @@ types TradeTypes
 										texture = "gfx/interface/component_masks/mask_rough_edges.dds"
 										mirror = horizontal
 										blend_mode = alphamultiply
+									}
+								}
+
+								button_standard = {
+									visible = "[Not( TradeRoute.IsCommissionRoute )]"
+									size = { 50 35 }
+									onclick = "[PdxGuiFoldOut.Toggle]"
+									tooltip = "TRADE_ROUTE_PROFIT_HISTORY_TOGGLE_TT"
+									using = tooltip_se
+
+									button_icon = {
+										parentanchor = left|vcenter
+										position = { 5 0 }
+										size = { 22 22 }
+										alwaystransparent = yes
+										texture = "gfx/interface/icons/flat_icons/graph.dds"
+									}
+
+									button_expand_fold_out = {
+										parentanchor = right|vcenter
+										position = { -4 0 }
+										size = { 16 16 }
+										alwaystransparent = yes
 									}
 								}
 
@@ -1452,6 +1660,12 @@ types TradeTypes
 				}
 			}
 
+			hbox_trade_route_profit_history = {
+				name = "profit_history_graph"
+				visible = "[And( Not( TradeRoute.IsCommissionRoute ), PdxGuiFoldOut.IsUnfolded )]"
+				layoutpolicy_horizontal = expanding
+			}
+
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				spacing = 10
@@ -1491,40 +1705,9 @@ types TradeTypes
 					}
 				}
 
-				button_standard = {
+				button_remove_trade_route = {
 					layoutpolicy_horizontal = expanding
 					layoutstretchfactor_horizontal = 1
-					visible = "[IsValidCommand( TradeRoute.DestroyTradeRouteCommand )]"
-					onclick = "[CreateCommandPopup( TradeRoute.DestroyTradeRouteCommand )]"
-					datacontext = "[TradeRouteItem.GetTradeRoute]"
-					tooltip = "REMOVE_ROUTE_TT"
-
-					hbox = {
-						parentanchor = center
-
-						expand = {}
-
-						icon = {
-							size = { 28 28 }
-							texture = "gfx/interface/icons/flat_icons/cancel.dds"
-							alwaystransparent = yes
-
-							modify_texture = {
-								texture = "gfx/interface/colors/gold.dds"
-								alpha = 0.8
-							}
-						}
-
-						text_single = {
-							margin_bottom = 2
-							text = REMOVE_ROUTE_LABEL
-							align = nobaseline
-							default_format = "#clickable"
-							alwaystransparent = yes
-						}
-
-						expand = {}
-					}
 				}
 			}
 		}
@@ -1646,40 +1829,9 @@ types TradeTypes
 					}
 				}
 
-				button_standard = {
+				button_remove_trade_route = {
 					layoutpolicy_horizontal = expanding
 					layoutstretchfactor_horizontal = 1
-					visible = "[IsValidCommand( TradeRoute.DestroyTradeRouteCommand )]"
-					onclick = "[CreateCommandPopup( TradeRoute.DestroyTradeRouteCommand )]"
-					datacontext = "[TradeRouteItem.GetTradeRoute]"
-					tooltip = "DELETE_DISTRIBUTION_ROUTE_TEXT"
-
-					hbox = {
-						parentanchor = center
-
-						expand = {}
-
-						icon = {
-							size = { 28 28 }
-							texture = "gfx/interface/icons/flat_icons/cancel.dds"
-							alwaystransparent = yes
-
-							modify_texture = {
-								texture = "gfx/interface/colors/gold.dds"
-								alpha = 0.8
-							}
-						}
-
-						text_single = {
-							margin_bottom = 2
-							text = REMOVE_ROUTE_LABEL
-							align = nobaseline
-							default_format = "#clickable"
-							alwaystransparent = yes
-						}
-
-						expand = {}
-					}
 				}
 			}
 		}
@@ -1844,21 +1996,7 @@ types TradeTypes
 
 				expand = {}
 
-				button_standard = {
-					visible = "[IsValidCommand( TradeRoute.DestroyTradeRouteCommand )]"
-					onclick = "[CreateCommandPopup( TradeRoute.DestroyTradeRouteCommand )]"
-					datacontext = "[TradeRouteItem.GetTradeRoute]"
-					tooltip = "REMOVE_ROUTE_TT"
-
-					text_single = {
-						margin_bottom = 2
-						parentanchor = center
-
-						text = REMOVE_ROUTE_LABEL
-						align = nobaseline
-						default_format = "#clickable"
-					}
-				}
+				button_remove_trade_route = {}
 			}
 		}
 	}
@@ -2178,7 +2316,6 @@ types TradeTypes
 		parentanchor = center|vcenter
 		size = { 700 800 }
 		minimumsize = { 680 550 }
-		layer = top
 		allow_outside = yes
 
 
@@ -2704,7 +2841,7 @@ types TradeTypes
 							}
 
 							text_single = {
-								text = "[Title.GetNameNoTierNoTooltip]"
+								text = "[Title.GetProvince.GetName]"
 								align = nobaseline
 							}
 
@@ -3585,6 +3722,39 @@ types TradeTypes
 			}
 		}
 	}
+
+	type button_remove_trade_route = button_standard {
+		visible = "[IsValidCommand( TradeRoute.DestroyTradeRouteCommand )]"
+		onclick = "[CreateCommandPopup( TradeRoute.DestroyTradeRouteCommand )]"
+		datacontext = "[TradeRouteItem.GetTradeRoute]"
+
+		hbox = {
+			parentanchor = center
+
+			expand = {}
+
+			icon = {
+				size = { 28 28 }
+				texture = "gfx/interface/icons/flat_icons/cancel.dds"
+				alwaystransparent = yes
+
+				modify_texture = {
+					texture = "gfx/interface/colors/gold.dds"
+					alpha = 0.8
+				}
+			}
+
+			text_single = {
+				margin_bottom = 2
+				text = REMOVE_ROUTE_LABEL
+				align = nobaseline
+				default_format = "#clickable"
+				alwaystransparent = yes
+			}
+
+			expand = {}
+		}
+	}
 }
 
 template Background_Trade_Good_Banner_Right {
@@ -3680,5 +3850,6 @@ template Button_Edit_Trade_Route {
 	onmousehierarchyleave = "[TradeWindow.ClearHoveredTradeRoute]"
 
 	tooltip = "EDIT_TRADE_ROUTE_TT"
-	tooltip_when_disabled = CANNOT_EDIT_CONTRACT_TRADE_ROUTE
+	tooltip_when_disabled = CANNOT_EDIT_CONTRACT_TRADE_ROUTE_TT
+	using = tooltip_se
 }

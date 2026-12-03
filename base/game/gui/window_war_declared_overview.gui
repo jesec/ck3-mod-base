@@ -52,18 +52,53 @@ window = {
 			name = "attacker"
 			layoutpolicy_horizontal = expanding
 			margin = { 15 20 }
+			spacing = 15
+			datacontext = "[WarDeclaredOverviewWindow.GetMainAttacker]"
+			using = Background_Letter
 
-			portrait_head = {
-				datacontext = "[WarDeclaredOverviewWindow.GetMainAttacker]"
-			}
+			portrait_head = {}
 
 			vbox = {
+				layoutpolicy_horizontal = expanding
 				text_multi = {
 					name = "flavor_text"
-					margin = { 15 0}
 					max_width = 400
 					autoresize = yes
 					text = "[WarDeclaredOverviewWindow.GetFlavorText]"
+					default_format = "#light_background"
+					using = Font_Size_Medium
+					format_override = { high light_background }
+					using = Text_Light_Background_Overrides
+				}
+
+				spacer = {
+					size = { 0 10 }
+				}
+
+				hbox = {
+					name = "signature"
+					layoutpolicy_horizontal = expanding
+					expand = {}
+					vbox = {
+						margin = { 20 0 }
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							text = "EVENT_SIGNED"
+							align = right
+							default_format = "#light_background"
+							using = Font_Type_Flavor
+						}
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							text = "[Character.GetUINameNoTooltip]"
+							align = right
+							default_format = "#light_background"
+							format_override = { high light_background }
+							using = Text_Light_Background_Overrides
+							using = Font_Type_Flavor
+						}
+					}
+					coa_character_sigil = {}
 				}
 			}
 		}

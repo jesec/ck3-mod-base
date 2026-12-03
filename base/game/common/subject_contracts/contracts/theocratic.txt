@@ -16,6 +16,11 @@
 					limit = { scope:liege.faith != scope:subject.faith }
 					value = 0.1
 				}
+				else_if = {
+					limit = { scope:subject = { government_has_flag = government_is_ecclesiastical } }
+					value = 0.05
+					multiply = scope:liege.piety_level
+				}
 				else = {
 					value = 0.1
 					multiply = scope:liege.piety_level

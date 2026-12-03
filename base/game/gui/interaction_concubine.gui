@@ -29,6 +29,8 @@ window = {
 
 	vbox = {
 		using = Window_Margins
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
 
 		hbox = {
 			margin_bottom = -10
@@ -125,10 +127,13 @@ window = {
 			scrollbox = {
 				layoutpolicy_vertical = expanding
 				layoutpolicy_horizontal = expanding
+				maximumsize = { 665 -1 }
+				scissor = yes
 
 				blockoverride "scrollbox_content"
 				{
 					name = "info"
+					layoutpolicy_horizontal = expanding
 
 					vbox = {
 						datacontext = "[ConcubineInteractionWindow.GetConcubineInfo]"
@@ -137,12 +142,16 @@ window = {
 						layoutpolicy_horizontal = expanding
 						margin = { 20 10 }
 
-						vbox_concubine_interaction_details = {
+						vbox_concubine_offer_details = {
 							datacontext = "[ConcubineInfo.GetBaseOffer]"
 							layoutpolicy_horizontal = expanding
 						}
 
-						vbox_character_interaction_effects_contents = {}
+						vbox_concubine_interaction_effects = {
+							name = "affected_characters_accept"
+							datacontext = "[InteractionEffectsDescription.GetDisplayedEffects]"
+							layoutpolicy_horizontal = expanding
+						}
 					}
 				}
 			}
@@ -150,6 +159,7 @@ window = {
 			### Send offer info
 			vbox_arrangement_interaction_send_offer = {
 				layoutpolicy_horizontal = expanding
+				margin = { 0 12 }
 
 				blockoverride "button_content" {
 					text = "find_concubine_button_name"
@@ -291,6 +301,230 @@ window = {
 					}
 				}
 			}
+		}
+	}
+}
+
+types ConcubineInteraction {
+	type vbox_concubine_offer_details = vbox {
+		margin = { 15 15 }
+
+		background = {
+			using = Background_Area
+		}
+
+		text_multi = {
+			name = "children_house_info"
+			layoutpolicy_horizontal = expanding
+			max_width = 510
+			autoresize = yes
+			text = "[MatchOffer.GetChanceOfChildrenDesc]"
+			tooltip = "[MatchOffer.GetChanceOfChildrenTooltip]"
+		}
+
+		text_multi = {
+			name = "children_chance_info"
+			visible = "[Not( MatchOffer.IsSameSex )]"
+			layoutpolicy_horizontal = expanding
+			max_width = 510
+			autoresize = yes
+			text = "CONCUBINE_CHILDREN_HOUSE"
+		}
+
+		vbox = {
+			margin = { 5 10 }
+			spacing = 5
+			visible = "[Not( MatchOffer.IsSameSex )]"
+
+			text_label_center = {
+				name = "traits_header"
+				visible = "[MatchOffer.HasInheritableTraits]"
+				text = "INHERITABLE_TRAITS"
+			}
+
+			text_single = {
+				name = "no_traits"
+				visible = "[Not(MatchOffer.HasInheritableTraits)]"
+				text = "NO_INHERITABLE_TRAITS"
+				default_format = "#low;italic"
+			}
+
+			flowcontainer = {
+				name = "traits"
+				datamodel = "[MatchOffer.GetInheritableTraitItems]"
+				visible = "[Not(IsDataModelEmpty(MatchOffer.GetInheritableTraitItems))]"
+				max_width = 500
+				spacing = 4
+
+				item = {
+					container = {
+						datacontext = "[MatchmakerTraitInfo.GetTrait]"
+						datacontext = "[MatchmakerTraitInfo.GetCharacter]"
+
+						icon_trait = {
+							blockoverride "actual_description_text"
+							{
+								text = "TRAIT_ENTRY_INHERITANCE_INFO"
+							}
+
+							highlight_icon = {
+								name = "guaranteed"
+								visible = "[And( MatchmakerTraitInfo.IsGuaranteed, Not(MatchmakerTraitInfo.CanUpgrade) )]"
+								position = { 28 30 }
+								texture = "gfx/interface/icons/symbols/icon_check.dds"
+								size = { 25 25 }
+							}
+
+							highlight_icon = {
+								name = "upgrade"
+								visible = "[MatchmakerTraitInfo.CanUpgrade]"
+								texture = "gfx/interface/icons/symbols/icon_arrow_green_down.dds"
+								mirror = vertical
+								position = { 5 28 }
+								size = { 25 25 }
+							}
+						}
+					}
+				}
+			}
+
+			text_single = {
+				name = "inbreeding_risk"
+				visible = "[MatchOffer.HasInbreedingRisk]"
+				max_width = 510
+				text = "MATCH_OFFER_INBREEDING_WARNING"
+				default_format = "#low"
+			}
+		}
+
+		divider_light = {
+			layoutpolicy_horizontal = expanding
+		}
+
+		expand = {}
+	}
+
+	type vbox_concubine_third_party_effects = vbox {
+		item = {
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 0 5 }
+				spacing = 5
+
+				portrait_head = {
+					name = "portrait"
+					datacontext = "[InteractionOtherEffect.GetCharacter]"
+					visible = "[InteractionOtherEffect.HasCharacter]"
+				}
+
+				container = {
+					ignoreinvisible = yes
+					icon = {
+						position = { 16 0 }
+						size = { 50 50 }
+						texture = "gfx/interface/icons/icon_group_of_characters.dds"
+						visible = "[InteractionOtherEffect.IsList]"
+						tooltip = "[InteractionOtherEffect.GetListTooltip]"
+					}
+				}
+
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					autoresize = yes
+					max_width = 450
+					text = "[InteractionOtherEffect.GetEffect]"
+					align = left|vcenter
+				}
+
+				expand = {}
+			}
+		}
+	}
+
+	type vbox_concubine_interaction_effects = vbox {
+		spacing = 5
+
+		vbox_character_interaction_effects_me = {
+			datacontext = "[InteractionEffectsDescription.GetRecipient]"
+			visible = "[And( Character.IsLocalPlayer, DisplayedInteractionEffects.HasRecipientEffects )]"
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "EffectFromIntermediaryText" {
+				text = "[DisplayedInteractionEffects.GetEffectFromIntermediary.GetRecipientEffect]"
+			}
+
+			blockoverride "EffectText" {
+				text = "[DisplayedInteractionEffects.GetMainEffect.GetRecipientEffect]"
+			}
+		}
+
+		vbox_character_interaction_effects_me = {
+			datacontext = "[InteractionEffectsDescription.GetIntermediary]"
+			visible = "[And( Character.IsLocalPlayer, DisplayedInteractionEffects.HasIntermediaryEffects )]"
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "EffectFromIntermediaryText" {
+				text = "[DisplayedInteractionEffects.GetEffectFromIntermediary.GetIntermediaryEffect]"
+			}
+
+			blockoverride "EffectText" {
+				text = "[DisplayedInteractionEffects.GetMainEffect.GetIntermediaryEffect]"
+			}
+		}
+
+		vbox_character_interaction_effects_me = {
+			datacontext = "[InteractionEffectsDescription.GetActor]"
+			visible = "[DisplayedInteractionEffects.HasActorEffects]"
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "EffectFromIntermediaryText" {
+				text = "[DisplayedInteractionEffects.GetEffectFromIntermediary.GetActorEffect]"
+			}
+
+			blockoverride "EffectText" {
+				text = "[DisplayedInteractionEffects.GetMainEffect.GetActorEffect]"
+			}
+		}
+
+		vbox_character_interaction_effects_other = {
+			datacontext = "[InteractionEffectsDescription.GetIntermediary]"
+			visible = "[And( Not( Character.IsLocalPlayer ), DisplayedInteractionEffects.HasIntermediaryEffects )]"
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "EffectFromIntermediaryText" {
+				text = "[DisplayedInteractionEffects.GetEffectFromIntermediary.GetIntermediaryEffect]"
+			}
+
+			blockoverride "EffectText" {
+				text = "[DisplayedInteractionEffects.GetMainEffect.GetIntermediaryEffect]"
+			}
+		}
+
+		vbox_character_interaction_effects_other = {
+			datacontext = "[InteractionEffectsDescription.GetRecipient]"
+			visible = "[And( Not( Character.IsLocalPlayer ), DisplayedInteractionEffects.HasRecipientEffects )]"
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "EffectFromIntermediaryText" {
+				text = "[DisplayedInteractionEffects.GetEffectFromIntermediary.GetRecipientEffect]"
+			}
+
+			blockoverride "EffectText" {
+				text = "[DisplayedInteractionEffects.GetMainEffect.GetRecipientEffect]"
+			}
+		}
+
+		vbox_concubine_third_party_effects = {
+			name = "other_effects_from_intermediary"
+			datamodel = "[DisplayedInteractionEffects.GetEffectFromIntermediary.GetOtherEffects]"
+			layoutpolicy_horizontal = expanding
+		}
+
+		vbox_concubine_third_party_effects = {
+			name = "other_effects"
+			datamodel = "[DisplayedInteractionEffects.GetMainEffect.GetOtherEffects]"
+			layoutpolicy_horizontal = expanding
 		}
 	}
 }

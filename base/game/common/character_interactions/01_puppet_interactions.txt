@@ -672,9 +672,9 @@ request_ecclesiastical_title_creation_interaction = {
 						has_government = ecclesiastical_government
 					}
 				}
-				add_hook = {
-					type = loyalty_hook
-					target = scope:new_ecclesiastical_holder
+				add_hook_if_possible_default_length_effect = {
+					TARGET = scope:new_ecclesiastical_holder
+					TYPE = loyalty_hook
 				}
 			}
 		}
@@ -2404,16 +2404,19 @@ request_clerical_elector_title_interaction = {
 			}
 		}
 		scope:actor = {
-			send_interface_toast = {
-				type = event_toast_effect_good
-				title = request_clerical_elector_title_interaction_toast
-				left_icon = scope:recipient
-				right_icon = scope:puppet_or_actor
-				custom_tooltip = {
-					text = request_clerical_elector_title_interaction_accept_tt
-					scope:puppet_or_actor = {
-						grant_cardinal_title_effect = {
-							CARDINAL_COUNTY = capital_county
+			custom_tooltip = {
+				text = request_clerical_elector_title_interaction_accept_tt
+				scope:puppet_or_actor = {
+					grant_cardinal_title_effect = { CARDINAL_COUNTY = capital_county }
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = request_clerical_elector_title_interaction_accept_toast
+					left_icon = scope:recipient
+					show_as_tooltip = {
+						if = {
+							limit = { exists = scope:cardinalate }
+							scope:puppet_or_actor = { get_title = scope:cardinalate }
 						}
 					}
 				}
@@ -2432,9 +2435,10 @@ request_clerical_elector_title_interaction = {
 	on_decline = {
 		scope:actor = {
 			send_interface_toast = {
-				type = event_toast_effect_bad
-				title = request_clerical_elector_title_interaction_decline_toast
+				type = event_toast_text_and_effect_bad
+				title = request_clerical_elector_title_interaction_decline_toast_title
 				right_icon = scope:recipient
+				desc = request_clerical_elector_title_interaction_decline_toast
 				if = {
 					limit = { scope:puppet_or_actor = { is_ai = yes } }
 					scope:puppet_or_actor = {

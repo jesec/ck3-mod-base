@@ -363,12 +363,21 @@
 #Court Chaplain
  task_fabricate_claim:0 "Fabricate Claim on County"
  task_fabricate_claim_effect_desc:1 "#S At #V 100%#!#!:\n$TAB$Opportunity to get an [unpressed_claim|E]"
+ task_fabricate_claim_republic_warning: "\n@warning_icon! #X As a [republic|E] ruler, you can only declare [GetCasusBelliType('claim_cb').GetName|V] [wars|E] under $republican_despot_succession_law$#!"
  task_fabricate_claim_duchy_claim:0 "\n$EFFECT_LIST_BULLET$#P Claim on Duchy#!"
  task_fabricate_claim_vassal_opinion_loss:0 "\n$EFFECT_LIST_BULLET$#N Vassal Opinion Loss#!"
  task_fabricate_claim_piety_loss:0 "\n$EFFECT_LIST_BULLET$#N Loss of Piety#!"
  task_fabricate_claim_upset_target:0 "\n$EFFECT_LIST_BULLET$#N Upset Target#!"
  task_fabricate_claim_notification_tooltip:0 "From $task_fabricate_claim$"
  task_fabricate_claim_desc_not_adjacent:0 "\n$TAB$Claiming not adjacent county — multiplied by: #N $BREAKDOWN_MULTIPLICATION_PREFIX$#![SCOPE.ScriptValue('court_chaplain_fabricate_claim_not_adjacent_penalty')|-1]"
+
+ task_grow_settlements: "Grow Settlements in County"
+ task_grow_settlements_VALUE_NAME: "[settlement_size_baseline|E]"
+ task_grow_settlements_minister_of_works_VALUE_NAME: "$task_grow_settlements_VALUE_NAME$"
+ task_grow_settlements_current_status: "[settlement_size_baseline|E] reached: #V [SCOPE.ScriptValue('court_chaplain_grow_settlements_current_progress')|1]%#!\n\n"
+ task_grow_settlements_effect_desc: "[councillor.GetModifierDescForTask('task_grow_settlements')]"
+ task_grow_settlements_holding_below_baseline_tt: "A [holding|E] in the [county|E] is below its [settlement_size_baseline|E]"
+ court_chaplain_grow_settlements_modifier: "Growing Settlements"
 
  task_conversion:0 "Convert Faith in County"
  task_conversion_effect_desc:1 "#S At #V 100%#!#!:\n$TAB$#indent_newline:4 The [county|E] will change [faith|E] to [councillor.GetFaith.GetTextIcon][councillor.GetFaith.GetName] and [rite|E] to [councillor.GetRite.GetName]#!"
@@ -781,11 +790,7 @@
  kurultai_task.1556.desc: "Despite the endeavors of [councillor.GetShortUIName], foreigners are feeling unwelcome at court."
 
  # Kurultai Modifiers
- kurultai_task_increase_popular_opinion_modifier: "Popular Rule"
- kurultai_task_increase_popular_opinion_modifier_desc: "The people have been appeased and are happy with their liege, for now."
 
- kurultai_task_decrease_popular_opinion_modifier: "Exploited People"
- kurultai_task_decrease_popular_opinion_modifier_desc: "The people in this area have been exploited by and lost faith in their liege."
 
  kurultai_task_increase_culture_opinion_modifier: "Cultural Bonds"
  kurultai_task_increase_culture_opinion_modifier_desc: "Foreigners are feeling welcome at this character's court."

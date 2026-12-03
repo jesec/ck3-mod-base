@@ -24,6 +24,23 @@ spawn_trade_opportunity_contract_on_action = {
 	}
 }
 
+# Republic government
+spawn_republic_trade_opportunity_contract_on_action = {
+	# Select a random eligible contract to create
+	random_on_action = {
+		100 = gdp_challenge_competitor
+		100 = gdp_promote_goods
+		100 = gdp_market_investment
+		100 = gdp_exploit_upheaval # also alleviate
+		100 = gdp_support_guilds
+		100 = gdp_seek_debtors
+		100 = gdp_sabotage_competition
+		100 = gdp_build_category_connections
+		100 = gdp_entrepot_buy # also sell
+		100 = gdp_negotiate_tolls
+	}
+}
+
 ### GDP Trade Opportunities
 # Challenge Competitor
 gdp_challenge_competitor = {
@@ -32,31 +49,18 @@ gdp_challenge_competitor = {
 	}
 	
 	effect = {
-		# Find destination
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				current_capacity < max_capacity
-				any_trade_market_on_route = {
-					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-					gdp_market_competitiveness_contested_trigger = { ROUTE_OWNER = root }
-					NOR = {
-						has_competitiveness_modifier_for_character = {
-							character = root
-							modifier = gdp_challenge_competitor_trade_opportunity_success_critical_modifier
-						}
-						has_competitiveness_modifier_for_character = {
-							character = root
-							modifier = gdp_challenge_competitor_trade_opportunity_success_modifier
-						}
-						has_competitiveness_modifier_for_character = {
-							character = root
-							modifier = gdp_challenge_competitor_trade_opportunity_failure_modifier
-						}
-					}
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_challenge_competitor_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			random_trade_market_on_route = {
 				limit = {
@@ -98,7 +102,7 @@ gdp_challenge_competitor = {
 					}
 				}
 				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 				random_character_in_market = {
 					limit = {
 						gdp_profit_potential_rival_trigger = {
@@ -136,21 +140,18 @@ gdp_promote_goods = {
 	}
 	
 	effect = {
-		# Find destination
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				NOT = { has_variable = promote_goods_trade_opportunity_active }
-				save_temporary_scope_as = promote_goods_route_check
-				any_trade_market_on_route = {
-					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-					save_temporary_scope_as = promote_goods_market_check
-					scope:promote_goods_route_check = {
-						trade_route_selling_any_good_in_market_trigger = { MARKET = scope:promote_goods_market_check }
-					}
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_promote_goods_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			random_trade_market_on_route = {
 				limit = {
@@ -169,7 +170,7 @@ gdp_promote_goods = {
 					}
 				}
 				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 			}
 		}
 
@@ -204,30 +205,31 @@ gdp_market_investment = {
 	}
 	
 	effect = {
-		# Find destination
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				NOT = { has_trade_route_modifier = gdp_market_investment_trade_opportunity_capacity_modifier }
-				any_trade_market_on_route = {
-					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-					trade_market_owner.county.holder = { is_ai = yes }
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_market_investment_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			random_trade_market_on_route = {
 				limit = {
 					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
 					NOT = { this = root.domicile.domicile_location.barony.trade_market }
-					trade_market_owner.county.holder = { is_ai = yes }
+					trade_market_owner = { is_ai = yes }
 				}
 				alternative_limit = {
 					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-					trade_market_owner.county.holder = { is_ai = yes }
+					trade_market_owner = { is_ai = yes }
 				}
 				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 			}
 		}
 
@@ -255,16 +257,19 @@ gdp_exploit_upheaval = {
 	}
 	
 	effect = {
-		# Find destination
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				any_trade_market_on_route = {
-					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-					exploit_upheaval_market_modifier_trigger = yes
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_exploit_upheaval_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route
+		}
+		# Find destination
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			random_trade_market_on_route = {
 				limit = {
@@ -284,7 +289,7 @@ gdp_exploit_upheaval = {
 					}
 				}
 				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 			}
 		}
 		
@@ -332,15 +337,18 @@ gdp_support_guilds = {
 	}
 	
 	effect = {
-		# Find destination
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				any_trade_market_on_route = {
-					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_support_guilds_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			random_trade_market_on_route = {
 				limit = {
@@ -351,7 +359,7 @@ gdp_support_guilds = {
 					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
 				}
 				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 			}
 		}
 		
@@ -379,16 +387,19 @@ gdp_seek_debtors = {
 	}
 	
 	effect = {
-		# Find destination
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				any_trade_market_on_route = {
-					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_seek_debtors_route_trigger = yes }
+				save_scope_as = route
 			}
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
-			save_scope_as = route
 			random_trade_market_on_route = {
 				limit = {
 					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
@@ -398,7 +409,7 @@ gdp_seek_debtors = {
 					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
 				}
 				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 			}
 		}
 		
@@ -426,17 +437,18 @@ gdp_sabotage_competition = {
 	}
 
 	effect = {
-		# Find destination 
-		random_trade_route = {
-			limit = {
-				has_trader = yes 
-				current_capacity < max_capacity
-				any_trade_market_on_route = {
-					gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-					gdp_market_competitiveness_contested_trigger = { ROUTE_OWNER = root }
-				}	
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_sabotage_competition_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route 
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			random_trade_market_on_route = {
 				limit = {
@@ -450,7 +462,7 @@ gdp_sabotage_competition = {
 					gdp_market_competitiveness_contested_trigger = { ROUTE_OWNER = root }
 				}
 				save_scope_as = market 
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 				random_character_in_market = {
 					limit = {
 						gdp_profit_potential_rival_trigger = {
@@ -489,39 +501,42 @@ gdp_build_category_connections = {
 
 	effect = {
 		save_scope_as = merchant
-		# Find destination
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				any_traded_good = {
-					any_trade_category = {
-						has_trade_good_category_xp_track = yes
-						save_temporary_scope_as = category_temp
-						"scope:merchant.primary_title.trade_good_category_level(scope:category_temp)" < 55
-					}
+		random_held_title = {
+			limit = { gdp_merchant_company_title_trigger = yes }
+			save_scope_as = company_title
+		}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_build_category_connections_route_trigger = yes }
+				weight = {
+					base = 1
+					weight_up_trade_route_by_traded_good_with_category_xp_below_modifier = { TITLE = scope:company_title BELOW = 5 WEIGHT = 150 }
+					weight_up_trade_route_by_traded_good_with_category_xp_below_modifier = { TITLE = scope:company_title BELOW = 25 WEIGHT = 50 }
+					weight_up_trade_route_by_traded_good_with_category_xp_below_modifier = { TITLE = scope:company_title BELOW = 50 WEIGHT = 10 }
 				}
+				save_scope_as = route
 			}
-			weight = {
-				base = 1
-				weight_up_trade_route_by_traded_good_with_category_xp_below_modifier = { MERCHANT = scope:merchant BELOW = 5 WEIGHT = 150 }
-				weight_up_trade_route_by_traded_good_with_category_xp_below_modifier = { MERCHANT = scope:merchant BELOW = 25 WEIGHT = 50 }
-				weight_up_trade_route_by_traded_good_with_category_xp_below_modifier = { MERCHANT = scope:merchant BELOW = 50 WEIGHT = 10 }
-			}
-			save_scope_as = route 
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			random_traded_good = {
 				limit = {
 					any_trade_category = {
 						has_trade_good_category_xp_track = yes
 						save_temporary_scope_as = category_temp
-						"scope:merchant.primary_title.trade_good_category_level(scope:category_temp)" < 55
+						"scope:company_title.trade_good_category_level(scope:category_temp)" < 55
 					}
 				}
 				weight = {
 					base = 1
-					weight_up_trade_good_by_category_xp_below_modifier = { MERCHANT = scope:merchant BELOW = 5 WEIGHT = 150 }
-					weight_up_trade_good_by_category_xp_below_modifier = { MERCHANT = scope:merchant BELOW = 25 WEIGHT = 50 }
-					weight_up_trade_good_by_category_xp_below_modifier = { MERCHANT = scope:merchant BELOW = 50 WEIGHT = 10 }
+					weight_up_trade_good_by_category_xp_below_modifier = { TITLE = scope:company_title BELOW = 5 WEIGHT = 150 }
+					weight_up_trade_good_by_category_xp_below_modifier = { TITLE = scope:company_title BELOW = 25 WEIGHT = 50 }
+					weight_up_trade_good_by_category_xp_below_modifier = { TITLE = scope:company_title BELOW = 50 WEIGHT = 10 }
 				}
 				save_scope_as = good
 			}
@@ -530,7 +545,7 @@ gdp_build_category_connections = {
 					limit = {
 						has_trade_good_category_xp_track = yes
 						save_temporary_scope_as = category_temp
-						"scope:merchant.primary_title.trade_good_category_level(scope:category_temp)" < 55
+						"scope:company_title.trade_good_category_level(scope:category_temp)" < 55
 					}
 					order_by = {
 						value = 0
@@ -540,7 +555,7 @@ gdp_build_category_connections = {
 								always = yes
 							}
 							add = {
-								value = "scope:merchant.primary_title.trade_good_category_level(scope:category_order_temp)"
+								value = "scope:company_title.trade_good_category_level(scope:category_order_temp)"
 								multiply = -1
 							}
 						}
@@ -550,11 +565,14 @@ gdp_build_category_connections = {
 			}
 			random_trade_market_on_route = {
 				limit = {
+					trade_market_capital.title_province = { gdp_contract_location_outside_own_realm_trigger = { MERCHANT = root } }
 					trade_market_production_of_trade_good_need_category = { target = scope:category value > 0 }
 				}
-				alternative_limit = { always = yes }
+				alternative_limit = {
+					trade_market_capital.title_province = { gdp_contract_location_outside_own_realm_trigger = { MERCHANT = root } }
+				}
 				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 			}
 		}
 
@@ -594,48 +612,90 @@ gdp_disrupt_charter = {
 
 	effect = {
 		save_scope_as = merchant
-		random_in_global_list = {
-			variable = merchants_tally
-			limit = {
-				holder = {
-					disrupt_charter_trade_opportunity_target_trigger = { SCHEME_OWNER = scope:merchant }
-				}
-			}
-			weight = {
-				base = 1
-				modifier = {
-					add = 10
-					holder = {
-						has_any_bad_relationship_with_character_trigger = { CHARACTER = root }
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = {
+				save_scope_as = route
+				random_trade_market_on_route = {
+					limit = {
+						any_character_in_market = {
+							disrupt_charter_trade_opportunity_target_trigger = { SCHEME_OWNER = scope:merchant }
+						}
+					}
+					save_scope_as = market
+					random_character_in_market = {
+						limit = {
+							disrupt_charter_trade_opportunity_target_trigger = { SCHEME_OWNER = scope:merchant }
+						}
+						weight = {
+							base = 1
+							modifier = {
+								add = 10
+								has_any_bad_relationship_with_character_trigger = { CHARACTER = root }
+							}
+							modifier = {
+								add = 10
+								suzerain = scope:merchant.suzerain
+							}
+							modifier = {
+								add = 5
+								suzerain.top_liege = scope:merchant.suzerain.top_liege
+							}
+						}
+						save_scope_as = contract_target
 					}
 				}
-				modifier = {
-					add = 10
-					holder.suzerain = scope:merchant.suzerain
-				}
-				modifier = {
-					add = 5
-					holder.suzerain.top_liege = scope:merchant.suzerain.top_liege
-				}
 			}
-			holder = { save_scope_as = contract_target }
 		}
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				any_trade_market_on_route = {
-					any_character_in_market = { this = scope:contract_target }
-				}
-			}
-			save_scope_as = route 
-			trader ?= { save_scope_as = associate }
-			random_trade_market_on_route = {
+		else = {
+			random_in_global_list = {
+				variable = merchants_tally
 				limit = {
-					any_character_in_market = { this = scope:contract_target }
+					holder = {
+						disrupt_charter_trade_opportunity_target_trigger = { SCHEME_OWNER = scope:merchant }
+					}
 				}
-				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				weight = {
+					base = 1
+					modifier = {
+						add = 10
+						holder = {
+							has_any_bad_relationship_with_character_trigger = { CHARACTER = root }
+						}
+					}
+					modifier = {
+						add = 10
+						holder.suzerain = scope:merchant.suzerain
+					}
+					modifier = {
+						add = 5
+						holder.suzerain.top_liege = scope:merchant.suzerain.top_liege
+					}
+				}
+				holder = { save_scope_as = contract_target }
 			}
+			# Find destination
+			random_trade_route = {
+				limit = {
+					has_trader = yes
+					any_trade_market_on_route = {
+						any_character_in_market = { scope:contract_target = this }
+					}
+				}
+				save_scope_as = route
+				random_trade_market_on_route = {
+					limit = {
+						any_character_in_market = { this = scope:contract_target }
+					}
+					save_scope_as = market
+				}
+			}
+		}
+		scope:route = {
+			trader ?= { save_scope_as = associate }
+		}
+		scope:market = {
+			trade_market_capital.title_province = { save_scope_as = destination }
 		}
 
 		# Save useful scopes
@@ -664,25 +724,18 @@ gdp_silk_road_network = {
 
 	effect = {
 		save_scope_as = merchant
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				NOR = {
-					has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_success_modifier
-					has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_success_critical_modifier
-					has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_failure_modifier
-					has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_modifier
-					has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_critical_modifier
-					has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_failure_modifier
-				}
-				any_trade_market_on_route = {
-					is_target_in_global_variable_list = {
-						name = silk_road_markets
-						target = this
-					}
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_silk_road_network_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route 
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			random_trade_market_on_route = {
 				limit = {
@@ -692,7 +745,7 @@ gdp_silk_road_network = {
 					}
 				}
 				save_scope_as = market
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 			}
 		}
 
@@ -759,37 +812,19 @@ gdp_entrepot_buy = {
 				value = yes
 			}
 		}
-		# Find a trade route passing through an entrepot, where it is buying or selling goods
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				NOR = {
-					has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_success_modifier
-					has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_success_critical_modifier
-					has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_failure_modifier
-					has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_success_modifier
-					has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_success_critical_modifier
-					has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_failure_modifier
-				}
-				save_temporary_scope_as = entrepot_route_check
-				any_trade_market_on_route = {
-					gdp_entrepot_trade_opportunity_market_available_trigger = { MERCHANT = root }
-					save_temporary_scope_as = entrepot_market_check
-					scope:entrepot_route_check = {
-						OR = {
-							AND = {
-								exists = scope:entrepot_buy_allowed
-								trade_route_buying_any_good_in_market_trigger = { MARKET = scope:entrepot_market_check }
-							}
-							AND = {
-								exists = scope:entrepot_sell_allowed
-								trade_route_selling_any_good_in_market_trigger = { MARKET = scope:entrepot_market_check }
-							}
-						}
-					}
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_entrepot_buy_sell_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route 
+		}
+		# Find a trade route passing through an entrepot, where it is buying or selling goods
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			# Save the market
 			random_trade_market_on_route = {
@@ -811,7 +846,7 @@ gdp_entrepot_buy = {
 				}
 				save_scope_as = market
 				# Save the entrepot as the location
-				trade_market_owner.duchy = {
+				trade_market_capital.duchy = {
 					random_de_jure_county = {
 						limit = {
 							any_county_province = {
@@ -989,32 +1024,25 @@ gdp_negotiate_tolls = {
 
 	effect = {
 		save_scope_as = merchant
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				any_trade_market_on_route = {
-					save_temporary_scope_as = market_temp
-					pays_any_tolls_in_market_without_exception_trigger = { CHARACTER = scope:merchant }
-					scope:merchant = {
-						NOT = {
-							any_character_task_contract = {
-								OR = {
-									has_task_contract_type = negotiate_tolls
-									has_task_contract_type = smuggle_goods
-								}
-								task_contract_location.barony.trade_market = scope:market_temp
-							}
-						}
-					}
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_negotiate_tolls_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route 
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			# Save the market
 			random_trade_market_on_route = {
 				limit = {
 					save_temporary_scope_as = market_temp
 					pays_any_tolls_in_market_without_exception_trigger = { CHARACTER = scope:merchant }
+					trade_market_capital.title_province = { gdp_contract_location_outside_own_realm_trigger = { MERCHANT = scope:merchant } }
 					scope:merchant = {
 						NOT = {
 							any_character_task_contract = {
@@ -1029,7 +1057,7 @@ gdp_negotiate_tolls = {
 				}
 				save_scope_as = market
 				# Save the entrepot as the location
-				trade_market_owner.title_province = { save_scope_as = destination }
+				trade_market_capital.title_province = { save_scope_as = destination }
 			}
 		}
 
@@ -1042,7 +1070,7 @@ gdp_negotiate_tolls = {
 			task_contract_tier = scope:contract_tier
 			location = scope:destination
 			task_contract_employer = scope:associate # for UI
-			target = scope:market.trade_market_owner.county.holder
+			target = scope:market.trade_market_owner
 			save_scope_as = trade_opportunity
 		}
 
@@ -1059,26 +1087,18 @@ gdp_smuggle_goods = {
 
 	effect = {
 		save_scope_as = merchant
-		random_trade_route = {
-			limit = {
-				has_trader = yes
-				any_trade_market_on_route = {
-					save_temporary_scope_as = market_temp
-					pays_any_tolls_in_market_without_exception_trigger = { CHARACTER = scope:merchant }
-					scope:merchant = {
-						NOT = {
-							any_character_task_contract = {
-								OR = {
-									has_task_contract_type = negotiate_tolls
-									has_task_contract_type = smuggle_goods
-								}
-								task_contract_location.barony.trade_market = scope:market_temp
-							}
-						}
-					}
-				}
+		if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { save_scope_as = route }
+		}
+		else = {
+			# Find destination
+			random_trade_route = {
+				limit = { gdp_smuggle_goods_route_trigger = yes }
+				save_scope_as = route
 			}
-			save_scope_as = route 
+		}
+		scope:route = {
 			trader ?= { save_scope_as = associate }
 			# Save the market
 			random_trade_market_on_route = {
@@ -1102,7 +1122,7 @@ gdp_smuggle_goods = {
 					modifier = { # Smuggling weight
 						add = {
 							value = 0
-							trade_market_owner.duchy ?= {
+							trade_market_capital.duchy ?= {
 								every_de_jure_county = {
 									if = {
 										limit = { has_county_modifier = county_corruption_smuggling_ring_modifier }
@@ -1123,7 +1143,7 @@ gdp_smuggle_goods = {
 				}
 				save_scope_as = market
 				# Save the entrepot as the location
-				trade_market_owner.title_province = {
+				trade_market_capital.title_province = {
 					save_scope_as = destination
 					county.holder = { save_scope_as = target }
 				}
@@ -1152,6 +1172,7 @@ gdp_smuggle_goods = {
 merchant_challenge_competitor_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_challenge_competitor_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	random_events = {
 		100 = gdp_merchant_trade_opportunity.1001		# Local ruler gets in the way
@@ -1171,6 +1192,7 @@ merchant_challenge_competitor_trade_opportunity_scheme_on_going_events = {
 merchant_promote_goods_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_promote_goods_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	random_events = {
 		100 = gdp_merchant_trade_opportunity.1001		# Local ruler gets in the way
@@ -1189,6 +1211,7 @@ merchant_promote_goods_trade_opportunity_scheme_on_going_events = {
 merchant_market_investment_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_market_investment_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	random_events = {
 		100 = gdp_merchant_trade_opportunity.1001		# Local ruler gets in the way
@@ -1207,6 +1230,7 @@ merchant_market_investment_trade_opportunity_scheme_on_going_events = {
 merchant_exploit_upheaval_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_exploit_upheaval_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	random_events = {
 		100 = gdp_merchant_trade_opportunity.1001		# Local ruler gets in the way
@@ -1225,6 +1249,7 @@ merchant_exploit_upheaval_trade_opportunity_scheme_on_going_events = {
 merchant_alleviate_upheaval_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_alleviate_upheaval_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	random_events = {
 		100 = gdp_merchant_trade_opportunity.1001		# Local ruler gets in the way
@@ -1243,6 +1268,7 @@ merchant_alleviate_upheaval_trade_opportunity_scheme_on_going_events = {
 merchant_support_guilds_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_support_guilds_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	random_events = {
 		100 = gdp_merchant_trade_opportunity.1001		# Local ruler gets in the way
@@ -1261,6 +1287,7 @@ merchant_support_guilds_trade_opportunity_scheme_on_going_events = {
 merchant_seek_debtors_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_seek_debtors_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	random_events = {
 		100 = gdp_merchant_trade_opportunity.1001		# Local ruler gets in the way
@@ -1279,6 +1306,7 @@ merchant_seek_debtors_trade_opportunity_scheme_on_going_events = {
 merchant_sabotage_competition_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_sabotage_competition_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	random_events = {
 		100 = gdp_merchant_trade_opportunity.1001		# Local ruler gets in the way
@@ -1298,6 +1326,7 @@ merchant_sabotage_competition_trade_opportunity_scheme_on_going_events = {
 merchant_build_category_connections_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_build_category_connections_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	effect = {
 		scope:scheme ?= { trade_opportunity_scheme_scopes_effect = yes }
@@ -1319,6 +1348,7 @@ merchant_build_category_connections_trade_opportunity_scheme_on_going_events = {
 merchant_disrupt_charter_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_disrupt_charter_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	effect = {
 		scope:scheme ?= { trade_opportunity_scheme_scopes_effect = yes }
@@ -1341,6 +1371,7 @@ merchant_disrupt_charter_trade_opportunity_scheme_on_going_events = {
 merchant_silk_road_network_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_silk_road_network_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	effect = {
 		scope:scheme ?= { trade_opportunity_scheme_scopes_effect = yes }
@@ -1362,6 +1393,7 @@ merchant_silk_road_network_trade_opportunity_scheme_on_going_events = {
 merchant_silk_road_caravan_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_silk_road_caravan_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	effect = {
 		scope:scheme ?= { trade_opportunity_scheme_scopes_effect = yes }
@@ -1383,6 +1415,7 @@ merchant_silk_road_caravan_trade_opportunity_scheme_on_going_events = {
 merchant_entrepot_buy_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_entrepot_buy_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	effect = {
 		scope:scheme ?= { trade_opportunity_scheme_scopes_effect = yes }
@@ -1404,6 +1437,7 @@ merchant_entrepot_buy_trade_opportunity_scheme_on_going_events = {
 merchant_entrepot_sell_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_entrepot_sell_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	effect = {
 		scope:scheme ?= { trade_opportunity_scheme_scopes_effect = yes }
@@ -1425,6 +1459,7 @@ merchant_entrepot_sell_trade_opportunity_scheme_on_going_events = {
 merchant_negotiate_tolls_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_negotiate_tolls_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	effect = {
 		scope:scheme ?= { trade_opportunity_scheme_scopes_effect = yes }
@@ -1446,6 +1481,7 @@ merchant_negotiate_tolls_trade_opportunity_scheme_on_going_events = {
 merchant_smuggle_goods_trade_opportunity_scheme_on_going_events = {
 	trigger = {
 		scope:scheme ?= { scheme_type = merchant_smuggle_goods_trade_opportunity_scheme }
+		exists = scope:scheme.scheme_owner
 	}
 	effect = {
 		scope:scheme ?= { trade_opportunity_scheme_scopes_effect = yes }
@@ -1465,7 +1501,7 @@ merchant_smuggle_goods_trade_opportunity_scheme_on_going_events = {
 # Event management tombola.
 merchant_base_trade_opportunity_scheme_on_going_events = {
 	trigger = {
-		exists = scope:scheme
+		exists = scope:scheme.scheme_owner
 	}
 	random_on_action = {
 		chance_to_happen = 25

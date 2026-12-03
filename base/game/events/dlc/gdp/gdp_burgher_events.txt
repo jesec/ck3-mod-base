@@ -148,6 +148,12 @@ gdp_burgher.0010 = {
 	immediate = {
 		burgher_resolve_county_effect = { FACTION = scope:faction }
 		scope:faction ?= { setup_burgher_leader_effect = yes }
+		scope:burgher_county.holder ?= {
+			burgher_self_rule_save_liege_effect = {
+				HOLDER = this
+				SAVE_AS = burgher_self_rule_liege
+			}
+		}
 	}
 
 	option = {
@@ -179,6 +185,21 @@ gdp_burgher.0010 = {
 		burgher_win_self_rule_effect = {
 			LEADER = scope:burgher_leader
 			COUNTY = scope:burgher_county
+		}
+
+		if = {
+			limit = {
+				NOT = { exists = scope:burgher_self_rule_liege }
+			}
+			custom_tooltip = burgher_self_rule_independent_tt
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					scope:burgher_self_rule_liege = { target_is_same_character_or_above = root }
+				}
+			}
+			custom_tooltip = burgher_self_rule_leaves_realm_tt
 		}
 
 		burgher_sponsor_republic_type_effect = {

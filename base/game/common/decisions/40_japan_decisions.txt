@@ -428,6 +428,9 @@ petition_ceremonial_liege_decision = {
 		days = standard_petition_liege_cooldown_time
 	}
 
+	# Cooldown is set on departure by petition_ceremonial_liege_departure
+	cooldown_on_execute = no
+
 	is_shown = {
 		tgp_is_ceremonial_petition_shown_trigger = yes
 		has_dlc_feature = royal_court
@@ -529,12 +532,14 @@ petition_ceremonial_liege_decision = {
 		if = {
 			limit = { location = scope:ceremonial_liege.capital_province }
 			trigger_event = { on_action = petition_ceremonial_liege_start }
+			trigger_event = { on_action = petition_ceremonial_liege_departure }
 			trigger_event = petition_liege.9020
 		}
 		else = {
 			trigger_event = { on_action = petition_ceremonial_liege_start }
 			start_travel_plan = {
 				destination = scope:ceremonial_liege.capital_province
+				on_start_on_action = petition_ceremonial_liege_departure
 				on_travel_planner_cancel_on_action = petition_ceremonial_liege_travel_planner_exit
 				on_arrival_event = petition_liege.9020
 				on_arrival_destinations = all_but_last

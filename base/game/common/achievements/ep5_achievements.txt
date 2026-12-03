@@ -48,21 +48,7 @@ ep5_03_venetian_league_achievement = {
 	happened = {
 		custom_description = {
 			text = ep5_03_venetian_league_achievement_trigger
-			government_has_flag = government_is_republic
-			capital_county ?= title:c_venezia
-			completely_controls = title:c_venezia
-			completely_controls = title:c_veneto
-			completely_controls = title:c_pula
-			completely_controls = title:c_zadar
-			completely_controls = title:c_cherso
-			completely_controls = title:c_ragusa
-			completely_controls = title:c_dyrrachion
-			completely_controls = title:c_corfu
-			completely_controls = title:c_cephalonia
-			completely_controls = title:c_messenia
-			completely_controls = title:c_euboea
-			completely_controls = title:c_naxos
-			completely_controls = title:d_krete
+			exists = global_var:ep5_03_venetian_league_achievement_unlocked
 		}
 	}
 }
@@ -248,12 +234,12 @@ ep5_13_bazaar_adventure_achievement = {
 			text = ep5_13_bazaar_adventure_achievement_trigger
 			any_trade_route = {
 				any_trade_market_on_route = {
-					trade_market_owner.duchy ?= title:d_kinai
+					trade_market_capital.duchy ?= title:d_kinai
 				}
 			}
 			any_trade_route = {
 				any_trade_market_on_route = {
-					trade_market_owner.duchy ?= title:d_cairo
+					trade_market_capital.duchy ?= title:d_cairo
 				}
 			}
 		}

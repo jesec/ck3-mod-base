@@ -36,6 +36,10 @@ forestry_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
 	}
@@ -51,6 +55,7 @@ forestry_district = {
 
 		#Shared Buildings
 		naphta_pit_1
+		bowyers_workshop_1
 		small_mining_pit_1
 
 		#Minor Resource Buildings (from unused potentials)
@@ -103,6 +108,10 @@ grain_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_showing_failures_only = {
 	}
 
@@ -126,6 +135,7 @@ grain_district = {
 		naphta_pit_1
 		small_mining_pit_1
 		cooper_workshop_1
+		harvest_levy_1
 		#Shared Crop Buildings
 		seasonal_labor_shared_1
 		qanat_system_1
@@ -182,6 +192,10 @@ wool_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_wool }
 	}
@@ -205,6 +219,7 @@ wool_district = {
 		seasonal_labor_shared_1
 		cordwainers_1
 		saddlers_1
+		quilting_workshop_1
 
 		#Minor Resource Buildings (from unused potentials)
 		minor_forestry_1
@@ -255,6 +270,10 @@ cattle_district = {
 
 	type = resource
 	can_be_replaced = yes
+
+	is_enabled = {
+		is_county_capital = yes
+	}
 
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_cattle }
@@ -326,6 +345,10 @@ cotton_district = {
 
 	type = resource
 	can_be_replaced = yes
+
+	is_enabled = {
+		is_county_capital = yes
+	}
 
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_cotton }
@@ -399,6 +422,10 @@ stone_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_stone }
 	}
@@ -416,6 +443,7 @@ stone_district = {
 
 		#Shared Buildings
 		naphta_pit_1
+		tunnelers_guild_1
 		small_mining_pit_1
 
 		#Minor Resource Buildings (from unused potentials)
@@ -476,6 +504,10 @@ fish_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_fish }
 	}
@@ -495,6 +527,7 @@ fish_district = {
 		naphta_pit_1
 		small_mining_pit_1
 		cooper_workshop_1
+		fishermans_levy_1
 
 		#Minor Resource Buildings (from unused potentials)
 		minor_forestry_1
@@ -546,6 +579,10 @@ wine_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_wine }
@@ -560,6 +597,7 @@ wine_district = {
 		tartar_collector_1
 		wanua_wine_barter_1
 		long_term_wine_storage_1
+		soldiers_feast_hall_1
 
 		#Shared Buildings
 		naphta_pit_1
@@ -615,6 +653,10 @@ oil_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_oil }
 	}
@@ -631,6 +673,7 @@ oil_district = {
 		naphta_pit_1
 		small_mining_pit_1
 		cooper_workshop_1
+		growers_levy_1
 
 		#Minor Resource Buildings (from unused potentials)
 		minor_forestry_1
@@ -682,17 +725,15 @@ rice_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_showing_failures_only = {
 	}
 
 	can_construct_potential = {
-		OR = {
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_rice }
-			AND = {
-				terrain = wetlands
-				culture = { has_cultural_parameter = champa_rice_wet_land_paddies }
-			}
-		}
+		county = { has_potential_for_trade_good = trade_good_type:trade_good_rice }
 	}
 
 	buildings = {
@@ -712,6 +753,7 @@ rice_district = {
 		naphta_pit_1
 		small_mining_pit_1
 		cooper_workshop_1
+		harvest_levy_1
 		#Shared Crop Buildings
 		seasonal_labor_shared_1
 		qanat_system_1
@@ -768,6 +810,10 @@ millet_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_showing_failures_only = {
 	}
 
@@ -788,6 +834,7 @@ millet_district = {
 		#Shared Buildings
 		naphta_pit_1
 		small_mining_pit_1
+		harvest_levy_1
 		#Shared Crop Buildings
 		seasonal_labor_shared_1
 		qanat_system_1
@@ -844,6 +891,10 @@ mine_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_iron }
@@ -879,11 +930,13 @@ mine_district = {
 		blast_furnace_1
 		wind_furnace_1
 		weapon_armor_smith_1
+		harness_forge_1
 		alum_apothecary_1
 		tool_smith_1
 
 		#Shared Buildings
 		naphta_pit_1
+		tunnelers_guild_1
 
 		#Minor Resource Buildings (from unused potentials)
 		iron_freeminers_1
@@ -964,6 +1017,10 @@ salt_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = {
 			has_potential_for_trade_good = trade_good_type:trade_good_salt
@@ -1032,6 +1089,10 @@ amber_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_amber }
 	}
@@ -1098,6 +1159,10 @@ silk_district = {
 
 	type = resource
 	can_be_replaced = yes
+
+	is_enabled = {
+		is_county_capital = yes
+	}
 
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_silk }
@@ -1168,6 +1233,10 @@ furs_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_furs }
 	}
@@ -1181,6 +1250,7 @@ furs_district = {
 		furriers_1
 		noble_hunting_lodges_1
 		walrus_hunting_camp_1
+		trackers_lodge_1
 
 		#Shared Buildings
 		naphta_pit_1
@@ -1239,6 +1309,10 @@ spices_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_spices }
 	}
@@ -1254,6 +1328,7 @@ spices_district = {
 		#Shared Buildings
 		naphta_pit_1
 		small_mining_pit_1
+		plantation_levy_1
 		seasonal_labor_shared_1
 
 		#Minor Resource Buildings (from unused potentials)
@@ -1306,6 +1381,10 @@ tea_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_tea }
 	}
@@ -1320,6 +1399,7 @@ tea_district = {
 		#Shared Buildings
 		naphta_pit_1
 		small_mining_pit_1
+		growers_levy_1
 		seasonal_labor_shared_1
 
 		#Minor Resource Buildings (from unused potentials)
@@ -1371,6 +1451,10 @@ dyes_district = {
 
 	type = resource
 	can_be_replaced = yes
+
+	is_enabled = {
+		is_county_capital = yes
+	}
 
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_dyes }
@@ -1439,6 +1523,10 @@ ivory_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_ivory }
 	}
@@ -1505,6 +1593,10 @@ sugar_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_sugar }
 	}
@@ -1518,6 +1610,7 @@ sugar_district = {
 		#Shared Buildings
 		naphta_pit_1
 		small_mining_pit_1
+		plantation_levy_1
 		#Shared Crop Buildings
 		seasonal_labor_shared_1
 		qanat_system_1
@@ -1572,6 +1665,10 @@ incense_district = {
 
 	type = resource
 	can_be_replaced = yes
+
+	is_enabled = {
+		is_county_capital = yes
+	}
 
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_incense }
@@ -1679,6 +1776,10 @@ medicaments_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_medicaments }
 	}
@@ -1775,6 +1876,10 @@ ceramics_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_ceramics }
 	}
@@ -1844,6 +1949,10 @@ hemp_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_hemp }
 	}
@@ -1859,6 +1968,7 @@ hemp_district = {
 
 		#Shared Buildings
 		naphta_pit_1
+		bowyers_workshop_1
 		small_mining_pit_1
 		seasonal_labor_shared_1
 
@@ -1910,6 +2020,10 @@ flax_district = {
 
 	type = resource
 	can_be_replaced = yes
+
+	is_enabled = {
+		is_county_capital = yes
+	}
 
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_flax }
@@ -1993,6 +2107,10 @@ honey_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_honey }
 	}
@@ -2008,6 +2126,7 @@ honey_district = {
 		naphta_pit_1
 		small_mining_pit_1
 		cooper_workshop_1
+		growers_levy_1
 		seasonal_labor_shared_1
 
 		#Minor Resource Buildings (from unused potentials)
@@ -2067,6 +2186,10 @@ fruit_district = {
 	type = resource
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_fruit }
 	}
@@ -2084,6 +2207,7 @@ fruit_district = {
 		naphta_pit_1
 		small_mining_pit_1
 		cooper_workshop_1
+		growers_levy_1
 		#Shared Crop Buildings
 		seasonal_labor_shared_1
 		qanat_system_1
@@ -2138,6 +2262,10 @@ horses_district = {
 
 	type = resource
 	can_be_replaced = yes
+
+	is_enabled = {
+		is_county_capital = yes
+	}
 
 	can_construct_potential = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_horses }

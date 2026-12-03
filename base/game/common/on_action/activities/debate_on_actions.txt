@@ -1,8 +1,8 @@
 ﻿debate_prep_opening_on_action = {
 	effect = {
-		involved_activity = {
+		scope:activity = {
 			every_attending_character = {
-				limit = { location = involved_activity.activity_location }
+				limit = { location = scope:activity.activity_location }
 				trigger_event = debate_event.1000
 			}
 		}
@@ -11,9 +11,9 @@
 
 debate_opening_on_action = {
 	effect = {
-		involved_activity = {
+		scope:activity = {
 			every_attending_character = {
-				limit = { location = involved_activity.activity_location }
+				limit = { location = scope:activity.activity_location }
 				if = {
 					limit = {
 						OR = {

@@ -68,11 +68,28 @@ pam_canonize_saint_effect = {
 		add_trait = saint
 	}
 	# Register on the canonizer's faith for the Saints-list UI and faith-split; add_saint needs the saint trait (added above) and a burial province with a holding.
+
 	$CANONIZER$.faith ?= {
 		hidden_effect = {
 			add_saint = {
 				character = $CANDIDATE$
 				burial_province = $CONSECRATION_PROVINCE$
+				charges = {
+
+					# normally you start with all charges
+					value = -1
+
+					# but if no corpse left you start with 0
+					if = {
+						limit = {
+							$CANDIDATE$ = {
+								is_alive = no
+								has_dead_character_variable = no_corpse_left
+							}
+						}
+						multiply = 0
+					}
+				}
 			}
 		}
 	}

@@ -48,11 +48,28 @@ ai_remove_capital_villages_decision = {
 		add_gold = {
 			value = capital_province.ai_capital_rural_districts_refund_value
 		}
+		if = {
+			limit = { government_has_flag = government_is_republic }
+			add_gold = {
+				value = capital_province.ai_capital_republic_duchy_districts_refund_value
+			}
+			capital_province = {
+				remove_district_type = ducal_residence_district
+				remove_district_type = governance_district
+			}
+		}
 		capital_province = {
 			remove_district_type = manor_houses_district
 			remove_district_type = religious_community_district
 			remove_district_type = villages_district
 			set_variable = ai_urban_capital
+			if = {
+				limit = {
+					has_ongoing_holding_construction = no
+					can_start_building_construction_for_owner = pb_urban_housing_01
+				}
+				start_building_construction_for_holder = pb_urban_housing_01
+			}
 		}
 	}
 

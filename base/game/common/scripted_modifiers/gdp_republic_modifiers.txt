@@ -110,6 +110,40 @@ elector_voting_pattern_circumstances_republican_elective_modifier = {
 		}
 	}
 
+	# Gender preference laws
+	modifier = {
+		add = {
+			value = -100
+			if = {
+				limit = {
+					this = scope:candidate
+					scope:candidate = scope:holder_candidate
+				}
+				multiply = 0.5
+			}
+		}
+		desc = tooltip_feudal_elector_vote_agnatic_woman
+		exists = scope:candidate
+		scope:candidate = { is_female = yes }
+		scope:candidate.highest_liege_matching_rule:uses_assembly ?= { has_realm_law = male_preference_law }
+	}
+	modifier = {
+		add = {
+			value = -100
+			if = {
+				limit = {
+					this = scope:candidate
+					scope:candidate = scope:holder_candidate
+				}
+				multiply = 0.5
+			}
+		}
+		desc = tooltip_feudal_elector_vote_enatic_man
+		exists = scope:candidate
+		scope:candidate = { is_female = no }
+		scope:candidate.highest_liege_matching_rule:uses_assembly ?= { has_realm_law = female_preference_law }
+	}
+
 	# House relation to candidate
 	modifier = {
 		add = {
@@ -136,6 +170,7 @@ elector_voting_pattern_circumstances_republican_elective_modifier = {
 		exists = scope:candidate.house
 		this != scope:candidate
 		house ?= {
+			this != scope:candidate.house
 			any_house_relation = {
 				OR = {
 					has_house_relation_level = feud
@@ -587,14 +622,14 @@ elector_voting_pattern_circumstances_republican_elective_modifier = {
 actor_patrician_rating_modifier = {
 	modifier = {
 		add = {
-			value = 5
+			value = 0
 			if = {
 				limit = {
 					scope:actor.house = {
 						house_power_score >= gdp_patrician_house_score_threshold_3_value
 					}
 				}
-				add = 10
+				add = 30
 			}
 			else_if = {
 				limit = {
@@ -602,7 +637,10 @@ actor_patrician_rating_modifier = {
 						house_power_score >= gdp_patrician_house_score_threshold_2_value
 					}
 				}
-				add = 5
+				add = 20
+			}
+			else = {
+				add = 10
 			}
 		}
 		scope:actor.house ?= {
@@ -724,5 +762,59 @@ request_trade_monopoly_common_republic_modifier = {
 		}
 		add = cowed_external_reason_value
 		desc = COWED_REASON
+	}
+}
+
+recipient_faith_consideration_modifiers = {
+	# Hostility level
+	modifier = {
+		faith ?= {
+			faith_hostility_level = {
+				target = scope:actor.faith
+				value >= faith_astray_level
+			}
+		}
+		rite ?= {
+			NOR = {
+				rite_has_doctrine = doctrine_pluralism_fundamentalist
+				rite_has_doctrine = doctrine_pluralism_pluralistic
+			}
+		}
+		add = {
+			value = "faith.faith_hostility_level(scope:actor.faith)"
+			multiply = $BASE_VALUE$
+		}
+		desc = AI_RELIGION
+	}
+	# Fundamentalist or pluralism modify the base hostility value (they are separate for tooltips)
+	modifier = {
+		faith ?= {
+			faith_hostility_level = {
+				target = scope:actor.faith
+				value >= faith_astray_level
+			}
+		}
+		rite ?= { rite_has_doctrine = doctrine_pluralism_fundamentalist }
+		add = {
+			value = "faith.faith_hostility_level(scope:actor.faith)"
+			multiply = $BASE_VALUE$
+			multiply = 1.5
+		}
+		desc = AI_RELIGION_FUNDAMENTALIST
+	}
+	modifier = {
+		faith ?= {
+			faith_hostility_level = {
+				target = scope:actor.faith
+				value >= faith_astray_level
+			}
+		}
+		rite ?= { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		add = {
+			value = "faith.faith_hostility_level(scope:actor.faith)"
+			multiply = $BASE_VALUE$
+			multiply = 0.5
+		}
+		desc = AI_RELIGION_PLURALISTIC
 	}
 }

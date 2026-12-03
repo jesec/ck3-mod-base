@@ -715,6 +715,26 @@ game_rule_inversed_gender_equality_effect = {
 			limit = { has_cultural_pillar = martial_custom_female_only }
 			set_culture_pillar = martial_custom_male_only
 		}
+		if = {
+			limit = { has_cultural_tradition = tradition_nubian_warrior_queens }
+			remove_culture_tradition = tradition_nubian_warrior_queens
+			add_culture_tradition = tradition_nubian_warrior_kings
+		}
+		else_if = {
+			limit = { has_cultural_tradition = tradition_nubian_warrior_kings }
+			remove_culture_tradition = tradition_nubian_warrior_kings
+			add_culture_tradition = tradition_nubian_warrior_queens
+		}
+		if = {
+			limit = { has_cultural_tradition = tradition_female_only_inheritance }
+			remove_culture_tradition = tradition_female_only_inheritance
+			add_culture_tradition = tradition_male_only_inheritance
+		}
+		else_if = {
+			limit = { has_cultural_tradition = tradition_male_only_inheritance }
+			remove_culture_tradition = tradition_male_only_inheritance
+			add_culture_tradition = tradition_female_only_inheritance
+		}
 	}
 
 	disable_succession_calculation = yes

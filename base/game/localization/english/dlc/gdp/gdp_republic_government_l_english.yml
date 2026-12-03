@@ -38,6 +38,8 @@
  republic_type_roman: "Roman Republic"
  republic_type_roman_effects: "$EFFECT_LIST_BULLET$#indent_newline:3 Unlocks the [GetLaw( 'republic_assembly_composition_roman_senate' ).GetName] [Concept( 'assembly', '$republic_assembly_composition_laws|q$' )|E]#!\n$EFFECT_LIST_BULLET$#indent_newline:3 May appoint [republic_senators|E] to the [GetLaw( 'republic_assembly_composition_roman_senate' ).GetName]#!\n$EFFECT_LIST_BULLET$#indent_newline:3 Unlocks [GetCourtPositionType('roman_censor_court_position').GetName] [court_position|E] for [ruler|E]#!\n$EFFECT_LIST_BULLET$#indent_newline:3 Unlocks [GetCasusBelliType('imperial_reconquest_cb').GetName|V] [casus_belli|E] for [ruler|E]#!\n\n$republic_type_roman_flavor_desc$"
  republic_type_roman_flavor_desc: "#weak The Roman Republic may have fallen in ages past, giving rise to an empire the world had never seen. Yet its spirit endures, and now the Republic is reborn.#!"
+
+ republic_type_civic_name_desc: "[GetLaw( 'republic_type_civic' ).GetName]"
  
  capital_county_is_coastal_desc: "[capital|E] [county|E] is coastal"
  capital_county_is_inland_desc: "[capital|E] [county|E] is inland"
@@ -71,7 +73,7 @@
  republic_rank_up_kingdom_title_desc: "Increase your [republic_possessive|E] [title|E] to @kingdom_icon![kingdom|E] [title_tier|E], replacing your existing [duchy|E] Title"
  republic_rank_up_duchy_title_desc: "Increase your [republic_possessive|E] [title|E] to @duchy_icon![duchy|E] [title_tier|E]"
 
- republic_create_title_button_desc: "@warning_icon! #warning [republics|E] can #bold not#! create [titles|E] and are limited to the Republic Title [law|E] to acquire Titles of a higher [title_tier|E]#!"
+ republic_create_title_button_desc: "@warning_icon! #warning [republics|E] can #bold not#! create [titles|E] at or above the [title_tier|E] of their [primary_title|E] — they rank up through the [republic_tier_law|E]#!"
  
  # Laws
  not_has_law_allowing_title_revocation_republic_first: "You do #bold not#! have the [GetLaw('republic_title_revocation_2_allowed').GetName] [law|E]"
@@ -297,7 +299,7 @@
  republic_government_war_aids_none_short: "None"
  republic_government_war_aids_enforced: "Enforced War Aids"
  republic_government_war_aids_enforced_short: "Enforced"
- republic_government_war_aids_enforced_benefits: "#emphasis #bold [vassal|E] Benefits:#!#!\n$EFFECT_LIST_BULLET$[vassal|E] pays #bold no#! [tax|E] [obligations|E] when [liege|E] is at [peace|E]\n$EFFECT_LIST_BULLET$[tax|E] [obligations|E] when [liege|E] is at [war|E]: @gold_icon!#P [EmptyScope.ScriptValue('gdp_republic_government_war_aids_enforced_value')|P0=%]"
+ republic_government_war_aids_enforced_benefits: "#emphasis #bold [vassal|E] Benefits:#!#!\n$EFFECT_LIST_BULLET$[tax|E] [obligations|E] when [liege|E] is at [peace|E]: @gold_icon!#P [EmptyScope.ScriptValue('gdp_republic_government_war_aids_peace_value')|0%]#!\n$EFFECT_LIST_BULLET$[tax|E] [obligations|E] when [liege|E] is at [war|E]: @gold_icon!#P [EmptyScope.ScriptValue('gdp_republic_government_war_aids_enforced_value')|P0=%]"
  republic_government_war_aids_enforced_desc: "#flavor In exchange of reduced [tax|E] [obligations|E], the Vassal is required to provide War Aids to their Liege when they are at war.#!"
  republic_government_treasury_conversion: "Treasury Conversion Rate"
  republic_government_treasury_conversion_none: "No Treasury Conversion"
@@ -458,6 +460,11 @@
  succession_does_not_use_terms_desc: "Current [succession_law|E] does not use Terms"
  RECIPIENT_IS_REPUBLIC_RULER_REASON: "[recipient.GetShortUIName|U] rules the [republic|E]: $VALUE|=+0$"
  republic_vassal_wants_to_form_own_republic_value_desc: "Wants to form their own [republic|E]: $VALUE|=+0$"
+ target_title_duchy_tier_value_desc: "[target.GetNameNoTier] is [duchy|E]-[title_tier|E]: $VALUE|=+0$"
+ target_title_kingdom_tier_value_desc: "[target.GetNameNoTier] is [kingdom|E]-[title_tier|E]: $VALUE|=+0$"
+ target_title_empire_tier_value_desc: "[target.GetNameNoTier] is [empire|E]-[title_tier|E]: $VALUE|=+0$"
+ recipient_does_not_owns_land_in_target_desc: "[recipient.GetShortUIName|U] does #bold not#! own land in [target.GetNameNoTier]"
+ recipient_holds_target_title_value_desc: "[recipient.GetShortUIName|U] holds [target.GetName]: $VALUE|=+0$"
 
  patrician_house_support_gained_desc: "Gaining support from [patricians|E]"
  patrician_house_support_provided_desc: "Providing support to [patricians|E]"
@@ -466,6 +473,7 @@
  gdp_republic_law_maker_modifier_tt_desc: "[GetModifier('gdp_republic_law_maker_modifier').GetNameWithTooltip]"
  gdp_republic_investor_patrician_modifier_tt_desc: "[GetModifier('gdp_patrician_city_investments_modifier').GetNameWithTooltip]"
  gdp_ambition_promote_scheme_bonus_modifier_tt_desc: "[GetModifier('gdp_ambition_promote_scheme_bonus_modifier').GetNameWithTooltip]"
+ gdp_patrician_privileges_modifier_tt_desc: "[GetModifier('gdp_patrician_privileges_modifier').GetNameWithTooltip]"
 
  gdp_provide_patrician_house_support_desc: "[support_provider.GetShortUIName|U] will support [support_gainee.GetShortUINamePossessive] [house|E] and increase [support_gainee.GetHerHisYour] [patrician_rating|E] for [EmptyScope.ScriptValue('provide_patrician_house_support_duration_value')|V0] years #weak (or until [support_provider.GetShortUINameNoTooltip] [SelectLocalization( ObjectsEqual( GetPlayer, support_provider ), 'pass', 'passes' )] away)#!\n$BULLET_WITH_TAB$[support_provider.GetShortUINamePossessiveNoTooltip|U] [patrician_rating|E]: #N -[EmptyScope.ScriptValue('provide_patrician_house_support_value')|0]#!\n$BULLET_WITH_TAB$[support_gainee.GetShortUINamePossessiveNoTooltip|U] [patrician_rating|E]: [EmptyScope.ScriptValue('provide_patrician_house_support_value')|+=0]"
  gdp_pledge_assembly_vote_desc: "[vote_pledger.GetShortUIName|U] pledges to vote as you do in the next [voting_session|E], for up to [EmptyScope.ScriptValue('gdp_pledged_assembly_vote_duration_value')|V0] years #weak (or until [vote_pledger.GetShortUINameNoTooltip] [SelectLocalization( ObjectsEqual( GetPlayer, vote_pledger ), 'pass', 'passes' )] away)#!"
@@ -511,8 +519,18 @@
  league_expulsion_cohesion_tt: "Your [trade_league|E] must have reached the $trade_league_level_02|V$ #weak (2)#! [league_cohesion|E] level"
  
  gdp_holds_republic_title_trigger_tt: "[THIS.Char.GetShortUIName|U] holds a [republic|E] [title|E]"
- gdp_is_popular_republic_head_trigger_tt: "[THIS.Char.GetShortUIName|U] heads a [GetLaw('republic_type_popular').GetName|V]"
- gdp_is_republican_house_head_trigger_tt: "[THIS.Char.GetShortUIName|U] is a [house_head|E] in a [republic|E]"
+ gdp_is_popular_republic_head_trigger_tt: "Heads a [GetLaw('republic_type_popular').GetName|V]"
+ gdp_is_popular_republic_head_trigger_tt_first: "You head a [GetLaw('republic_type_popular').GetName|V]"
+ gdp_is_popular_republic_head_trigger_tt_third: "[CHARACTER.GetShortUIName|U] heads a [GetLaw('republic_type_popular').GetName|V]"
+ not_gdp_is_popular_republic_head_trigger_tt: "Does #bold not#! head a [GetLaw('republic_type_popular').GetName|V]"
+ not_gdp_is_popular_republic_head_trigger_tt_first: "You do #bold not#! head a [GetLaw('republic_type_popular').GetName|V]"
+ not_gdp_is_popular_republic_head_trigger_tt_third: "[CHARACTER.GetShortUIName|U] does #bold not#! head a [GetLaw('republic_type_popular').GetName|V]"
+ gdp_is_republican_house_head_trigger_tt: "Is a [house_head|E] in a [republic|E]"
+ gdp_is_republican_house_head_trigger_tt_first: "You are a [house_head|E] in a [republic|E]"
+ gdp_is_republican_house_head_trigger_tt_third: "[CHARACTER.GetShortUIName|U] is a [house_head|E] in a [republic|E]"
+ not_gdp_is_republican_house_head_trigger_tt: "Is #bold not#! a [house_head|E] in a [republic|E]"
+ not_gdp_is_republican_house_head_trigger_tt_first: "You are #bold not#! a [house_head|E] in a [republic|E]"
+ not_gdp_is_republican_house_head_trigger_tt_third: "[CHARACTER.GetShortUIName|U] is #bold not#! a [house_head|E] in a [republic|E]"
  gdp_is_republic_title_trigger_tt: "[THIS.Title.GetNameNoTier] is a [republic|E] [title|E]"
  republic_families_become_merchants_tt: "All [THIS.Title.GetAdjective] [republican|E] [noble_families|E] will become [merchants|E] and lose #N 50#! [opinion|E] #weak ($gdp_destroyed_republic_opinion$)#! of [destroyer.GetShortUIName]"
  every_trade_post_county_holder_tt: "Every [ruler|E] in [counties|E] where you have [trade_posts|E]"

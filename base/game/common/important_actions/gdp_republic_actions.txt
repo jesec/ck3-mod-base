@@ -136,13 +136,10 @@ action_can_construct_trade_posts = {
 			every_trade_route = {
 				every_trade_market_on_route = {
 					limit = {
-						trade_market_owner = {
+						trade_market_capital = {
 							duchy = {
 								any_de_jure_county = {
-									any_county_province = {
-										is_county_capital = yes
-										NOT = { exists = trade_post_district }
-									}
+									NOT = { exists = county_trade_post_province }
 									holder ?= {
 										in_diplomatic_range = root
 									}
@@ -150,7 +147,6 @@ action_can_construct_trade_posts = {
 								NOT = {
 									any_de_jure_county = {
 										any_county_province = {
-											is_county_capital = yes
 											exists = trade_post_district
 											trade_post_owner = root
 										}
@@ -200,6 +196,65 @@ action_above_trade_post_limit = {
 			interaction = dismantle_trade_post_interaction
 			actor = root
 			recipient = root
+		}
+	}
+}
+
+# You can steal a Trade Post in a market where you cannot construct one
+action_can_steal_trade_post = {
+	icon = action_trade_post_green
+	priority = 305
+	combine_into_one = yes
+	check_create_action = {
+		if = {
+			limit = {
+				has_gdp_dlc_trigger = yes
+				gdp_is_patrician_trigger = yes
+				gdp_steal_trade_post_scheme_owner_valid_trigger = yes
+				trade_post_count < trade_post_limit
+			}
+			every_trade_route = {
+				every_trade_market_on_route = {
+					add_to_temporary_list = player_trade_markets_temp
+				}
+			}
+			every_in_list = {
+				list = player_trade_markets_temp
+				limit = {
+					trade_market_capital.duchy ?= { gdp_steal_trade_post_duchy_trigger = yes }
+				}
+				save_temporary_scope_as = steal_post_market_temp
+				trade_market_capital.duchy = {
+					# The easiest target: success weighs the owner's Intrigue and Stewardship against yours
+					ordered_de_jure_county = {
+						limit = {
+							county_trade_post_province ?= { gdp_stealable_trade_post_province_trigger = yes }
+						}
+						order_by = {
+							value = 0
+							subtract = county_trade_post_province.trade_post_owner.intrigue
+							subtract = county_trade_post_province.trade_post_owner.stewardship
+						}
+						county_trade_post_province.trade_post_owner = {
+							save_temporary_scope_as = steal_post_owner_temp
+						}
+					}
+				}
+				try_create_important_action = {
+					important_action_type = action_can_steal_trade_post
+					actor = root
+					recipient = scope:steal_post_owner_temp
+					trade_market = scope:steal_post_market_temp
+				}
+			}
+		}
+	}
+	unimportant = { gdp_trade_competition_action_unimportant_trigger = yes }
+	effect = {
+		open_interaction_window = {
+			interaction = start_steal_trade_post_interaction
+			actor = scope:actor
+			recipient = scope:recipient
 		}
 	}
 }

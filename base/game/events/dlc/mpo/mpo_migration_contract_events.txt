@@ -1327,6 +1327,11 @@ mpo_contract_events.0085 = {
 		any_character_active_contract = {
 			has_task_contract_type = nomadic_migration_contract_9
 		}
+		scope:task_contract.task_contract_location.county = {
+			any_neighboring_county = {
+				holder = root
+			}
+		}
 	}
 
 	immediate = {
@@ -1348,6 +1353,7 @@ mpo_contract_events.0085 = {
 			change_county_control = settlement_issue_control_reward
 		}
 		scope:other_county = {
+			add_popular_opinion = -10
 			add_county_modifier = {
 				modifier = mpo_si_spurned_tribe
 				years = 10
@@ -1367,6 +1373,7 @@ mpo_contract_events.0085 = {
 			change_county_control = settlement_issue_control_reward
 		}
 		scope:task_contract.task_contract_location.county = {
+			add_popular_opinion = -10
 			add_county_modifier = {
 				modifier = mpo_si_spurned_tribe
 				years = 10
@@ -1538,10 +1545,7 @@ mpo_contract_events.0095 = {
 		}
 
 		scope:task_contract.task_contract_location.county = {
-			add_county_modifier = {
-				modifier = mpo_si_old_tribe
-				years = 10
-			}
+			add_popular_opinion = -15
 		}
 
 		add_courtier = scope:new_chieftain

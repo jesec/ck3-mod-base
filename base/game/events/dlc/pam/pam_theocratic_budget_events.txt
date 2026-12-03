@@ -10,10 +10,7 @@ pam_theocratic_budget_events.0001 = {
 	hidden = yes
 
 	trigger = {
-		or = {
-			is_independent_ruler = yes
-			top_superior ?= this
-		}
+		is_treasury_budget_controller = yes
 		has_treasury = yes
 		government_has_mechanic = theocracy
 		OR = {
@@ -23,6 +20,6 @@ pam_theocratic_budget_events.0001 = {
 	}
 
 	immediate = {
-		enact_treasury_budgets_no_costs = yes
+		enact_treasury_budgets_no_costs_no_opinion_effects = yes
 	}
 }

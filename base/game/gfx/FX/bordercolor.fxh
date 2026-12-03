@@ -45,9 +45,13 @@ PixelShader = {
 			out float3 BorderColor, out float BorderPreLightingBlend, 
 			out float BorderPostLightingBlend, float FlatmapLerp, float SkipSecondaryProvinceOverlay )
 		{
-			float PatternTiling = 15;
 			float2 ColorMapCoords = WorldSpacePosXZ * WorldSpaceToTerrain0To1;
+
+			float PatternTiling = 18.0f;
 			float3 PatternMap = PdxTex2D( MapEffectTextures, float3( ColorMapCoords.x * PatternTiling * 2.0f, 1.0f - ( ColorMapCoords.y * PatternTiling ), MAP_EFFECT_TEXTURE_INDEX_PATTERN ) ).rgb;
+			float PatternTiling2 = 86.0f;
+			float3 PatternMap2 = PdxTex2D( MapEffectTextures, float3( ColorMapCoords.x * PatternTiling2 * 2.0f, 1.0f - ( ColorMapCoords.y * PatternTiling2 ), MAP_EFFECT_TEXTURE_INDEX_PATTERN ) ).rgb;
+			PatternMap = lerp( PatternMap2, PatternMap, _StartColorOverlayHeightBlend);
 
 			GetProvinceOverlayAndBlend( ColorMapCoords, BorderColor, 
 				BorderPreLightingBlend, BorderPostLightingBlend, SkipSecondaryProvinceOverlay );

@@ -74,6 +74,15 @@ on_domicile_building_cancelled = {
 				left_icon = this
 			}
 		}
+		if = {
+			limit = { has_variable = gdp_patrician_domicile_level_2_pending }
+			scope:owner ?= {
+				trigger_event = {
+					id = republic_event.0060
+					days = 1
+				}
+			}
+		}
 	}
 }
 
@@ -116,5 +125,6 @@ on_domicile_building_completed = {
 				house = { refresh_estate_household_clerks_house_modifier_effect = yes }
 			}
 		}
+		gdp_patrician_domicile_level_2_pending_effect = yes
 	}
 }

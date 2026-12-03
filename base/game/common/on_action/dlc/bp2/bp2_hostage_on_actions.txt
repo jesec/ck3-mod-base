@@ -221,7 +221,10 @@ on_hostage_invalidated = {
                 }
 			}
 			return_hostage = yes
-			scope:warden = { add_courtier = scope:hostage }
+			if = { # The home court the hostage returned to can be the warden's own
+				limit = { NOT = { is_courtier_of = scope:warden } }
+				scope:warden = { add_courtier = scope:hostage }
+			}
 		}
 		# If inherited land, head to new capital
 		else_if = {

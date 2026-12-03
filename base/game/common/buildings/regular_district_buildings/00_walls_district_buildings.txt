@@ -200,6 +200,7 @@ ramparts_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -244,6 +245,7 @@ ramparts_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -288,6 +290,7 @@ ramparts_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -332,6 +335,7 @@ ramparts_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -375,6 +379,7 @@ ramparts_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -384,19 +389,19 @@ ramparts_5 = {
 }
 
 # City Watch
-# Gives: province: garrison_size, stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
+# Gives: province: stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
 # Needs: trade_good_leather -> province: control_baseline_add; trade_good_textiles (leather_forbidden) -> province: control_baseline_add; trade_category_cereals -> province: stationed_maa_maintenance_low_modifier; trade_category_meat -> province: garrison_size
 city_watch_1 = {
 	type_icon = "regular_buildings/city_watch.dds"
 	next_building = city_watch_2
 	cost_gold = regular_building_cost_tier_1
 	construction_time = construction_time_6_months
+	max_garrison = poor_building_max_garrison_tier_1
 	can_construct = {
 	}
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		garrison_size = 0.05
 		# levy_size = 0.05
 		stationed_skirmishers_control_value_add = 1
 		stationed_heavy_infantry_control_value_add = 1
@@ -486,13 +491,14 @@ city_watch_1 = {
 }
 
 # City Watch
-# Gives: province: garrison_size, stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
+# Gives: province: stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
 # Needs: trade_good_leather -> province: control_baseline_add; trade_good_textiles (leather_forbidden) -> province: control_baseline_add; trade_category_cereals -> province: stationed_maa_maintenance_low_modifier; trade_category_meat -> province: garrison_size
 city_watch_2 = {
 	next_building = city_watch_3
 	cost_gold = regular_building_cost_tier_2
 	construction_time = construction_time_9_months
 	district_level_requirement = 2
+	max_garrison = poor_building_max_garrison_tier_2
 	can_construct = {
 	}
 	can_construct_potential = {
@@ -500,7 +506,6 @@ city_watch_2 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		garrison_size = 0.1
 		# levy_size = 0.1
 		stationed_skirmishers_control_value_add = 2
 		stationed_heavy_infantry_control_value_add = 2
@@ -600,13 +605,14 @@ city_watch_2 = {
 }
 
 # City Watch
-# Gives: province: garrison_size, stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
+# Gives: province: stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
 # Needs: trade_good_leather -> province: control_baseline_add; trade_good_textiles (leather_forbidden) -> province: control_baseline_add; trade_category_cereals -> province: stationed_maa_maintenance_low_modifier; trade_category_meat -> province: garrison_size
 city_watch_3 = {
 	next_building = city_watch_4
 	cost_gold = regular_building_cost_tier_3
 	construction_time = construction_time_1_year
 	district_level_requirement = 3
+	max_garrison = poor_building_max_garrison_tier_3
 	can_construct = {
 	}
 	can_construct_potential = {
@@ -614,7 +620,6 @@ city_watch_3 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		garrison_size = 0.15
 		# levy_size = 0.15
 		stationed_skirmishers_control_value_add = 3
 		stationed_heavy_infantry_control_value_add = 3
@@ -714,13 +719,14 @@ city_watch_3 = {
 }
 
 # City Watch
-# Gives: province: garrison_size, stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
+# Gives: province: stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
 # Needs: trade_good_leather -> province: control_baseline_add; trade_good_textiles (leather_forbidden) -> province: control_baseline_add; trade_category_cereals -> province: stationed_maa_maintenance_low_modifier; trade_category_meat -> province: garrison_size
 city_watch_4 = {
 	next_building = city_watch_5
 	cost_gold = regular_building_cost_tier_4
 	construction_time = construction_time_3_years
 	district_level_requirement = 4
+	max_garrison = poor_building_max_garrison_tier_4
 	can_construct = {
 	}
 	can_construct_potential = {
@@ -728,7 +734,6 @@ city_watch_4 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		garrison_size = 0.2
 		# levy_size = 0.2
 		stationed_skirmishers_control_value_add = 4
 		stationed_heavy_infantry_control_value_add = 4
@@ -828,12 +833,13 @@ city_watch_4 = {
 }
 
 # City Watch
-# Gives: province: garrison_size, stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
+# Gives: province: stationed_skirmishers_control_value_add, stationed_heavy_infantry_control_value_add, stationed_pikemen_control_value_add
 # Needs: trade_good_leather -> province: control_baseline_add; trade_good_textiles (leather_forbidden) -> province: control_baseline_add; trade_category_cereals -> province: stationed_maa_maintenance_low_modifier; trade_category_meat -> province: garrison_size
 city_watch_5 = {
 	cost_gold = regular_building_cost_tier_5
 	construction_time = construction_time_5_years
 	district_level_requirement = 4
+	max_garrison = poor_building_max_garrison_tier_5
 	can_construct = {
 	}
 	can_construct_potential = {
@@ -841,7 +847,6 @@ city_watch_5 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		garrison_size = 0.25
 		# levy_size = 0.25
 		stationed_skirmishers_control_value_add = 5
 		stationed_heavy_infantry_control_value_add = 5
@@ -972,6 +977,7 @@ outer_walls_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1016,6 +1022,7 @@ outer_walls_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1060,6 +1067,7 @@ outer_walls_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1104,6 +1112,7 @@ outer_walls_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1147,6 +1156,7 @@ outer_walls_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1201,6 +1211,8 @@ gatehouses_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1261,6 +1273,8 @@ gatehouses_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1321,6 +1335,8 @@ gatehouses_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1381,6 +1397,8 @@ gatehouses_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1440,6 +1458,8 @@ gatehouses_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1833,6 +1853,7 @@ ceremony_office_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -1925,6 +1946,7 @@ ceremony_office_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -2017,6 +2039,7 @@ ceremony_office_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -2109,6 +2132,7 @@ ceremony_office_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -2200,6 +2224,7 @@ ceremony_office_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -2260,6 +2285,8 @@ bulwarks_and_gun_loops_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_copper INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -2320,6 +2347,8 @@ bulwarks_and_gun_loops_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_copper INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -2380,6 +2409,8 @@ bulwarks_and_gun_loops_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_copper INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -2440,6 +2471,8 @@ bulwarks_and_gun_loops_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_copper INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -2499,6 +2532,8 @@ bulwarks_and_gun_loops_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_copper INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
 		ai_defensive_need_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_fortify_modifier = yes

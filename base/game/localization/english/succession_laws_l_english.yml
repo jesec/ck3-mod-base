@@ -116,8 +116,8 @@
  # Republican elective
  republican_elective_candidates: "Ruler and Direct Vassals"
  republican_elective_candidates_tooltip: "In order to be a valid Candidate under Republican Elective, a character must fulfill one of the following conditions:\n$EFFECT_LIST_BULLET$Be the [ruler|E] (to be re-elected)\n$EFFECT_LIST_BULLET$Be a [republic|E] and [direct_vassal|E] of the title"
- republican_elective_electors: "Ruler and Assembly Members"
- republican_elective_electors_tooltip: "In order to be a valid [elector|E] under Republican Elective, a character must fulfill one of the following conditions:\n$EFFECT_LIST_BULLET$Be the [ruler|E]\n$EFFECT_LIST_BULLET$Be a member of the [assembly|E]"
+ republican_elective_electors: "Ruler, Assembly Members, and Republic Vassals"
+ republican_elective_electors_tooltip: "In order to be a valid [elector|E] under Republican Elective, a character must fulfill one of the following conditions:\n$EFFECT_LIST_BULLET$Be the [ruler|E]\n$EFFECT_LIST_BULLET$Be a member of the [assembly|E]\n$EFFECT_LIST_BULLET$Be a [patrician|E] who owns land as a [direct_vassal|E]\n$EFFECT_LIST_BULLET$Be a [republican|E] [direct_vassal|E] of at least [duchy|E] [title_tier|E]"
 
  succession_laws_must_have_organised_government_tooltip:0 "[SelectLocalization( HasDlcFeature( 'all_under_heaven' ), 'succession_laws_must_have_organised_government_tooltip_auh_tooltip', 'succession_laws_must_have_organised_government_tooltip_base_game_tooltip' )]"
  succession_laws_must_have_organised_government_tooltip_auh_tooltip: "You do not have a [feudal|E], [clan|E] or [japan_feudal|E] [government|E]"
@@ -250,10 +250,10 @@
  fornicator_and_criminal_desc: "[GetTrait('fornicator').GetName( GetNullCharacter )] #weak (considered [criminal|E])#!"
  unsound_mind_desc: "Is of unsound mind"
  admin_renounced_throne: "Renounced aspirations for the throne"
- appointment_male_preference_desc: "[GetLaw('male_preference_law').GetName] #weak (-[EmptyScope.ScriptValue('appointment_non_preferred_gender_penalty_value')|0%])#!"
- appointment_male_only_desc: "[GetLaw('male_only_law').GetName] #weak (-[EmptyScope.ScriptValue('appointment_opposite_gender_penalty_value')|0%])#!"
- appointment_female_preference_desc: "[GetLaw('female_preference_law').GetName] #weak (-[EmptyScope.ScriptValue('appointment_non_preferred_gender_penalty_value')|0%])#!"
- appointment_female_only_desc: "[GetLaw('female_only_law').GetName] #weak (-[EmptyScope.ScriptValue('appointment_opposite_gender_penalty_value')|0%])#!"
+ appointment_male_preference_desc: "[GetLaw('male_preference_law').GetName]"
+ appointment_male_only_desc: "[GetLaw('male_only_law').GetName]"
+ appointment_female_preference_desc: "[GetLaw('female_preference_law').GetName]"
+ appointment_female_only_desc: "[GetLaw('female_only_law').GetName]"
  appointment_is_top_liege: "Is the [ROOT.Char.GetTitleAsName]"
  popular_opinion_in_capital_desc: "[popular_opinion|E] in [ROOT.Char.GetTopLiege.GetCapitalLocation.GetCounty.GetTitle.GetNameNoTier]"
 
@@ -349,7 +349,7 @@
  # Despot (GDP)
  republican_despot_succession_law: "Despot Succession"
  republican_despot_succession_law_subname: "Designated Heir Inherits"
- republican_despot_succession_law_effects: "\n#high Under $republican_despot_succession_law$, the ruler may designate an heir to inherit their titles.#!\n\n#weak Upon succession, the [rulerpossessive|E] chosen [heir|E] will inherit the [primary_title|E] and all other associated [titles|E]#!\n"
+ republican_despot_succession_law_effects: "\nUnder $republican_despot_succession_law$, the ruler may designate an heir to inherit their titles, and may declare [GetCasusBelliType('claim_cb').GetName|V] [wars|E].\n\n#weak Upon succession, the [rulerpossessive|E] chosen [heir|E] will inherit the [primary_title|E] and all other associated [titles|E]#!\n"
  republican_despot_succession_law_discount_reason: "Procession Proclamation"
 
 
@@ -460,4 +460,4 @@
  martial_skill_bonus_desc: "[martial_skill|E]"
  court_position_desc: "[court_position|E]"
 
- republic_renounced_election: "Renounced elections and appointments: $VALUE|=+0$"
+ republic_renounced_election: "Renounced elections and appointments:"

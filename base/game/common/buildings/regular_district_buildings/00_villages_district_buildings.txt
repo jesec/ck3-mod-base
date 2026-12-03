@@ -4,7 +4,7 @@
 
 # - trade_good_category: trade_category_alcohol, trade_category_base_metals, trade_category_beasts_of_burden, trade_category_carpentry_supplies, trade_category_cereals, trade_category_clothes, trade_category_comforts, trade_category_fabrics, trade_category_meat, trade_category_precious_metals, trade_category_rural_goods
 
-# - province_modifier: agricultural_tax_mult, commerce_tax_mult, control_baseline_add, inverted_prosperity_per_province_size_level, mining_tax_mult, monthly_agricultural_tax, monthly_artisan_tax, monthly_civic_tax, monthly_commerce_tax, monthly_control_change_when_below_baseline_add, monthly_mining_tax, monthly_woodland_tax, prosperity_growth, monthly_province_size_change_when_below_baseline_add, province_size_baseline_add, stationed_maa_maintenance_high_modifier, trade_category_cereals_production_mult, trade_category_minerals_production_mult, trade_category_rural_goods_production_mult, trade_good_cotton_production_mult, trade_good_flax_production_mult, trade_good_fruit_production_mult, trade_good_hemp_production_mult, trade_good_honey_production_mult, trade_good_incense_production_mult, trade_good_leather_production_add, trade_good_meat_production_add, trade_good_spices_production_mult, trade_good_sugar_production_mult, trade_good_tea_production_mult, trade_good_wine_production_mult, trade_good_wood_production_mult, travel_danger, woodland_tax_mult
+# - province_modifier: agricultural_tax_mult, commerce_tax_mult, control_baseline_add, inverted_prosperity_per_province_size_level, levy_size, mining_tax_mult, monthly_agricultural_tax, monthly_artisan_tax, monthly_civic_tax, monthly_commerce_tax, monthly_control_change_when_below_baseline_add, monthly_mining_tax, monthly_woodland_tax, prosperity_growth, monthly_province_size_change_when_below_baseline_add, province_size_baseline_add, stationed_maa_maintenance_high_modifier, stationed_pikemen_damage_mult, trade_category_cereals_production_mult, trade_category_minerals_production_mult, trade_category_rural_goods_production_mult, trade_good_cotton_production_mult, trade_good_flax_production_mult, trade_good_fruit_production_mult, trade_good_hemp_production_mult, trade_good_honey_production_mult, trade_good_incense_production_mult, trade_good_leather_production_add, trade_good_meat_production_add, trade_good_spices_production_mult, trade_good_sugar_production_mult, trade_good_tea_production_mult, trade_good_wine_production_mult, trade_good_wood_production_mult, travel_danger, woodland_tax_mult
 
 # - county_modifier: popular_opinion_add
 
@@ -30,7 +30,7 @@ meadowlands_pastures_1 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_1
-		inverted_prosperity_per_province_size_level = 0.001
+		inverted_prosperity_per_province_size_level = 0.0025
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -95,7 +95,7 @@ meadowlands_pastures_2 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_2
-		inverted_prosperity_per_province_size_level = 0.002
+		inverted_prosperity_per_province_size_level = 0.005
 		province_size_baseline_add = province_size_penalty_tier_2
 	}
 	county_potential_trade_good_modifier = {
@@ -161,7 +161,7 @@ meadowlands_pastures_3 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_3
-		inverted_prosperity_per_province_size_level = 0.003
+		inverted_prosperity_per_province_size_level = 0.0075
 		province_size_baseline_add = province_size_penalty_tier_3
 	}
 	county_potential_trade_good_modifier = {
@@ -227,7 +227,7 @@ meadowlands_pastures_4 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_4
-		inverted_prosperity_per_province_size_level = 0.004
+		inverted_prosperity_per_province_size_level = 0.01
 		province_size_baseline_add = province_size_penalty_tier_4
 	}
 	county_potential_trade_good_modifier = {
@@ -292,7 +292,7 @@ meadowlands_pastures_5 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_5
-		inverted_prosperity_per_province_size_level = 0.005
+		inverted_prosperity_per_province_size_level = 0.0125
 		province_size_baseline_add = province_size_penalty_tier_5
 	}
 	county_potential_trade_good_modifier = {
@@ -361,7 +361,7 @@ farming_fields_1 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_1
-		inverted_prosperity_per_province_size_level = 0.001
+		inverted_prosperity_per_province_size_level = 0.0025
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -413,6 +413,7 @@ farming_fields_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -447,7 +448,7 @@ farming_fields_2 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_2
-		inverted_prosperity_per_province_size_level = 0.002
+		inverted_prosperity_per_province_size_level = 0.005
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -501,6 +502,7 @@ farming_fields_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -535,7 +537,7 @@ farming_fields_3 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_3
-		inverted_prosperity_per_province_size_level = 0.003
+		inverted_prosperity_per_province_size_level = 0.0075
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -589,6 +591,7 @@ farming_fields_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -623,7 +626,7 @@ farming_fields_4 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_4
-		inverted_prosperity_per_province_size_level = 0.004
+		inverted_prosperity_per_province_size_level = 0.01
 		province_size_baseline_add = province_size_penalty_tier_2
 	}
 	county_potential_trade_good_modifier = {
@@ -677,6 +680,7 @@ farming_fields_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -710,7 +714,7 @@ farming_fields_5 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_5
-		inverted_prosperity_per_province_size_level = 0.005
+		inverted_prosperity_per_province_size_level = 0.0125
 		province_size_baseline_add = province_size_penalty_tier_3
 	}
 	county_potential_trade_good_modifier = {
@@ -764,6 +768,7 @@ farming_fields_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -798,7 +803,7 @@ communal_plantations_1 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_1
-		inverted_prosperity_per_province_size_level = 0.001
+		inverted_prosperity_per_province_size_level = 0.0025
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -852,6 +857,7 @@ communal_plantations_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -886,7 +892,7 @@ communal_plantations_2 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_2
-		inverted_prosperity_per_province_size_level = 0.002
+		inverted_prosperity_per_province_size_level = 0.005
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -942,6 +948,7 @@ communal_plantations_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -976,7 +983,7 @@ communal_plantations_3 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_3
-		inverted_prosperity_per_province_size_level = 0.003
+		inverted_prosperity_per_province_size_level = 0.0075
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -1032,6 +1039,7 @@ communal_plantations_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1066,7 +1074,7 @@ communal_plantations_4 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_4
-		inverted_prosperity_per_province_size_level = 0.004
+		inverted_prosperity_per_province_size_level = 0.01
 		province_size_baseline_add = province_size_penalty_tier_2
 	}
 	county_potential_trade_good_modifier = {
@@ -1122,6 +1130,7 @@ communal_plantations_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1155,7 +1164,7 @@ communal_plantations_5 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_agricultural_tax = poor_building_tax_tier_5
-		inverted_prosperity_per_province_size_level = 0.005
+		inverted_prosperity_per_province_size_level = 0.0125
 		province_size_baseline_add = province_size_penalty_tier_3
 	}
 	county_potential_trade_good_modifier = {
@@ -1211,6 +1220,7 @@ communal_plantations_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1241,7 +1251,7 @@ communal_woodland_1 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_woodland_tax = poor_building_tax_tier_1
-		inverted_prosperity_per_province_size_level = 0.001
+		inverted_prosperity_per_province_size_level = 0.0025
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -1268,6 +1278,7 @@ communal_woodland_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1298,7 +1309,7 @@ communal_woodland_2 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_woodland_tax = poor_building_tax_tier_2
-		inverted_prosperity_per_province_size_level = 0.002
+		inverted_prosperity_per_province_size_level = 0.005
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -1327,6 +1338,7 @@ communal_woodland_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1357,7 +1369,7 @@ communal_woodland_3 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_woodland_tax = poor_building_tax_tier_3
-		inverted_prosperity_per_province_size_level = 0.003
+		inverted_prosperity_per_province_size_level = 0.0075
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -1386,6 +1398,7 @@ communal_woodland_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1416,7 +1429,7 @@ communal_woodland_4 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_woodland_tax = poor_building_tax_tier_4
-		inverted_prosperity_per_province_size_level = 0.004
+		inverted_prosperity_per_province_size_level = 0.01
 		province_size_baseline_add = province_size_penalty_tier_2
 	}
 	county_potential_trade_good_modifier = {
@@ -1445,6 +1458,7 @@ communal_woodland_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1474,7 +1488,7 @@ communal_woodland_5 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_woodland_tax = poor_building_tax_tier_5
-		inverted_prosperity_per_province_size_level = 0.005
+		inverted_prosperity_per_province_size_level = 0.0125
 		province_size_baseline_add = province_size_penalty_tier_3
 	}
 	county_potential_trade_good_modifier = {
@@ -1503,6 +1517,7 @@ communal_woodland_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1540,7 +1555,7 @@ pit_mining_1 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_mining_tax = poor_building_tax_tier_1
-		inverted_prosperity_per_province_size_level = 0.001
+		inverted_prosperity_per_province_size_level = 0.0025
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -1604,6 +1619,7 @@ pit_mining_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1641,7 +1657,7 @@ pit_mining_2 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_mining_tax = poor_building_tax_tier_2
-		inverted_prosperity_per_province_size_level = 0.002
+		inverted_prosperity_per_province_size_level = 0.005
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -1707,6 +1723,7 @@ pit_mining_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1744,7 +1761,7 @@ pit_mining_3 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_mining_tax = poor_building_tax_tier_3
-		inverted_prosperity_per_province_size_level = 0.003
+		inverted_prosperity_per_province_size_level = 0.0075
 		province_size_baseline_add = province_size_penalty_tier_1
 	}
 	county_potential_trade_good_modifier = {
@@ -1810,6 +1827,7 @@ pit_mining_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1847,7 +1865,7 @@ pit_mining_4 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_mining_tax = poor_building_tax_tier_4
-		inverted_prosperity_per_province_size_level = 0.004
+		inverted_prosperity_per_province_size_level = 0.01
 		province_size_baseline_add = province_size_penalty_tier_2
 	}
 	county_potential_trade_good_modifier = {
@@ -1913,6 +1931,7 @@ pit_mining_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -1949,7 +1968,7 @@ pit_mining_5 = {
 	show_disabled = yes
 	province_modifier = {
 		monthly_mining_tax = poor_building_tax_tier_5
-		inverted_prosperity_per_province_size_level = 0.005
+		inverted_prosperity_per_province_size_level = 0.0125
 		province_size_baseline_add = province_size_penalty_tier_3
 	}
 	county_potential_trade_good_modifier = {
@@ -2015,6 +2034,7 @@ pit_mining_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -2049,76 +2069,6 @@ market_fairs_1 = {
 		modifiers = {
 			county_modifier = {
 				popular_opinion_add = regular_building_popular_opinion_tier_1
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_grain
-		amount = rural_resource_need
-		potential_trade_good = trade_good_grain
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_grain_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_millet
-		amount = rural_resource_need
-		potential_trade_good = trade_good_millet
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_millet_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_rice
-		amount = rural_resource_need
-		potential_trade_good = trade_good_rice
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_rice_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_meat
-		amount = rural_resource_need
-		potential_trade_good = trade_good_cattle
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_meat_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_fish
-		amount = rural_resource_need
-		potential_trade_good = trade_good_fish
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_fish_buy_price_mult = village_market_need_buy_price_reduction
 			}
 		}
 	}
@@ -2278,6 +2228,7 @@ market_fairs_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -2318,86 +2269,6 @@ market_fairs_2 = {
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
-		amount = rural_resource_need
-		potential_trade_good = trade_good_grain
-
-		can_be_filled_multiple_times = 2
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_grain_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_millet
-		amount = rural_resource_need
-		potential_trade_good = trade_good_millet
-
-		can_be_filled_multiple_times = 2
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_millet_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_rice
-		amount = rural_resource_need
-		potential_trade_good = trade_good_rice
-
-		can_be_filled_multiple_times = 2
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_rice_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_meat
-		amount = rural_resource_need
-		potential_trade_good = trade_good_cattle
-
-		can_be_filled_multiple_times = 2
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_meat_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_fish
-		amount = rural_resource_need
-		potential_trade_good = trade_good_fish
-
-		can_be_filled_multiple_times = 2
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_fish_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
 		trade_good = trade_good_horses
 		amount = rural_resource_need
 		potential_trade_good = trade_good_horses
@@ -2575,6 +2446,7 @@ market_fairs_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -2615,86 +2487,6 @@ market_fairs_3 = {
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
-		amount = rural_resource_need
-		potential_trade_good = trade_good_grain
-
-		can_be_filled_multiple_times = 3
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_grain_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_millet
-		amount = rural_resource_need
-		potential_trade_good = trade_good_millet
-
-		can_be_filled_multiple_times = 3
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_millet_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_rice
-		amount = rural_resource_need
-		potential_trade_good = trade_good_rice
-
-		can_be_filled_multiple_times = 3
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_rice_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_meat
-		amount = rural_resource_need
-		potential_trade_good = trade_good_cattle
-
-		can_be_filled_multiple_times = 3
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_meat_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_fish
-		amount = rural_resource_need
-		potential_trade_good = trade_good_fish
-
-		can_be_filled_multiple_times = 3
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_fish_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
 		trade_good = trade_good_horses
 		amount = rural_resource_need
 		potential_trade_good = trade_good_horses
@@ -2872,6 +2664,7 @@ market_fairs_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -2912,86 +2705,6 @@ market_fairs_4 = {
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
-		amount = rural_resource_need
-		potential_trade_good = trade_good_grain
-
-		can_be_filled_multiple_times = 4
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_grain_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_millet
-		amount = rural_resource_need
-		potential_trade_good = trade_good_millet
-
-		can_be_filled_multiple_times = 4
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_millet_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_rice
-		amount = rural_resource_need
-		potential_trade_good = trade_good_rice
-
-		can_be_filled_multiple_times = 4
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_rice_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_meat
-		amount = rural_resource_need
-		potential_trade_good = trade_good_cattle
-
-		can_be_filled_multiple_times = 4
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_meat_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_fish
-		amount = rural_resource_need
-		potential_trade_good = trade_good_fish
-
-		can_be_filled_multiple_times = 4
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_fish_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
 		trade_good = trade_good_horses
 		amount = rural_resource_need
 		potential_trade_good = trade_good_horses
@@ -3169,6 +2882,7 @@ market_fairs_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -3208,86 +2922,6 @@ market_fairs_5 = {
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
-		amount = rural_resource_need
-		potential_trade_good = trade_good_grain
-
-		can_be_filled_multiple_times = 5
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_grain_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_millet
-		amount = rural_resource_need
-		potential_trade_good = trade_good_millet
-
-		can_be_filled_multiple_times = 5
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_millet_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_rice
-		amount = rural_resource_need
-		potential_trade_good = trade_good_rice
-
-		can_be_filled_multiple_times = 5
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_rice_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_meat
-		amount = rural_resource_need
-		potential_trade_good = trade_good_cattle
-
-		can_be_filled_multiple_times = 5
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_meat_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
-		trade_good = trade_good_fish
-		amount = rural_resource_need
-		potential_trade_good = trade_good_fish
-
-		can_be_filled_multiple_times = 5
-
-		modifiers = {
-			province_modifier = {
-				monthly_commerce_tax = village_market_need_commerce_tax
-			}
-			market_modifier = {
-				trade_good_fish_buy_price_mult = village_market_need_buy_price_reduction
-			}
-		}
-	}
-	trade_good_need = {
 		trade_good = trade_good_horses
 		amount = rural_resource_need
 		potential_trade_good = trade_good_horses
@@ -3465,6 +3099,7 @@ market_fairs_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -3749,6 +3384,7 @@ blacksmiths_forge_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -3791,6 +3427,7 @@ blacksmiths_forge_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -3833,6 +3470,7 @@ blacksmiths_forge_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -3875,6 +3513,7 @@ blacksmiths_forge_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -3916,6 +3555,7 @@ blacksmiths_forge_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_base_metals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -3991,6 +3631,8 @@ communal_mill_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 2 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4046,7 +3688,7 @@ communal_mill_2 = {
 		modifiers = {
 			province_modifier = {
 				trade_category_cereals_production_mult = 0.1
-				agricultural_tax_mult = normal_building_tax_mult_tier_2
+				agricultural_tax_mult = normal_building_tax_mult_tier_1
 			}
 		}
 	}
@@ -4063,12 +3705,14 @@ communal_mill_2 = {
 		modifiers = {
 			province_modifier = {
 				trade_category_cereals_production_mult = 0.05
-				agricultural_tax_mult = normal_building_tax_mult_tier_2
+				agricultural_tax_mult = normal_building_tax_mult_tier_1
 			}
 		}
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 2 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4124,7 +3768,7 @@ communal_mill_3 = {
 		modifiers = {
 			province_modifier = {
 				trade_category_cereals_production_mult = 0.1
-				agricultural_tax_mult = normal_building_tax_mult_tier_3
+				agricultural_tax_mult = normal_building_tax_mult_tier_1
 			}
 		}
 	}
@@ -4141,12 +3785,14 @@ communal_mill_3 = {
 		modifiers = {
 			province_modifier = {
 				trade_category_cereals_production_mult = 0.05
-				agricultural_tax_mult = normal_building_tax_mult_tier_3
+				agricultural_tax_mult = normal_building_tax_mult_tier_1
 			}
 		}
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 2 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4202,7 +3848,7 @@ communal_mill_4 = {
 		modifiers = {
 			province_modifier = {
 				trade_category_cereals_production_mult = 0.1
-				agricultural_tax_mult = normal_building_tax_mult_tier_4
+				agricultural_tax_mult = normal_building_tax_mult_tier_1
 			}
 		}
 	}
@@ -4219,12 +3865,14 @@ communal_mill_4 = {
 		modifiers = {
 			province_modifier = {
 				trade_category_cereals_production_mult = 0.05
-				agricultural_tax_mult = normal_building_tax_mult_tier_4
+				agricultural_tax_mult = normal_building_tax_mult_tier_1
 			}
 		}
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 2 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4279,7 +3927,7 @@ communal_mill_5 = {
 		modifiers = {
 			province_modifier = {
 				trade_category_cereals_production_mult = 0.1
-				agricultural_tax_mult = normal_building_tax_mult_tier_5
+				agricultural_tax_mult = normal_building_tax_mult_tier_1
 			}
 		}
 	}
@@ -4296,12 +3944,14 @@ communal_mill_5 = {
 		modifiers = {
 			province_modifier = {
 				trade_category_cereals_production_mult = 0.05
-				agricultural_tax_mult = normal_building_tax_mult_tier_5
+				agricultural_tax_mult = normal_building_tax_mult_tier_1
 			}
 		}
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 2 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4362,6 +4012,7 @@ roadside_inns_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4425,6 +4076,7 @@ roadside_inns_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4488,6 +4140,7 @@ roadside_inns_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4551,6 +4204,7 @@ roadside_inns_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4613,6 +4267,7 @@ roadside_inns_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4656,6 +4311,7 @@ local_bailiffs_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4702,6 +4358,7 @@ local_bailiffs_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4748,6 +4405,7 @@ local_bailiffs_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4794,6 +4452,7 @@ local_bailiffs_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4839,6 +4498,7 @@ local_bailiffs_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4886,6 +4546,7 @@ village_granaries_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4932,6 +4593,7 @@ village_granaries_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -4978,6 +4640,7 @@ village_granaries_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -5024,6 +4687,7 @@ village_granaries_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -5069,6 +4733,7 @@ village_granaries_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -5095,7 +4760,7 @@ village_council_1 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		inverted_prosperity_per_province_size_level = 0.001
+		inverted_prosperity_per_province_size_level = 0.0025
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_village_building_need
@@ -5112,6 +4777,7 @@ village_council_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -5136,7 +4802,7 @@ village_council_2 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		inverted_prosperity_per_province_size_level = 0.002
+		inverted_prosperity_per_province_size_level = 0.005
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_village_building_need
@@ -5155,6 +4821,7 @@ village_council_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -5179,7 +4846,7 @@ village_council_3 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		inverted_prosperity_per_province_size_level = 0.003
+		inverted_prosperity_per_province_size_level = 0.0075
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_village_building_need
@@ -5198,6 +4865,7 @@ village_council_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -5222,7 +4890,7 @@ village_council_4 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		inverted_prosperity_per_province_size_level = 0.004
+		inverted_prosperity_per_province_size_level = 0.01
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_village_building_need
@@ -5241,6 +4909,7 @@ village_council_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -5264,7 +4933,7 @@ village_council_5 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		inverted_prosperity_per_province_size_level = 0.005
+		inverted_prosperity_per_province_size_level = 0.0125
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_village_building_need
@@ -5283,6 +4952,7 @@ village_council_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6068,7 +5738,7 @@ caravanserai_1 = {
 	construction_time = construction_time_6_months
 	can_construct_potential = {
 		culture = { has_cultural_parameter = caravaneers_caravanserai }
-		barony.trade_market.trade_market_owner = barony
+		barony.trade_market.trade_market_capital = barony
 	}
 	can_construct = {
 	}
@@ -6098,6 +5768,7 @@ caravanserai_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6147,6 +5818,7 @@ caravanserai_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6196,6 +5868,7 @@ caravanserai_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6245,6 +5918,7 @@ caravanserai_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6293,6 +5967,7 @@ caravanserai_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6346,6 +6021,7 @@ castello_1 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_stone INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6399,6 +6075,7 @@ castello_2 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_stone INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6452,6 +6129,7 @@ castello_3 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_stone INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6505,6 +6183,7 @@ castello_4 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_stone INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6557,6 +6236,7 @@ castello_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_stone INPUTS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6571,7 +6251,7 @@ castello_5 = {
 
 
 # Village Weaver
-# Needs: trade_category_fabrics -> province: trade_good_textiles_production_add
+# Needs: trade_category_fabrics -> province: trade_good_textiles_production_add; trade_good_dyes -> province: trade_good_textiles_production_mult
 village_weaver_1 = {
 	type_icon = "resource_buildings/textile_weavery.dds"
 	next_building = village_weaver_2
@@ -6583,8 +6263,12 @@ village_weaver_1 = {
 	can_construct_showing_failures_only = {
 	}
 	show_disabled = yes
+	province_modifier = {
+		prosperity_growth = low_prosperity_tier_1
+	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = price_village_building_need
+		trade_good_dyes_sell_price_mult = price_village_building_need
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_fabrics
@@ -6610,8 +6294,19 @@ village_weaver_1 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+			}
+		}
+	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6632,8 +6327,12 @@ village_weaver_2 = {
 	can_construct_showing_failures_only = {
 	}
 	show_disabled = yes
+	province_modifier = {
+		prosperity_growth = low_prosperity_tier_2
+	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = price_village_building_need
+		trade_good_dyes_sell_price_mult = price_village_building_need
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_fabrics
@@ -6663,8 +6362,20 @@ village_weaver_2 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+			}
+		}
+	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6685,8 +6396,12 @@ village_weaver_3 = {
 	can_construct_showing_failures_only = {
 	}
 	show_disabled = yes
+	province_modifier = {
+		prosperity_growth = low_prosperity_tier_3
+	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = price_village_building_need
+		trade_good_dyes_sell_price_mult = price_village_building_need
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_fabrics
@@ -6716,8 +6431,20 @@ village_weaver_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+			}
+		}
+	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6738,8 +6465,12 @@ village_weaver_4 = {
 	can_construct_showing_failures_only = {
 	}
 	show_disabled = yes
+	province_modifier = {
+		prosperity_growth = low_prosperity_tier_4
+	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = price_village_building_need
+		trade_good_dyes_sell_price_mult = price_village_building_need
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_fabrics
@@ -6769,8 +6500,20 @@ village_weaver_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+			}
+		}
+	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
@@ -6790,8 +6533,12 @@ village_weaver_5 = {
 	can_construct_showing_failures_only = {
 	}
 	show_disabled = yes
+	province_modifier = {
+		prosperity_growth = low_prosperity_tier_5
+	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = price_village_building_need
+		trade_good_dyes_sell_price_mult = price_village_building_need
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_fabrics
@@ -6821,12 +6568,275 @@ village_weaver_5 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+			}
+		}
+	}
 	ai_value = {
 		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
 		ai_economic_terrain_modifier = yes
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+
+# Village Militia
+# Needs: trade_category_comforts -> province: levy_size
+village_militia_1 = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_1"
+	}
+	type_icon = old_buildings/military_camps.dds
+	next_building = village_militia_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	levy = poor_building_levy_tier_1
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = low_maa_damage_tier_1
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+village_militia_2 = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_2"
+	}
+	next_building = village_militia_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	levy = poor_building_levy_tier_2
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = low_maa_damage_tier_2
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+village_militia_3 = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_3"
+	}
+	next_building = village_militia_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	levy = poor_building_levy_tier_3
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = low_maa_damage_tier_3
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+village_militia_4 = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_4"
+	}
+	next_building = village_militia_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	levy = poor_building_levy_tier_4
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = low_maa_damage_tier_4
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+village_militia_5 = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_5"
+	}
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	levy = poor_building_levy_tier_5
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = low_maa_damage_tier_5
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
 		ai_rural_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }

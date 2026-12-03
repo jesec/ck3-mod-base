@@ -434,6 +434,12 @@ create_domicile_creature_artifact_object_effect = {
 			wealth = scope:wealth
 			quality = scope:quality
 			decaying = no
+			history = {
+				type = discovered
+				actor = scope:creator
+				recipient = scope:owner
+				location = scope:creator.location
+			}
 			save_scope_as = newly_created_artifact
 		}
 	}
@@ -975,5 +981,36 @@ domicile_artifact_add_tiered_trade_modifier_effect = {
 	}
 	else = {
 		add_artifact_modifier = gdp_domicile_artifact_$STAT$_1_modifier
+	}
+}
+
+gdp_transfer_creature_artifact_effect = { # use on the artifact scope
+	save_temporary_scope_as = artifact_temp
+	var:menagerie_story ?= { save_temporary_scope_as = story_temp }
+	$NEW_OWNER$ ?= { save_temporary_scope_as = new_owner_temp }
+	if = {
+		limit = {
+			NOT = { exists = scope:story_temp }
+			exists = scope:old_owner
+			gdp_menagerie_artifact_has_active_story_trigger = { CHARACTER = scope:old_owner ARTIFACT = scope:artifact_temp }
+		}
+		scope:old_owner = {
+			random_owned_story = {
+				limit = {						
+					story_type = story_cycle_menagerie
+					var:artifact_type ?= scope:artifact
+				}
+				save_temporary_scope_as = story_temp
+			}
+		}
+	}
+	scope:story_temp ?= {
+		if = {
+			limit = {
+				scope:new_owner_temp ?= { is_alive = yes }
+			}
+			make_story_owner = scope:new_owner_temp
+		}
+		else = { end_story = yes }
 	}
 }

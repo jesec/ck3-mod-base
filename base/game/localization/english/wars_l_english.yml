@@ -471,6 +471,9 @@ pax_romana_invasion_war_victory_desc: "[attacker.GetShortUIName|U] seizes all ti
  sons_of_lothbrok_invasion_cb_victory_desc_attacker:0 "You seize all of [defender.GetShortUINamePossessive] titles within the target kingdom."
  sons_of_lothbrok_invasion_cb_victory_desc_defender:0 "[attacker.GetShortUIName|U] seizes all of your titles within the target kingdom."
  sons_of_lothbrok_invasion_cb_victory_desc:0 "[attacker.GetShortUIName|U] seizes all of [defender.GetShortUINamePossessive] titles within the target kingdom."
+ sons_of_lothbrok_invasion_cb_victory_desc_western_isles_attacker: "You seize all of [defender.GetShortUINamePossessive] titles within the target kingdom, except those in [GetTitleByKey('d_lothian').GetNameNoTier] and [GetTitleByKey('d_galloway').GetNameNoTier], which go to [GetTitleByKey('d_western_isles').GetHolder.GetShortUIName]."
+ sons_of_lothbrok_invasion_cb_victory_desc_western_isles_defender: "[attacker.GetShortUIName|U] seizes all of your titles within the target kingdom, except those in [GetTitleByKey('d_lothian').GetNameNoTier] and [GetTitleByKey('d_galloway').GetNameNoTier], which go to [GetTitleByKey('d_western_isles').GetHolder.GetShortUIName]."
+ sons_of_lothbrok_invasion_cb_victory_desc_western_isles: "[attacker.GetShortUIName|U] seizes all of [defender.GetShortUINamePossessive] titles within the target kingdom, except those in [GetTitleByKey('d_lothian').GetNameNoTier] and [GetTitleByKey('d_galloway').GetNameNoTier], which go to [GetTitleByKey('d_western_isles').GetHolder.GetShortUIName]."
  sons_of_lothbrok_invasion_cb_white_peace_desc_attacker:0 "[defender.GetShortUIName|U] keeps [defender.GetHerHis] titles. You lose [prestige|E]."
  sons_of_lothbrok_invasion_cb_white_peace_desc_defender:1 "You keep your titles. [attacker.GetShortUIName|U] loses [prestige|E]."
  sons_of_lothbrok_invasion_cb_white_peace_desc:1 "[defender.GetShortUIName|U] keeps [defender.GetHerHis] titles. [attacker.GetShortUIName|U] loses [prestige|E]."
@@ -906,7 +909,7 @@ NOMAD_CB_UNREFORMED_COST: "Your [faith|E] is [GetDoctrineType('west_african_unre
  msg_trade_league_commune_war_invalidated_message: "The [war.GetName] has ended: the contested [county|E] is no longer held by [defender.GetShortUIName], has become a [republic|E], or no longer has a [city|E] or [castle|E] capital."
 
  league_commune_cb_proclaimed_tt: "The burghers of #bold [commune_county.GetName]#! proclaim a commune under a local [patrician|E], founding an independent [republic|E]"
- league_commune_cb_joins_league_tt: "The new [republic|E] joins your [trade_league|E]"
+ league_commune_cb_joins_league_tt: "The new [republic|E] joins your [trade_league|E] and cannot leave it for [EmptyScope.ScriptValue('gdp_league_commune_bound_years_value')|V0] years"
 
  trade_league_monopoly_cb: "Enforce a Monopoly"
  TRADE_LEAGUE_MONOPOLY_WAR_NAME: "[ConcatIfNeitherEmpty('$ORDER|q$', ' ')]War to Monopolize the [TITLE.GetBaseName] Market"

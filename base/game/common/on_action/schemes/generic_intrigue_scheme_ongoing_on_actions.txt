@@ -8,7 +8,7 @@
 # Agent interactions (1001-1009 + generic agent wrapper)
 generic_intrigue_agents_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 	}
 	random_events = {
 		200 = 0
@@ -26,7 +26,7 @@ generic_intrigue_agents_ongoing = {
 # Target interactions (the person being schemed against)
 generic_intrigue_target_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 	}
 	random_events = {
 		200 = 0
@@ -39,7 +39,7 @@ generic_intrigue_target_ongoing = {
 # Owner stress and logistics
 generic_intrigue_owner_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 	}
 	random_events = {
 		200 = 0
@@ -54,7 +54,7 @@ generic_intrigue_owner_ongoing = {
 # Physical and miscellaneous scheme actions
 generic_intrigue_other_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 	}
 	random_events = {
 		200 = 0
@@ -68,7 +68,7 @@ generic_intrigue_other_ongoing = {
 # Intrigue lifestyle perk events
 generic_intrigue_lifestyle_ongoing = {
 	trigger = {
-		exists = scope:scheme
+		scope:scheme ?= { exists = scheme_owner }
 	}
 	random_events = {
 		200 = 0

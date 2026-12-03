@@ -107,6 +107,10 @@ replace_stale_trade_opportunities_effect = {
 	set_local_variable = {
 		name = stale_trade_opportunity_count
 		value = 0
+	}		
+	set_variable = { # used to ensure new contracts are placed properly
+		name = trade_route_to_populate
+		value = $ROUTE$
 	}
 	every_character_task_contract = {
 		limit = {
@@ -151,6 +155,7 @@ replace_stale_trade_opportunities_effect = {
 		limit = { local_var:stale_trade_opportunity_count > 0 }
 		populate_location_with_trade_opportunities_effect = { AMOUNT = local_var:stale_trade_opportunity_count }
 	}
+	remove_variable = trade_route_to_populate
 }
 
 # Scope: task contract
@@ -255,6 +260,21 @@ promote_goods_task_contract_pick_trade_good_effect = {
 	}
 }
 
+# Patricians never get lifestyle_merchant, so they get stewardship lifestyle XP instead
+trade_opportunity_trait_xp_effect = {
+	if = {
+		limit = { government_has_flag = government_is_merchant }
+		add_trait_xp = {
+			trait = lifestyle_merchant
+			track = $TRACK$
+			value = $TRAIT_XP$
+		}
+	}
+	else = {
+		add_stewardship_lifestyle_xp = $LIFESTYLE_XP$
+	}
+}
+
 promote_goods_apply_trade_opportunity_outcome_effect = {
 	save_scope_as = task_contract
 	scope:task_contract = {
@@ -291,6 +311,72 @@ market_investment_merchant_funded_outcome_effect = {
 				add_county_modifier = {
 					modifier = gdp_market_investment_trade_opportunity_success_modifier
 					years = 10
+				}
+			}
+		}
+	}
+}
+
+gdp_notify_trade_opportunity_target_effect = {
+	scope:task_contract.task_contract_target ?= {
+		add_opinion = {
+			modifier = $OPINION$
+			target = scope:task_contract.task_contract_taker
+		}
+	}
+	hidden_effect = {
+		scope:task_contract.var:task_contract_market ?= { save_scope_as = market }
+		scope:task_contract.task_contract_taker = { save_scope_as = contract_taker }
+		scope:task_contract.task_contract_target = { save_scope_as = contract_target }
+		scope:task_contract.task_contract_target.house.house_head ?= {
+			send_interface_message = {
+				type = $TYPE$
+				title = $TITLE$
+				left_icon = scope:task_contract.task_contract_taker
+				custom_tooltip = $TOOLTIP$
+				show_as_tooltip = {
+					scope:task_contract.task_contract_target = {
+						add_opinion = {
+							modifier = $OPINION$
+							target = scope:task_contract.task_contract_taker
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+gdp_notify_trade_opportunity_target_market_modifier_effect = {
+	scope:task_contract.task_contract_target ?= {
+		add_opinion = {
+			modifier = $OPINION$
+			target = scope:task_contract.task_contract_taker
+		}
+	}
+	hidden_effect = {
+		scope:task_contract.task_contract_taker = { save_scope_as = contract_taker }
+		scope:task_contract.task_contract_target = { save_scope_as = contract_target }
+		scope:task_contract.task_contract_target.house.house_head ?= {
+			send_interface_message = {
+				type = $TYPE$
+				title = $TITLE$
+				left_icon = scope:task_contract.task_contract_taker
+				custom_tooltip = $TOOLTIP$
+				show_as_tooltip = {
+					scope:task_contract.var:task_contract_market ?= {
+						add_competitiveness_modifier_for_character = {
+							character = scope:task_contract.task_contract_target
+							modifier = $MODIFIER$
+							years = 10
+						}
+					}
+					scope:task_contract.task_contract_target = {
+						add_opinion = {
+							modifier = $OPINION$
+							target = scope:task_contract.task_contract_taker
+						}
+					}
 				}
 			}
 		}
@@ -424,7 +510,7 @@ create_put_on_notice_challenge_competitor_trade_opportunity_effect = {
 				}
 			}
 			save_scope_as = market
-			trade_market_owner.title_province = { save_scope_as = destination }
+			trade_market_capital.title_province = { save_scope_as = destination }
 		}
 	}
 
@@ -483,7 +569,7 @@ create_put_on_notice_sabotage_competition_trade_opportunity_effect = {
 				}
 			}
 			save_scope_as = market
-			trade_market_owner.title_province = { save_scope_as = destination }
+			trade_market_capital.title_province = { save_scope_as = destination }
 		}
 	}
 
@@ -550,7 +636,7 @@ create_put_on_notice_disrupt_charter_trade_opportunity_effect = {
 				}
 			}
 			save_scope_as = market
-			trade_market_owner.title_province = { save_scope_as = destination }
+			trade_market_capital.title_province = { save_scope_as = destination }
 		}
 	}
 

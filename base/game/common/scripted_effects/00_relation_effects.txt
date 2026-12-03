@@ -834,6 +834,32 @@ remove_friend_or_downgrade_friendship_effect = {
     else = { remove_relation_friend = $SCOPE$ }
 }
 
+add_confided_in_relation_flag_effect = {
+	if = {
+		limit = { has_relation_best_friend = $TARGET$ }
+		add_relation_flag = {
+			target = $TARGET$
+			relation = best_friend
+			flag = has_been_confided_in
+		}
+	}
+	else_if = {
+		limit = { has_relation_blood_brother = $TARGET$ }
+		add_relation_flag = {
+			target = $TARGET$
+			relation = blood_brother
+			flag = has_been_confided_in
+		}
+	}
+	else = {
+		add_relation_flag = {
+			target = $TARGET$
+			relation = friend
+			flag = has_been_confided_in
+		}
+	}
+}
+
 remove_lover_or_downgrade_relationship_effect = {
 	 if = {
         limit = { has_relation_soulmate = $SCOPE$ }

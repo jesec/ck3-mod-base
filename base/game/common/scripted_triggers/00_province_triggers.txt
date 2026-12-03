@@ -1,3 +1,19 @@
 ﻿has_province_owner = {
 	exists = province_owner
 }
+
+province_settlement_below_baseline_trigger = {
+	has_holding = yes
+	province_size < province_size_baseline
+}
+
+# Any brewery building, or one of its upgrades
+has_any_brewery_building_trigger = {
+	OR = {
+		has_building_or_higher = beer_brewery_1
+		has_building_or_higher = cider_brewery_1
+		has_building_or_higher = mead_brewery_1
+		has_building_or_higher = millet_brewery_1
+		has_building_or_higher = brewers_guild_1
+	}
+}

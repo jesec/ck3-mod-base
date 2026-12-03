@@ -932,6 +932,21 @@ types EpidemicsWindowTypes
 				}
 			}
 		}
+
+		court_position_footer_vbox = {
+			name = "court_physician"
+			visible = "[CourtPositionType.IsShown( GetPlayer )]"
+
+			blockoverride "court_position_type"
+			{
+				datacontext = "[GetCourtPositionType( 'court_physician_court_position' )]"
+			}
+
+			blockoverride "appoint_onclick"
+			{
+				onclick = "[ShowAppointCourtPositionIfNoEmployee( GetPlayer.GetID, 'court_physician_court_position' )]"
+			}
+		}
 	}
 }
 

@@ -801,6 +801,9 @@ liege_intimidated_courtier = {
 		scope:host.location = scope:province
 		scope:province.county.holder != scope:host
 		scope:province.county.holder.top_liege = scope:host.top_liege
+		scope:province.county.holder = {
+			any_courtier = { }
+		}
 		scope:activity = {
 			has_activity_option = {
 				category = special_type

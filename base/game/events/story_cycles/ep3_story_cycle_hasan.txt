@@ -397,9 +397,14 @@ hasan_sabbah.1022 = {
 			limit = {
 				character:41706 ?= { is_alive = yes }
 			}
-			set_relation_friend = {
-				target = character:41706
-				reason = friend_supported_my_claim
+			if = {
+				limit = {
+					can_set_relation_friend_trigger = { CHARACTER = character:41706 }
+				}
+				set_relation_friend = {
+					target = character:41706
+					reason = friend_supported_my_claim
+				}
 			}
 			hidden_effect = {
 				if = {
@@ -483,6 +488,7 @@ hasan_sabbah.1030 = {
 			rite = rite:nizari
 		}
 		exists = faith:shia.religious_head
+		owns_story_of_type = story_hasan
 	}
 
 	immediate = {
@@ -526,7 +532,12 @@ hasan_sabbah.1030 = {
 				limit = {
 					character:41706 = { is_landed = no }
 				}
-				add_courtier = character:41706
+				if = {
+					limit = {
+						character:41706 = { is_ruler = no }
+					}
+					add_courtier = character:41706
+				}
 				scope:story = {
 					set_variable = {
 						name = preferred_caliph

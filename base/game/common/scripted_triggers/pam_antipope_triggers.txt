@@ -3,11 +3,14 @@ pam_valid_antipope_clergy_vassal_trigger = {
 	save_temporary_scope_as = antipope_temp
 	is_clergy = yes
 	custom_tooltip = {
+		text = IS_HEAD_OF_FAITH_TRIGGER
+		NOT = { any_held_title = { is_head_of_faith = yes } }
+	}
+	custom_tooltip = {
 		text = pam_antipope_clerical_gender_tt
 		$LIEGE$.rite = { rite_has_allowed_gender_for_clergy = scope:antipope_temp }
 	}
 	faith = $LIEGE$.faith
-	NOT = { any_held_title = { is_head_of_faith = yes } }
 	pam_is_antipope_trigger = no
 }
 

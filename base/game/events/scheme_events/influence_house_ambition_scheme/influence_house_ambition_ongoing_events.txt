@@ -600,9 +600,14 @@ scripted_effect influence_house_ambition_intimidation_response_effect = {
 		limit = {
 			has_trait = vengeful
 		}
-		set_relation_rival_effect = {
-		    TARGET = root
-		    REASON = rival_intimidation
+		if = {
+			limit = {
+				can_set_relation_rival_trigger = { CHARACTER = root }
+			}
+			set_relation_rival_effect = {
+				TARGET = root
+				REASON = rival_intimidation
+			}
 		}
 	}
 	else_if = {

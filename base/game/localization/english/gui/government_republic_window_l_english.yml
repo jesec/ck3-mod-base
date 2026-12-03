@@ -84,12 +84,10 @@
   REPUBLIC_PATRICIAN_RATING_THRESHOLD_2_TT: "#T Patrician Rating Level 2#!\n[patrician_rating|E] is at least [EmptyScope.ScriptValue('gdp_patrician_house_score_threshold_2_value')|0V]\n\n#bold Effects#!:\n$EFFECT_LIST_BULLET$Increases [house_ambition|E] to #V Level III#!\n$EFFECT_LIST_BULLET$Unlocks [GetSubjectContractType( 'republic_government_salaries' ).GetObligationName( 'republic_government_salary_generous' )]\n$EFFECT_LIST_BULLET$Efficiency of $task_republic_assembly_preparation|V$ [councillor_task|E]: [EmptyScope.ScriptValue('republic_assembly_preparation_patrician_bonus_value')|+=0%/]"
   REPUBLIC_PATRICIAN_RATING_THRESHOLD_3_TT: "#T Patrician Rating Level 3#!\n[patrician_rating|E] is at least [EmptyScope.ScriptValue('gdp_patrician_house_score_threshold_3_value')|0V]\n\n#bold Effects#!:\n$EFFECT_LIST_BULLET$Increases [house_ambition|E] to #V Level IV#!\n$EFFECT_LIST_BULLET$Unlocks [GetSubjectContractType( 'republic_government_salaries' ).GetObligationName( 'republic_government_salary_exceptional' )]\n$EFFECT_LIST_BULLET$Unlocks the [GetDecisionWithKey('gdp_overthrow_government_decision').GetName] [decision|E]"
 
-  REPUBLIC_AMBITION_COMMERCE: "#T [GetHouseAspiration( 'republic_commerce' ).GetName]#!\n[assembly|E] members with the [GetHouseAspiration( 'republic_commerce' ).GetName] [house_ambition|E]: [GovernmentRepublicWindow.GetAmbitionMembersFromIndex( '(int32)0' )|V]"
-  REPUBLIC_AMBITION_AGGRANDIZEMENT: "#T [GetHouseAspiration( 'republic_aggrandizement' ).GetName]#!\n[assembly|E] members with the [GetHouseAspiration( 'republic_aggrandizement' ).GetName] [house_ambition|E]: [GovernmentRepublicWindow.GetAmbitionMembersFromIndex( '(int32)1' )|V]"
-  REPUBLIC_AMBITION_COMMUNAL: "#T [GetHouseAspiration( 'republic_communal' ).GetName]#!\n[assembly|E] members with the [GetHouseAspiration( 'republic_communal' ).GetName] [house_ambition|E]: [GovernmentRepublicWindow.GetAmbitionMembersFromIndex( '(int32)2' )|V]"
-  REPUBLIC_AMBITION_SIGNORIAL: "#T [GetHouseAspiration( 'republic_signorial' ).GetName]#!\n[assembly|E] members with the [GetHouseAspiration( 'republic_signorial' ).GetName] [house_ambition|E]: [GovernmentRepublicWindow.GetAmbitionMembersFromIndex( '(int32)3' )|V]"
-  REPUBLIC_AMBITION_AGITATION: "#T [GetHouseAspiration( 'republic_agitation' ).GetName]#!\n[assembly|E] members with the [GetHouseAspiration( 'republic_agitation' ).GetName] [house_ambition|E]: [GovernmentRepublicWindow.GetAmbitionMembersFromIndex( '(int32)4' )|V]"
-  REPUBLIC_AMBITION_NONE: "#T [GetHouseAspiration( 'republic_no_ambition' ).GetName]#!\n[assembly|E] members who have yet to declare their [house_ambition|E]: [GovernmentRepublicWindow.GetNoAmbitionMembers|V]"
+  REPUBLIC_AMBITION_TT: "#T [HOUSE_ASPIRATION_TYPE.GetName]#!\n[assembly|E] members with the [HOUSE_ASPIRATION_TYPE.GetName] [house_ambition|E]: $COUNT|V$"
+  REPUBLIC_AMBITION_NONE_TT: "#T [HOUSE_ASPIRATION_TYPE.GetName]#!\n[assembly|E] members who have yet to declare their [house_ambition|E]: $COUNT|V$"
+  REPUBLIC_AMBITION_MEMBER: "#indent_newline:6 $BULLET_WITH_TAB$[CHARACTER.GetUIName|U]#!"
+  REPUBLIC_AMBITION_MEMBERS_OVERFLOW: "#indent_newline:6 $BULLET_WITH_TAB$$COUNT|V$ more#!"
 
   republic_tab_overview: "Overview"
   republic_tab_assembly: "Assembly"

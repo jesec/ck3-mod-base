@@ -1106,7 +1106,14 @@ ep3_adventurer_ai_contract_find_next_contract_effect = {
 				}
 			}
 			# Save contract
-			random_available_task_contract = { save_scope_as = contract }
+			random_available_task_contract = {
+				limit = {
+					is_valid_to_keep = yes
+					save_temporary_scope_as = contract_temp
+					scope:story.story_owner = { can_accept_task_contract = scope:contract_temp }
+				}
+				save_scope_as = contract
+			}
 		}
 	}
 	# Take contract

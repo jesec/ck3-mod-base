@@ -33,5 +33,28 @@ on_hook_used = {
 				}
 			}
 		}
+		if = {
+			limit = {
+				government_has_flag = government_is_merchant
+				has_realm_law = company_purpose_creditor
+				scope:target = { is_landed = yes }
+				exists = dynasty
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = company_purpose_creditor
+				left_icon = root
+				right_icon = scope:target
+				dynasty = {
+					add_dynasty_prestige = {
+						value = miniscule_dynasty_prestige_gain
+						multiply = {
+							value = scope:target.highest_held_title_tier
+							min = 1
+						}
+					}
+				}
+			}
+		}
 	}
 }

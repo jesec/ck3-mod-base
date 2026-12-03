@@ -1428,7 +1428,10 @@ appointment_score_non_merit = {
 
 appointment_score_governor = {
 	if = {
-		limit = { is_at_war_with = liege }
+		limit = {
+			exists = liege
+			is_at_war_with = liege
+		}
 		add = {
 			value = -9999
 			desc = game_concept_revolt

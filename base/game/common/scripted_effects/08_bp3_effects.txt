@@ -153,6 +153,28 @@ inspection_survey_local_message_county_modifier = {
 	}
 }
 
+inspection_survey_local_message_county_popular_opinion = {
+	hidden_effect = {
+		if = {
+			limit = {
+				scope:province.county.holder != scope:host
+			}
+			scope:province.county.holder = {
+				send_interface_message = {
+					type = send_interface_$TYPE$
+					title = bp3_survey_liege_intervention
+
+					show_as_tooltip = {
+						scope:province.county = {
+							add_popular_opinion = $VALUE$
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
 inspection_survey_local_message_province_modifier = {
 	hidden_effect = {
 		if = {

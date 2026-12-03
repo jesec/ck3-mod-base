@@ -13,15 +13,7 @@ bureaucratic_district_trigger = {
 household_government_trigger = {
 	custom_tooltip = {
 		text = household_district_government_trigger
-		OR = {
-			government_has_flag = government_is_feudal
-			government_has_flag = government_is_clan
-			government_has_flag = government_is_administrative
-			government_has_flag = government_is_celestial
-			government_has_flag = government_is_meritocratic
-			government_has_flag = government_is_japan_administrative
-			government_has_flag = government_is_japan_feudal
-		}
+		government_has_flag = government_has_regal_household_district
 	}
 }
 
@@ -31,13 +23,7 @@ household_district_trigger = {
 		highest_held_title_tier >= tier_kingdom
 		household_government_trigger = yes
 		trigger_if = {
-			limit = {
-				OR = {
-					government_has_flag = government_is_celestial
-					government_has_flag = government_is_meritocratic
-					government_has_flag = government_is_administrative
-				}
-			}
+			limit = { government_has_flag = government_regal_household_district_independent_rulers_only }
 			custom_tooltip = {
 				text = household_district_top_liege_trigger
 				is_independent_ruler = yes
@@ -74,9 +60,8 @@ port_district_trigger = {
 ### Check for types of district
 has_rice_fields_district = {
 	OR = {
-		terrain = farmlands
-		terrain = terraced_hills 
 		province_has_district = rice_district
+		terrain = terraced_hills
 	}
 }
 

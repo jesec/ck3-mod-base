@@ -168,13 +168,13 @@ scripted_effect assemble_vizierate_characters_list_effect = {
 	diarch ?= {
 		if = {
 			limit = { is_available_relevant_vizierate_character_trigger = yes }
-			add_to_list = all_vizierate_characters_list
+			add_to_temporary_list = all_vizierate_characters_list
 			# Plus, save the scope for marginally easier access/loc.
 			save_scope_as = vizier
 			# Finally, filter for the appropriate local event list.
 			if = {
 				limit = { $TRIGGER$ = yes }
-				add_to_list = relevant_vizierate_characters_list
+				add_to_temporary_list = relevant_vizierate_characters_list
 			}
 		}
 	}
@@ -185,12 +185,12 @@ scripted_effect assemble_vizierate_characters_list_effect = {
 			is_vizierate_succession_influencer_trigger = yes
 		}
 		# Add them to the main lists.
-		add_to_list = all_vizierate_characters_list
-		add_to_list = all_influencer_characters_list
+		add_to_temporary_list = all_vizierate_characters_list
+		add_to_temporary_list = all_influencer_characters_list
 		# Finally, filter for the appropriate local event list.
 		if = {
 			limit = { $TRIGGER$ = yes }
-			add_to_list = relevant_vizierate_characters_list
+			add_to_temporary_list = relevant_vizierate_characters_list
 		}
 	}
 	# Relevant candidates.
@@ -205,11 +205,11 @@ scripted_effect assemble_vizierate_candidates_list_effect = {
 			is_available_relevant_vizierate_character_trigger = yes
 			is_vizierate_succession_candidate_trigger = yes
 		}
-		add_to_list = candidates_pre_filter_list
+		add_to_temporary_list = candidates_pre_filter_list
 	}
 	every_vassal = {
 		limit = { highest_held_title_tier <= tier_barony }
-		add_to_list = candidates_pre_filter_list
+		add_to_temporary_list = candidates_pre_filter_list
 	}
 	## Now comb through them to only grab the most relevant ones.
 	ordered_in_list = {
@@ -219,12 +219,12 @@ scripted_effect assemble_vizierate_candidates_list_effect = {
 		max = 5
 		check_range_bounds = no
 		# Add them to the main lists.
-		add_to_list = all_vizierate_characters_list
-		add_to_list = all_vizierate_candidates_list
+		add_to_temporary_list = all_vizierate_characters_list
+		add_to_temporary_list = all_vizierate_candidates_list
 		# Finally, filter for the appropriate local event list.
 		if = {
 			limit = { $TRIGGER$ = yes }
-			add_to_list = relevant_vizierate_characters_list
+			add_to_temporary_list = relevant_vizierate_characters_list
 		}
 	}
 }

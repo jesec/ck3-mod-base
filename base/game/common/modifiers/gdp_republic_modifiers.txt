@@ -82,7 +82,7 @@ gdp_glorification_modifier = {
 }
 
 gdp_civic_labor_modifier = {
-	icon = county_modifier_building_positive
+	icon = estate_positive
 	domicile_build_gold_cost = -0.2
 	domicile_build_speed = -0.2
 }
@@ -405,6 +405,11 @@ gdp_out_and_about_modifier = {
 	icon = social_mixed
 	stress_loss_mult = 0.05
 	enemy_hostile_scheme_success_chance_add = 5
+}
+
+gdp_sturdy_animals_modifier = {
+	icon = travel_positive
+	character_travel_speed = 15
 }
 
 ########### House Modifiers ###########
@@ -894,13 +899,13 @@ gdp_republic_plaza_organized_worker_modifier = {
 }
 
 gdp_republic_civic_works_labor_modifier = { # Civic Works - Organize Labor
-	icon = county_modifier_building_positive
+	icon = estate_positive
 	build_speed = -0.1
 	district_build_speed = -0.1
 }
 
 gdp_republic_civic_works_materials_modifier = { # Civic Works - Source Materials
-	icon = county_modifier_building_positive
+	icon = estate_positive
 	build_gold_cost = -0.1
 	district_build_gold_cost = -0.1
 }
@@ -922,14 +927,14 @@ gdp_republic_civic_works_guilds_modifier = { # Civic Works - Endow Artisan Guild
 }
 
 gdp_republic_civic_works_labor_character_modifier = { # Civic Works - Labor contribution reward
-	icon = county_modifier_building_positive
+	icon = estate_positive
 	build_speed = -0.1
 	district_build_speed = -0.1
 	domicile_build_speed = -0.1
 }
 
 gdp_republic_civic_works_materials_character_modifier = { # Civic Works - Materials contribution reward
-	icon = county_modifier_building_positive
+	icon = estate_positive
 	build_gold_cost = -0.1
 	district_build_gold_cost = -0.1
 	domicile_build_gold_cost = -0.1
@@ -1193,7 +1198,7 @@ gdp_trade_post_charity_modifier = {
 	icon = piety_positive
 	monthly_piety_gain_mult = 0.02
 	monthly_dynasty_prestige_mult = 0.01
-	monthly_popular_opinion_change_factor = 0.05
+	monthly_popular_opinion_change_when_below_baseline_mult = 0.05
 
 	scale = {
 		value = gdp_republic_trade_post_modifier_scale_value
@@ -1240,4 +1245,16 @@ gdp_ambition_promote_scheme_bonus_modifier = {
 	stress_loss_per_prestige_level = 0.1
 
 	stacking = yes
+}
+
+gdp_patrician_privileges_modifier = {
+	icon = family_positive
+	monthly_prestige_gain_mult = 0.1
+}
+
+gdp_venetian_supremacy_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+	county_capital_province_size_baseline_add = 50
+	popular_opinion_add = 5
 }

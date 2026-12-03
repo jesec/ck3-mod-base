@@ -1,5 +1,5 @@
 ﻿gg_switch_sides_ongoing = {
-	trigger = { exists = scope:scheme }
+	trigger = { scope:scheme ?= { exists = scheme_owner } }
 	
 	random_events = {
 		chance_to_happen = 20
@@ -11,7 +11,7 @@
 }
 
 gg_claim_leadership_ongoing = {
-	trigger = { exists = scope:scheme }
+	trigger = { scope:scheme ?= { exists = scheme_owner } }
 	
 	random_events = {
 		chance_to_happen = 20
@@ -23,7 +23,7 @@ gg_claim_leadership_ongoing = {
 }
 
 gg_align_undecided_ongoing = {
-	trigger = { exists = scope:scheme }
+	trigger = { scope:scheme ?= { exists = scheme_owner } }
 	
 	random_events = {
 		chance_to_happen = 20
@@ -35,7 +35,7 @@ gg_align_undecided_ongoing = {
 }
 
 gg_replace_ruler_ongoing = {
-	trigger = { exists = scope:scheme }
+	trigger = { scope:scheme ?= { exists = scheme_owner } }
 	
 	random_events = {
 		chance_to_happen = 20

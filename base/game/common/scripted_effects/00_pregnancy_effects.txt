@@ -9,7 +9,6 @@
 
 unmarried_mother_pregnancy_effect = {
 	add_trait_force_tooltip = pregnant
-	add_fornicator_trait_or_nothing_effect = yes
 	hidden_effect = {
 		set_known_bastard_on_pregnancy = yes #The bastard status is already known since the mother is unmarried.
 		if = {
@@ -338,6 +337,7 @@ pregnancy_termination_attempt_effect = {
 			#custom_tooltip = pregnancy_treatment_succeeds_tt
 			show_as_tooltip = {
 				end_pregnancy = yes
+				remove_trait = pregnant
 			}
 			hidden_effect = {
 				trigger_event = {
@@ -353,6 +353,7 @@ pregnancy_termination_attempt_effect = {
 			show_as_tooltip = {
 				end_pregnancy = yes
 				add_trait = ill
+				remove_trait = pregnant
 			}
 			#custom_tooltip = pregnancy_treatment_succeeds_tt
 			#custom_tooltip = pregnancy_treatment_fall_ill_tt
@@ -364,7 +365,12 @@ pregnancy_termination_attempt_effect = {
 			}
 		}
 		100 = { #The pregnancy continues
-			custom_tooltip = pregnancy_treatment_fails_tt	
+			custom_tooltip = pregnancy_treatment_fails_tt
+			if = {
+				limit = { pregnancy_is_bastard = yes }
+				add_fornicator_trait_or_nothing_effect = yes
+			}
+			show_as_tooltip = { add_trait = pregnant }
 			hidden_effect = {
 				trigger_event = {
 					id = pregnancy.2005

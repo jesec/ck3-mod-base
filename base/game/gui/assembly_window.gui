@@ -226,35 +226,7 @@ types AssemblyDataTypes
 								texture = "gfx/interface/colors/grey.dds"
 								mirror = horizontal
 
-								modify_texture = {
-									using = Color_Commerce
-									blend_mode = normal
-									visible = "[ObjectsEqual(GovernmentRepublicWindow.GetAmbitionFromIndex( '(int32)0' ), HouseAspiration.Self)]"
-								}
-
-								modify_texture = {
-									using = Color_Aggrandizement_Bright
-									blend_mode = normal
-									visible = "[ObjectsEqual(GovernmentRepublicWindow.GetAmbitionFromIndex( '(int32)1' ), HouseAspiration.Self)]"
-								}
-
-								modify_texture = {
-									using = Color_Communal
-									blend_mode = normal
-									visible = "[ObjectsEqual(GovernmentRepublicWindow.GetAmbitionFromIndex( '(int32)2' ), HouseAspiration.Self)]"
-								}
-
-								modify_texture = {
-									using = Color_Signorial
-									blend_mode = normal
-									visible = "[ObjectsEqual(GovernmentRepublicWindow.GetAmbitionFromIndex( '(int32)3' ), HouseAspiration.Self)]"
-								}
-
-								modify_texture = {
-									using = Color_Agitation
-									blend_mode = normal
-									visible = "[ObjectsEqual(GovernmentRepublicWindow.GetAmbitionFromIndex( '(int32)4' ), HouseAspiration.Self)]"
-								}
+								using = Modify_Texture_Republic_Ambition_Color								
 							}
 
 							expand = {}
@@ -302,5 +274,38 @@ types AssemblyDataTypes
 				}
 			}
 		}
+	}
+}
+
+template Modify_Texture_Republic_Ambition_Color
+{
+	modify_texture = {
+		using = Color_Commerce
+		blend_mode = normal
+		visible = "[ObjectsEqual(GetHouseAspiration( 'republic_commerce' ), HouseAspiration.Self)]"
+	}
+
+	modify_texture = {
+		using = Color_Aggrandizement_Bright
+		blend_mode = normal
+		visible = "[ObjectsEqual(GetHouseAspiration( 'republic_aggrandizement' ), HouseAspiration.Self)]"
+	}
+
+	modify_texture = {
+		using = Color_Communal
+		blend_mode = normal
+		visible = "[ObjectsEqual(GetHouseAspiration( 'republic_communal' ), HouseAspiration.Self)]"
+	}
+
+	modify_texture = {
+		using = Color_Signorial
+		blend_mode = normal
+		visible = "[ObjectsEqual(GetHouseAspiration( 'republic_signorial' ), HouseAspiration.Self)]"
+	}
+
+	modify_texture = {
+		using = Color_Agitation
+		blend_mode = normal
+		visible = "[ObjectsEqual(GetHouseAspiration( 'republic_agitation' ), HouseAspiration.Self)]"
 	}
 }

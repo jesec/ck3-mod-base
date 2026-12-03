@@ -189,17 +189,14 @@
 				}
 			}
 
-			# ADJUST BASED ON GENDER LAW - MUST GO AT THE END
+			# ADJUST BASED ON GENDER LAW
 			if = {
 				limit = {
 					scope:title.holder.top_liege ?= { has_realm_law = male_preference_law }
 					is_female = yes
 				}
-				multiply = {
-					value = {
-						value = 1
-						subtract = appointment_non_preferred_gender_penalty_value
-					}
+				subtract = {
+					value = appointment_non_preferred_gender_penalty_value
 					desc = appointment_male_preference_desc
 				}
 			}
@@ -208,11 +205,8 @@
 					scope:title.holder.top_liege ?= { has_realm_law = male_only_law }
 					is_female = yes
 				}
-				multiply = {
-					value = {
-						value = 1
-						subtract = appointment_opposite_gender_penalty_value
-					}
+				subtract = {
+					value = appointment_opposite_gender_penalty_value
 					desc = appointment_male_only_desc
 				}
 			}
@@ -221,11 +215,8 @@
 					scope:title.holder.top_liege ?= { has_realm_law = female_preference_law }
 					is_female = no
 				}
-				multiply = {
-					value = {
-						value = 1
-						subtract = appointment_non_preferred_gender_penalty_value
-					}
+				subtract = {
+					value =  appointment_non_preferred_gender_penalty_value
 					desc = appointment_female_preference_desc
 				}
 			}
@@ -234,11 +225,8 @@
 					scope:title.holder.top_liege ?= { has_realm_law = female_only_law }
 					is_female = no
 				}
-				multiply = {
-					value = {
-						value = 1
-						subtract = appointment_opposite_gender_penalty_value
-					}
+				subtract = {
+					value = appointment_opposite_gender_penalty_value
 					desc = appointment_female_only_desc
 				}
 			}

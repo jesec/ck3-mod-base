@@ -60,12 +60,12 @@ base_duel_compare_modifier = {
 
 weight_up_trade_route_by_traded_good_with_category_xp_below_modifier = {
 	modifier = {
-		$MERCHANT$ = { save_temporary_scope_as = merchant_temp }
+		$TITLE$ = { save_temporary_scope_as = company_title_temp }
 		any_traded_good = {
 			any_trade_category = {
 				save_temporary_scope_as = category_temp
 				has_trade_good_category_xp_track = yes
-				"scope:merchant_temp.primary_title.trade_good_category_level(scope:category_temp)" < $BELOW$
+				"scope:company_title_temp.trade_good_category_level(scope:category_temp)" < $BELOW$
 			}
 		}
 		add = $WEIGHT$
@@ -74,11 +74,11 @@ weight_up_trade_route_by_traded_good_with_category_xp_below_modifier = {
 
 weight_up_trade_good_by_category_xp_below_modifier = {
 	modifier = {
-		$MERCHANT$ = { save_temporary_scope_as = merchant_temp }
+		$TITLE$ = { save_temporary_scope_as = company_title_temp }
 		any_trade_category = {
 			save_temporary_scope_as = category_temp
 			has_trade_good_category_xp_track = yes
-			"scope:merchant_temp.primary_title.trade_good_category_level(scope:category_temp)" < $BELOW$
+			"scope:company_title_temp.trade_good_category_level(scope:category_temp)" < $BELOW$
 		}
 		add = $WEIGHT$
 	}

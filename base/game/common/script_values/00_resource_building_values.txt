@@ -98,6 +98,10 @@ tiefutu_iron_need = holding_district_resource_need
 tiefutu_iron_cavalry_mult = 0.03
 castle_wine_need = holding_district_resource_need
 castle_wine_prestige = 0.02
+war_paint_dyes_need = basic_resource_need #Dye need of the tribal military and wanua districts under war_paint_dyes_demand.
+war_paint_maa_damage_mult = 0.025
+dyed_finery_need = rural_resource_need #Dye need of the tribal economy district under dyed_finery_demand.
+dyed_finery_prestige = 0.05
 housing_comfort_need = basic_resource_need #Comfort needs of Housing Districts under the housing_*_demand culture parameters.
 housing_comfort_popular_opinion = 1
 housing_comfort_price_mult = 0.015
@@ -471,6 +475,10 @@ monthly_tax_per_textiles_level = 0.025
 
 textiles_mult_per_oil_need = 0.05
 
+textiles_alum_dyes_need = 5
+textiles_mult_per_alum_dyes_need = 0.05
+textiles_prosperity_per_alum_dyes_need = 0.005
+
 textiles_income_tier_1 = luxuries_resource_tier_1_main_income
 textiles_income_tier_2 = luxuries_resource_tier_2_main_income
 textiles_income_tier_3 = luxuries_resource_tier_3_main_income
@@ -774,11 +782,18 @@ ceramics_dragon_kiln_prosperity_tier_5 = 0.050
 ceramics_dragon_kiln_artisan_tax_per_wood_need = 0.06
 ceramics_dragon_kiln_ceramics_mult_per_wood_need = 0.05
 
-ceramic_tile_workshops_prosperity_per_size_tier_1 = 0.001
-ceramic_tile_workshops_prosperity_per_size_tier_2 = 0.002
-ceramic_tile_workshops_prosperity_per_size_tier_3 = 0.003
-ceramic_tile_workshops_prosperity_per_size_tier_4 = 0.004
-ceramic_tile_workshops_prosperity_per_size_tier_5 = 0.005
+#Potters' Guild
+guild_ceramics_output_per_need = 15
+guild_ceramics_glaze_need = 5
+guild_ceramics_mult_per_glaze_need = 0.08
+guild_ceramics_fuel_need = 5
+guild_ceramics_mult_per_fuel_need = 0.05
+
+ceramic_tile_workshops_prosperity_per_size_tier_1 = 0.005
+ceramic_tile_workshops_prosperity_per_size_tier_2 = 0.01
+ceramic_tile_workshops_prosperity_per_size_tier_3 = 0.015
+ceramic_tile_workshops_prosperity_per_size_tier_4 = 0.02
+ceramic_tile_workshops_prosperity_per_size_tier_5 = 0.025
 ceramic_tile_workshops_district_cost_per_ceramics_need = -0.02
 
 fritware_workshops_artisan_tax_per_ceramics_need = 0.04
@@ -830,7 +845,6 @@ quilting_workshop_income_tier_2 = 0.10
 quilting_workshop_income_tier_3 = 0.15
 quilting_workshop_income_tier_4 = 0.20
 quilting_workshop_income_tier_5 = 0.25
-quilting_workshop_maa_maintenance_per_cotton_need = -0.02
 
 #Cottonseed Mill
 cottonseed_mill_cotton_mult_tier_1 = 0.05
@@ -998,6 +1012,32 @@ naphta_pit_medicaments_tier_3 = 30
 naphta_pit_medicaments_tier_4 = 40
 naphta_pit_medicaments_tier_5 = 50
 
+#Tunneler's Guild
+tunnelers_guild_income_tier_1 = resource_tier_1_main_income
+tunnelers_guild_income_tier_2 = resource_tier_2_main_income
+tunnelers_guild_income_tier_3 = resource_tier_3_main_income
+tunnelers_guild_income_tier_4 = resource_tier_4_main_income
+tunnelers_guild_income_tier_5 = resource_tier_5_main_income
+
+#Bowyer's Workshop
+bowyers_workshop_income_tier_1 = resource_tier_1_main_income
+bowyers_workshop_income_tier_2 = resource_tier_2_main_income
+bowyers_workshop_income_tier_3 = resource_tier_3_main_income
+bowyers_workshop_income_tier_4 = resource_tier_4_main_income
+bowyers_workshop_income_tier_5 = resource_tier_5_main_income
+
+#Harvest Levy
+harvest_levy_agricultural_tax_per_cereals_need = 0.05
+
+#Growers' Levy
+growers_levy_agricultural_tax_per_comforts_need = 0.05
+
+#Fisherman's Levy
+fishermans_levy_maritime_tax_per_fish_need = 0.05
+
+#Plantation Levy
+plantation_levy_agricultural_tax_per_luxury_consumption_need = 0.05
+
 ##### Flax #####
 
 #80% of tier_N_main_resource
@@ -1111,6 +1151,13 @@ noble_hunting_lodges_prestige_tier_3 = 0.06
 noble_hunting_lodges_prestige_tier_4 = 0.08
 noble_hunting_lodges_prestige_tier_5 = 0.10
 noble_hunting_lodges_prestige_per_furs_need = 0.02
+
+#Trackers' Lodge
+trackers_lodge_income_tier_1 = resource_tier_1_main_income
+trackers_lodge_income_tier_2 = resource_tier_2_main_income
+trackers_lodge_income_tier_3 = resource_tier_3_main_income
+trackers_lodge_income_tier_4 = resource_tier_4_main_income
+trackers_lodge_income_tier_5 = resource_tier_5_main_income
 
 ##### Gems #####
 
@@ -1344,6 +1391,13 @@ minor_iron_output_1 = 25
 minor_iron_output_2 = 50
 minor_iron_output_3 = 75
 
+#Harness Forge
+harness_forge_income_tier_1 = resource_tier_1_main_income
+harness_forge_income_tier_2 = resource_tier_2_main_income
+harness_forge_income_tier_3 = resource_tier_3_main_income
+harness_forge_income_tier_4 = resource_tier_4_main_income
+harness_forge_income_tier_5 = resource_tier_5_main_income
+
 ##### Ivory #####
 
 #Minor Ivory
@@ -1418,6 +1472,12 @@ perfumery_income_tier_4 = resource_tier_4_main_income
 perfumery_income_tier_5 = resource_tier_5_main_income
 perfumery_artisan_tax_per_medicaments_need = 0.05
 perfumery_incense_output_per_medicaments_need = 10
+
+#Apothecaries' Guild
+guild_apothecaries_medicaments_output_per_need = 20
+guild_apothecaries_luxury_consumption_need = 15
+guild_apothecaries_incense_output_per_need = 20
+guild_apothecaries_incense_artisan_tax = good_artisan_building_tax_tier_1
 
 #Stupefactives Apothecary
 stupefactives_apothecary_income_tier_1 = resource_tier_1_main_income
@@ -1943,6 +2003,9 @@ tartar_collector_income_tier_5 = 0.25
 tartar_collector_alum_output_per_wine_need = 10
 tartar_collector_artisan_tax_per_wine_need = 0.05
 
+#Soldiers' Feast Hall
+soldiers_feast_hall_agricultural_tax_per_wine_need = 0.05
+
 ##### Wood #####
 
 wood_tier_1_main_income = resource_tier_1_main_income
@@ -1998,6 +2061,9 @@ monthly_tax_per_glass_level = 0.05
 lacquerware_output_per_wood = 10
 lacquerware_mult_per_dyes = 0.1 #50%
 monthly_tax_per_lacquerware_level = 0.05
+guild_lacquerware_output_per_need = 15
+guild_lacquerware_dyes_need = 5
+guild_lacquerware_mult_per_dyes_need = 0.1
 
 hunting_lodges_income_tier_1 = resource_tier_1_main_income
 hunting_lodges_income_tier_2 = resource_tier_2_main_income

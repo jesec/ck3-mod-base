@@ -465,3 +465,116 @@ GetTopLiegeRiteLine = {
 		localization_key = FAITHS_MAP_MODE_TOOLTIP_TOP_LIEGE_RITE
 	}
 }
+
+GetClericalRegionArticle = {
+	type = character
+
+	text = {
+		trigger = { religion = religion:christianity_religion }
+		localization_key = ARCHDIOCESE_ARTICLE
+	}
+
+	text = {
+		trigger = { religion != religion:christianity_religion }
+		localization_key = CLERICAL_REGION_ARTICLE
+	}
+}
+
+GetClericalRegionConcept = {
+	type = character
+
+	text = {
+		trigger = { religion = religion:christianity_religion }
+		localization_key = ARCHDIOCESE_CONCEPT
+	}
+
+	text = {
+		trigger = { religion != religion:christianity_religion }
+		localization_key = CLERICAL_REGION_CONCEPT
+	}
+}
+
+GetClericalRegionConceptPlural = {
+	parent = GetClericalRegionConcept
+	suffix = "_PLURAL"
+}
+
+GetClericalRegionConceptPossessive = {
+	parent = GetClericalRegionConcept
+	suffix = "_POSSESSIVE"
+}
+
+GetClericalRegion = {
+	type = character
+
+	text = {
+		trigger = { religion = religion:christianity_religion }
+		localization_key = game_concept_archdiocese
+	}
+
+	text = {
+		trigger = { religion != religion:christianity_religion }
+		localization_key = game_concept_clerical_region
+	}
+}
+
+GetClericalRegionPlural = {
+	parent = GetClericalRegion
+	suffix = "s"
+}
+
+GetClericalRegionPossessive = {
+	parent = GetClericalRegion
+	suffix = "_possessive"
+}
+
+GetCoCHeadOfFaithRiteConcept = {
+	type = character
+
+	text = {
+		trigger = {
+			exists = faith.religious_head
+		}
+		localization_key = CARDINALS_VIEW_HEAD_OF_FAITH
+	}
+	text = {
+		trigger = {
+			NOT = { exists = faith.religious_head }
+		}
+		localization_key = CARDINALS_VIEW_HEAD_OF_RITE
+	}
+}
+
+GetCoCHeadOfFaithRite = {
+	type = character
+
+	text = {
+		trigger = {
+			exists = faith.religious_head
+		}
+		localization_key = game_concept_head_of_faith
+	}
+	text = {
+		trigger = {
+			NOT = { exists = faith.religious_head }
+		}
+		localization_key = game_concept_head_of_rite
+	}
+}
+
+# Province scope: the brewery behind pam_sf_monastic_brewery_province_trigger, with the millet brewery's regional names
+GetPamChurchAleBrewery = {
+	type = province
+
+	text = { trigger = { has_building_or_higher = beer_brewery_1 } localization_key = beer_brewery }
+	text = { trigger = { has_building_or_higher = cider_brewery_1 } localization_key = cider_brewery }
+	text = { trigger = { has_building_or_higher = mead_brewery_1 } localization_key = mead_brewery }
+	text = { trigger = { has_building_or_higher = millet_brewery_1 geographical_region = world_middle_east } localization_key = boza_brewery }
+	text = { trigger = { has_building_or_higher = millet_brewery_1 geographical_region = world_europe_east } localization_key = braga_brewery }
+	text = { trigger = { has_building_or_higher = millet_brewery_1 geographical_region = world_asia_east } localization_key = jiu_brewery }
+	text = { trigger = { has_building_or_higher = millet_brewery_1 } localization_key = millet_brewery }
+	text = { trigger = { has_building_or_higher = brewers_guild_1 } localization_key = brewers_guild }
+
+	# Safety fallback so the name never resolves empty.
+	text = { localization_key = beer_brewery fallback = yes }
+}

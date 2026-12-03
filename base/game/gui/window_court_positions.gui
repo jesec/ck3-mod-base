@@ -1305,6 +1305,198 @@
 
 		expand = {}
 	}
+
+	type court_position_footer_vbox = vbox
+	{
+		block "court_position_type" {}
+		datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+
+		layoutpolicy_horizontal = expanding
+		margin = { 0 4 }
+
+		vbox_generic_object_card = {
+			name = "court_position_card"
+			datacontext = "[CourtPosition.GetEmployee]"
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "header_properties"
+			{
+				layoutpolicy_horizontal = expanding
+				margin = { 10 10 }
+			}
+
+			blockoverride "header_pre_contents"
+			{
+				icon = {
+					name = "court_position_icon"
+					size = { 50 50 }
+					texture = "[CourtPositionType.GetIcon]"
+				}
+			}
+
+			blockoverride "header_top_contents"
+			{
+				text_single = {
+					autoresize = no
+					size = { 100% 100% }
+
+					text = "[CourtPositionType.CalcTriggeredNameNoTooltip( GetPlayer.Self )]"
+					default_format = "#high"
+
+					using = Font_Size_Medium
+					align = nobaseline
+
+					parentanchor = vcenter|left
+				}
+			}
+
+			blockoverride "header_bottom_properties"
+			{
+				layoutpolicy_horizontal = expanding
+				visible = "[Character.IsValid]"
+			}
+
+			blockoverride "header_bottom_contents"
+			{
+				text_single = {
+					autoresize = no
+					size = { 100% 100% }
+
+					text = "[Character.GetShortUINameNoTooltipNoFormat]"
+					default_format = "#weak"
+
+					using = Font_Size_Small
+					align = nobaseline
+
+					parentanchor = vcenter|left
+				}
+			}
+
+			blockoverride "header_post_contents"
+			{
+				using = GenericObjectCardDefaultHeaderPostProperties
+
+				text_single = {
+					visible = "[CourtPosition.IsValid]"
+					text = "[CourtPosition.GetEmployerSalaryText]"
+					tooltip = "[CourtPosition.GetEmployerSalaryBreakdownTooltip]"
+					align = nobaseline
+				}
+			}
+
+			blockoverride "card_contents"
+			{
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 10 10 }
+					spacing = 15
+
+					portrait_head_small = {
+						name = "court_position_portrait"
+
+						blockoverride "portrait_button"
+						{
+							block "appoint_onclick" {}
+							enabled = "[Or( Character.IsValid, CourtPositionType.CanHirePosition( GetPlayer ) )]"
+
+							icon_flat_standard_gold = {
+								visible = "[And( Not( Character.IsValid ), CourtPositionType.CanHirePosition( GetPlayer ) )]"
+								parentanchor = center
+								size = { 30 30 }
+
+								texture = "gfx/interface/icons/flat_icons/plus.dds"
+							}
+						}
+
+						blockoverride "portrait_button_template_tooltip"
+						{
+							tooltipwidget = {
+								court_position_type_tooltip = {
+									datacontext = "[GetPlayer]"
+									blockoverride "title_text_inner" {
+										text = "[CourtPositionType.CalcTriggeredNameNoTooltip( GetPlayer.Self )]"
+									}
+									blockoverride "filled_position_tooltip_visibility" {
+										visible = no
+									}
+									blockoverride "time_of_service" {}
+									blockoverride "enable_task_button" {}
+								}
+							}
+						}
+
+						blockoverride "portrait_button_no_character_text"
+						{
+							text = ""
+						}
+					}
+
+					vbox = {
+						visible = "[Character.IsValid]"
+						layoutpolicy_vertical = expanding
+						spacing = 4
+
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							text = "[AddLocalizationIf( CourtPosition.IsValid, 'MODIFIER_BULLET' )][AddLocalizationIf( CourtPosition.IsValid, 'COURT_POSITION_aptitude_description_position' )]"
+							max_width = 250
+							align = nobaseline
+
+							tooltipwidget = {
+								court_position_aptitude_breakdown_tooltip = {
+									datacontext = "[CourtPosition.GetAptitudeTooltip]"
+
+									blockoverride "header_text" {
+										text = COURT_POSITION_aptitude_description_position
+									}
+
+									blockoverride "modifier_list" {
+										text = "[CourtPosition.GetEmployerBonuses]"
+									}
+								}
+							}
+						}
+
+						text_multi = {
+							name = "court_position_effects"
+							visible = "[Not( StringIsEmpty( CourtPosition.GetEmployerBonuses ) )]"
+							layoutpolicy_horizontal = expanding
+							text = "[CourtPosition.GetEmployerBonuses]"
+							autoresize = yes
+							max_width = 250
+						}
+
+						expand = {}
+					}
+
+					expand = {}
+
+					vbox = {
+						layoutpolicy_vertical = expanding
+
+						expand = {}
+
+						dynamicgridbox = {
+							name = "court_position_tasks"
+							datamodel = "[CourtPositionType.GetTasks]"
+
+							datamodel_wrap = 4
+							flipdirection = yes
+							ignoreinvisible = yes
+
+							item = {
+								widget_court_position_task = {
+									visible = "[CourtPositionTaskType.IsShown( GetPlayer )]"
+									size = { 40 40 }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }
 
 template court_position_tooltip_text_format

@@ -148,7 +148,7 @@ is_interesting_entrepot_good_trigger = {
 
 # A distant silk road market
 is_rumourable_entrepot_market_trigger = {
-	trade_market_owner.title_province ?= {
+	trade_market_capital.title_province ?= {
 		squared_distance = {
 			target = $MERCHANT$.domicile.domicile_location
 			value > squared_distance_medium
@@ -184,14 +184,36 @@ has_active_trade_opportunity_scheme_trigger = {
 }
 
 gdp_trade_opportunity_market_on_route_destination_available_trigger = {
-	trade_market_owner.title_province = {
+	trade_market_capital.title_province = {
 		gdp_trade_opportunity_location_available_trigger = { MERCHANT = $MERCHANT$ }
+	}
+}
+
+# Scope: province
+# Patricians should not get trade opportunities inside their own realm, or their liege's realm if unlanded
+gdp_contract_location_outside_own_realm_trigger = {
+	NOT = {
+		county.holder ?= {
+			OR = {
+				this = $MERCHANT$
+				target_is_liege_or_above = $MERCHANT$
+				AND = {
+					$MERCHANT$ = { gdp_is_unlanded_patrician_trigger = yes }
+					exists = $MERCHANT$.liege
+					OR = {
+						this = $MERCHANT$.liege
+						target_is_liege_or_above = $MERCHANT$.liege
+					}
+				}
+			}
+		}
 	}
 }
 
 # Scope: province
 gdp_trade_opportunity_location_available_trigger = {
 	save_temporary_scope_as = trade_opportunity_location_check
+	gdp_contract_location_outside_own_realm_trigger = { MERCHANT = $MERCHANT$ }
 	$MERCHANT$ = {
 		NOT = {
 			any_character_task_contract = {
@@ -199,6 +221,21 @@ gdp_trade_opportunity_location_available_trigger = {
 				task_contract_location = scope:trade_opportunity_location_check
 			}
 		}
+	}
+}
+
+# Patricians have no company purpose, so they take these without one
+gdp_support_guilds_purpose_trigger = {
+	OR = {
+		has_realm_law = company_purpose_artisan
+		gdp_is_patrician_trigger = yes
+	}
+}
+
+gdp_seek_debtors_purpose_trigger = {
+	OR = {
+		has_realm_law = company_purpose_creditor
+		gdp_is_patrician_trigger = yes
 	}
 }
 
@@ -334,7 +371,12 @@ gdp_market_competitiveness_contested_trigger = {
 			MARKET = scope:contested_market_temp
 		}
 	}
-	NOR = {
+	NOT = { gdp_market_monopoly_blocks_competition_trigger = { ROUTE_OWNER = $ROUTE_OWNER$ } }
+}
+
+# this = trade market with a complete monopoly, or one $ROUTE_OWNER$ holds a monopoly over
+gdp_market_monopoly_blocks_competition_trigger = {
+	OR = {
 		has_complete_trade_monopoly = yes
 		any_trade_monopoly_for_market = {
 			OR = {
@@ -349,6 +391,17 @@ gdp_market_competitiveness_contested_trigger = {
 					confederation_owner ?= $ROUTE_OWNER$.confederation
 				}
 			}
+		}
+	}
+}
+
+# this = character competing over a new monopoly in $MARKET$: any trader for a complete one, else one trading $CATEGORY$ through it
+gdp_trade_monopoly_competitor_trigger = {
+	trigger_if = {
+		limit = { NOT = { $IS_COMPLETE$ = yes } }
+		any_trade_route = {
+			any_trade_market_on_route = { this = $MARKET$ }
+			any_traded_good = { has_category = $CATEGORY$ }
 		}
 	}
 }
@@ -525,7 +578,7 @@ merchant_has_patron_or_below_trigger = {
 	custom_tooltip = {
 		text = merchant_charter_patron_or_liege_or_above
 		government_has_flag = government_is_merchant
-		exists = scope:patron_temp
+		exists = $PATRON$
 		suzerain ?= {
 			OR = {
 				this = scope:patron_temp
@@ -1201,7 +1254,7 @@ has_fitting_rank_for_company_size = {
 
 # Province scope. Merchant companies can only move to Market Capitals.
 gdp_is_market_capital_province_trigger = {
-	barony ?= { this = trade_market.trade_market_owner }
+	barony ?= { this = trade_market.trade_market_capital }
 }
 
 merchant_move_company_size_trigger = {
@@ -1499,6 +1552,36 @@ is_purchasable_title_trigger = {
 	}
 }
 
+# this = seller. Merchants need the top liege's permission to purchase land in these realms
+gdp_merchant_land_purchase_requires_permission_trigger = {
+	OR = {
+		government_has_flag = government_is_administrative
+		government_has_flag = government_is_japan_administrative
+		government_has_flag = government_is_japan_feudal
+		government_has_flag = government_is_celestial
+		government_has_flag = government_is_meritocratic
+		top_liege = {
+			OR = {
+				government_has_flag = government_is_administrative
+				government_has_flag = government_is_japan_administrative
+				government_has_flag = government_is_japan_feudal
+				government_has_flag = government_is_celestial
+				government_has_flag = government_is_meritocratic
+			}
+		}
+	}
+}
+
+# Permission is granted by merchant_request_land_purchase_permission_interaction and lasts while $RULER$ is top liege
+gdp_merchant_has_land_purchase_permission_trigger = {
+	$MERCHANT$ = {
+		is_target_in_variable_list = {
+			name = gdp_merchant_land_purchase_permission
+			target = $RULER$
+		}
+	}
+}
+
 # Expertise is stored on the company title, not the primary title.
 gdp_has_trade_expertise_access_trigger = {
 	government_allows = profit_trade_routes
@@ -1544,45 +1627,25 @@ gdp_tgf_fledgling_in_category_trigger = {
 
 # this = trade market with an origin county, where $ROUTE$ buys one of its traded goods
 gdp_tgf_route_buys_here_trigger = {
-	save_temporary_scope_as = tgf_core_market_temp
-	exists = trade_market_owner.title_province.county
-	$ROUTE$ = {
-		any_traded_good = {
-			save_temporary_scope_as = tgf_core_good_temp
-			$ROUTE$ = {
-				is_buying_trade_good_in_market = {
-					trade_market = scope:tgf_core_market_temp
-					trade_good_type = scope:tgf_core_good_temp
-				}
-			}
-		}
+	gdp_tgf_filtered_buy_market_trigger = {
+		ROUTE = $ROUTE$
+		FILTER = always
 	}
 }
 
 # this = trade market with an origin county, where $ROUTE$ sells one of its traded goods
 gdp_tgf_route_sells_here_trigger = {
-	save_temporary_scope_as = tgf_core_market_temp
-	exists = trade_market_owner.title_province.county
-	$ROUTE$ = {
-		any_traded_good = {
-			save_temporary_scope_as = tgf_core_good_temp
-			$ROUTE$ = {
-				is_selling_trade_good_in_market = {
-					trade_market = scope:tgf_core_market_temp
-					trade_good_type = scope:tgf_core_good_temp
-				}
-			}
-		}
+	gdp_tgf_filtered_sell_market_trigger = {
+		ROUTE = $ROUTE$
+		FILTER = always
 	}
 }
 
 # this = trade market whose holder is an available adult AI other than root. Expects root = the merchant
 gdp_tgf_stranger_holder_market_trigger = {
 	trade_market_owner ?= {
-		holder ?= {
-			NOT = { this = root }
-			is_physically_able_ai_adult = yes
-		}
+		NOT = { this = root }
+		is_physically_able_ai_adult = yes
 	}
 }
 
@@ -1608,7 +1671,7 @@ gdp_tgf_valid_rival_trigger = {
 # Expects root = the merchant
 gdp_tgf_fledgling_buy_market_trigger = {
 	save_temporary_scope_as = tgf_fledgling_market_temp
-	exists = trade_market_owner.title_province.county
+	exists = trade_market_capital.title_province.county
 	$ROUTE$ = {
 		any_traded_good = {
 			save_temporary_scope_as = tgf_fledgling_good_temp
@@ -1643,7 +1706,7 @@ gdp_tgf_category_buy_route_trigger = {
 # this = trade market where $ROUTE$ buys a good of thematic category $CATEGORY$
 gdp_tgf_category_buy_market_trigger = {
 	save_temporary_scope_as = tgf_catbuy_market_temp
-	exists = trade_market_owner.title_province.county
+	exists = trade_market_capital.title_province.county
 	$ROUTE$ = {
 		any_traded_good = {
 			any_trade_category = { this = trade_good_category:$CATEGORY$ }
@@ -1673,7 +1736,7 @@ gdp_tgf_category_sell_route_trigger = {
 # this = trade market where $ROUTE$ sells a good of thematic category $CATEGORY$
 gdp_tgf_category_sell_market_trigger = {
 	save_temporary_scope_as = tgf_catsell_market_temp
-	exists = trade_market_owner.title_province.county
+	exists = trade_market_capital.title_province.county
 	$ROUTE$ = {
 		any_traded_good = {
 			any_trade_category = { this = trade_good_category:$CATEGORY$ }
@@ -1682,6 +1745,66 @@ gdp_tgf_category_sell_market_trigger = {
 				is_selling_trade_good_in_market = {
 					trade_market = scope:tgf_catsell_market_temp
 					trade_good_type = scope:tgf_catsell_good_temp
+				}
+			}
+		}
+	}
+}
+
+# Find a trade route that buys a filtered good in a market
+gdp_tgf_filtered_buy_route_trigger = {
+	is_commission_route = no
+	save_temporary_scope_as = tgf_filterbuy_route_temp
+	any_trade_market_on_route = {
+		gdp_tgf_filtered_buy_market_trigger = {
+			ROUTE = scope:tgf_filterbuy_route_temp
+			FILTER = $FILTER$
+		}
+	}
+}
+
+# Find a trade market where the trade route buys a filtered good
+gdp_tgf_filtered_buy_market_trigger = {
+	save_temporary_scope_as = tgf_filterbuy_market_temp
+	exists = trade_market_capital.title_province.county
+	$ROUTE$ = {
+		any_traded_good = {
+			$FILTER$ = yes
+			save_temporary_scope_as = tgf_filterbuy_good_temp
+			$ROUTE$ = {
+				is_buying_trade_good_in_market = {
+					trade_market = scope:tgf_filterbuy_market_temp
+					trade_good_type = scope:tgf_filterbuy_good_temp
+				}
+			}
+		}
+	}
+}
+
+# Find a trade route that sells a filtered good in a market
+gdp_tgf_filtered_sell_route_trigger = {
+	is_commission_route = no
+	save_temporary_scope_as = tgf_filtersell_route_temp
+	any_trade_market_on_route = {
+		gdp_tgf_filtered_sell_market_trigger = {
+			ROUTE = scope:tgf_filtersell_route_temp
+			FILTER = $FILTER$
+		}
+	}
+}
+
+# Find a trade market where the trade route sells a filtered good
+gdp_tgf_filtered_sell_market_trigger = {
+	save_temporary_scope_as = tgf_filtersell_market_temp
+	exists = trade_market_capital.title_province.county
+	$ROUTE$ = {
+		any_traded_good = {
+			$FILTER$ = yes
+			save_temporary_scope_as = tgf_filtersell_good_temp
+			$ROUTE$ = {
+				is_selling_trade_good_in_market = {
+					trade_market = scope:tgf_filtersell_market_temp
+					trade_good_type = scope:tgf_filtersell_good_temp
 				}
 			}
 		}
@@ -1718,7 +1841,7 @@ gdp_tgf_good_sell_route_trigger = {
 # this = trade market where $ROUTE$ sells $GOOD$
 gdp_tgf_good_sell_market_trigger = {
 	save_temporary_scope_as = tgf_goodsell_market_temp
-	exists = trade_market_owner.title_province.county
+	exists = trade_market_capital.title_province.county
 	$ROUTE$ = {
 		is_selling_trade_good_in_market = {
 			trade_market = scope:tgf_goodsell_market_temp
@@ -1763,14 +1886,14 @@ gdp_tgf_good_buy_pool_route_trigger = {
 # this = trade market where $ROUTE$ buys $GOOD$ and the local pool holds an adult commoner
 gdp_tgf_good_buy_pool_market_trigger = {
 	save_temporary_scope_as = tgf_goodbuy_market_temp
-	exists = trade_market_owner.title_province.county
+	exists = trade_market_capital.title_province.county
 	$ROUTE$ = {
 		is_buying_trade_good_in_market = {
 			trade_market = scope:tgf_goodbuy_market_temp
 			trade_good_type = trade_good_type:$GOOD$
 		}
 	}
-	trade_market_owner.title_province = {
+	trade_market_capital.title_province = {
 		save_temporary_scope_as = tgf_goodbuy_province_temp
 		any_pool_character = {
 			province = scope:tgf_goodbuy_province_temp
@@ -1784,7 +1907,7 @@ gdp_tgf_good_buy_pool_market_trigger = {
 # this = trade market where $ROUTE$ buys $GOOD$
 gdp_tgf_good_buy_market_trigger = {
 	save_temporary_scope_as = tgf_goodbuy_market_temp
-	exists = trade_market_owner.title_province.county
+	exists = trade_market_capital.title_province.county
 	$ROUTE$ = {
 		is_buying_trade_good_in_market = {
 			trade_market = scope:tgf_goodbuy_market_temp
@@ -1811,7 +1934,7 @@ gdp_tgf_good_sell_pool_market_trigger = {
 		ROUTE = $ROUTE$
 		GOOD = $GOOD$
 	}
-	trade_market_owner.title_province = {
+	trade_market_capital.title_province = {
 		save_temporary_scope_as = tgf_goodsell_province_temp
 		any_pool_character = {
 			province = scope:tgf_goodsell_province_temp
@@ -1830,10 +1953,202 @@ gdp_tgf_not_livestock_good_trigger = {
 	}
 }
 
+# Trade goods kept in a sack, crate, barrel or vessel a child can reasonably peer into (or livestock)
+gdp_tgf_good_fits_peering_trigger = {
+	OR = {
+		this = trade_good_type:trade_good_grain
+		this = trade_good_type:trade_good_millet
+		this = trade_good_type:trade_good_rice
+		this = trade_good_type:trade_good_fruit
+		this = trade_good_type:trade_good_tea
+		this = trade_good_type:trade_good_sugar
+		this = trade_good_type:trade_good_spices
+		this = trade_good_type:trade_good_salt
+		this = trade_good_type:trade_good_alum
+		this = trade_good_type:trade_good_dyes
+		this = trade_good_type:trade_good_incense
+		this = trade_good_type:trade_good_medicaments
+		this = trade_good_type:trade_good_amber
+		this = trade_good_type:trade_good_ivory
+		this = trade_good_type:trade_good_fish
+		this = trade_good_type:trade_good_beer
+		this = trade_good_type:trade_good_wine
+		this = trade_good_type:trade_good_oil
+		this = trade_good_type:trade_good_honey
+		this = trade_good_type:trade_good_ceramics
+		this = trade_good_type:trade_good_glass
+		this = trade_good_type:trade_good_lacquerware
+		this = trade_good_type:trade_good_horses
+		this = trade_good_type:trade_good_cattle
+	}
+}
+
+# Goods carried in crates that can be imitated
+gdp_tgf_good_fits_imitator_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_wood
+		this = trade_good_type:trade_good_stone
+		this = trade_good_type:trade_good_beer
+		this = trade_good_type:trade_good_wine
+		this = trade_good_type:trade_good_oil
+		this = trade_good_type:trade_good_honey
+	}
+}
+
+# It's hardly an eye-catching thing to find a book in a shipment of books
+gdp_tgf_good_fits_handbook_trigger = {
+	this != trade_good_type:trade_good_books_paper
+}
+
+# A trade good a seller can reasonably hold out a unit of in their hand (in a category root is still fledgling in)
+gdp_tgf_good_fits_sample_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_wood
+		this = trade_good_type:trade_good_stone
+		this = trade_good_type:trade_good_jade
+		this = trade_good_type:trade_good_fish
+		this = trade_good_type:trade_good_beer
+		this = trade_good_type:trade_good_wine
+		this = trade_good_type:trade_good_wool
+		this = trade_good_type:trade_good_cotton
+		this = trade_good_type:trade_good_flax
+		this = trade_good_type:trade_good_hemp
+		this = trade_good_type:trade_good_ceramics
+		this = trade_good_type:trade_good_glass
+		this = trade_good_type:trade_good_lacquerware
+	}
+	trade_good_need_category = { save_temporary_scope_as = tgf_fledgling_cat_temp }
+	root = {
+		gdp_tgf_fledgling_in_category_trigger = { CATEGORY = scope:tgf_fledgling_cat_temp }
+	}
+}
+
+# Trade goods that can reasonably be broken up and sold to the poor piecemeal
+gdp_tgf_good_fits_handful_trigger = {
+	OR = {
+		this = trade_good_type:trade_good_grain
+		this = trade_good_type:trade_good_millet
+		this = trade_good_type:trade_good_rice
+		this = trade_good_type:trade_good_meat
+		this = trade_good_type:trade_good_fish
+		this = trade_good_type:trade_good_cheese
+		this = trade_good_type:trade_good_fruit
+		this = trade_good_type:trade_good_salt
+		this = trade_good_type:trade_good_sugar
+		this = trade_good_type:trade_good_spices
+		this = trade_good_type:trade_good_tea
+		this = trade_good_type:trade_good_incense
+		this = trade_good_type:trade_good_medicaments
+		this = trade_good_type:trade_good_wool
+		this = trade_good_type:trade_good_cotton
+		this = trade_good_type:trade_good_flax
+		this = trade_good_type:trade_good_hemp
+		this = trade_good_type:trade_good_dyes
+		this = trade_good_type:trade_good_alum
+	}
+}
+
+# Random logs and rocks hardly make for nice display items in your halls...
+gdp_tgf_good_fits_display_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_stone
+		this = trade_good_type:trade_good_wood
+	}
+}
+
+# Trade goods packed in sacks, bales or crates, that can split on the road
+gdp_tgf_good_fits_packing_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_horses
+		this = trade_good_type:trade_good_cattle
+		this = trade_good_type:trade_good_iron
+		this = trade_good_type:trade_good_copper
+		this = trade_good_type:trade_good_silver
+		this = trade_good_type:trade_good_gold
+		this = trade_good_type:trade_good_stone
+	}
+}
+
+# A trade good possible to swim in (or a hoard of precious metal for that Scrooge McDuck reference)
+gdp_tgf_good_fits_swim_trigger = {
+	OR = {
+		this = trade_good_type:trade_good_grain
+		this = trade_good_type:trade_good_millet
+		this = trade_good_type:trade_good_rice
+		this = trade_good_type:trade_good_tea
+		this = trade_good_type:trade_good_spices
+		this = trade_good_type:trade_good_gems
+		this = trade_good_type:trade_good_amber
+		this = trade_good_type:trade_good_incense
+		this = trade_good_type:trade_good_alum
+		this = trade_good_type:trade_good_cotton
+		this = trade_good_type:trade_good_wool
+		this = trade_good_type:trade_good_flax
+		this = trade_good_type:trade_good_silk
+		this = trade_good_type:trade_good_salt
+		this = trade_good_type:trade_good_sugar
+		this = trade_good_type:trade_good_hemp
+		this = trade_good_type:trade_good_gold
+		this = trade_good_type:trade_good_silver
+	}
+}
+
+# A sensible trade good to keep (no matter how much it'd be hilarious to keep the first salami you ever made)
+gdp_tgf_good_fits_keepsake_trigger = {
+	OR = {
+		this = trade_good_type:trade_good_silver
+		this = trade_good_type:trade_good_gold
+		this = trade_good_type:trade_good_iron
+		this = trade_good_type:trade_good_copper
+		this = trade_good_type:trade_good_gems
+		this = trade_good_type:trade_good_amber
+		this = trade_good_type:trade_good_jade
+		this = trade_good_type:trade_good_ivory
+		this = trade_good_type:trade_good_glass
+		this = trade_good_type:trade_good_jewelry
+		this = trade_good_type:trade_good_ceramics
+		this = trade_good_type:trade_good_lacquerware
+		this = trade_good_type:trade_good_silk
+		this = trade_good_type:trade_good_furs
+		this = trade_good_type:trade_good_leather
+		this = trade_good_type:trade_good_books_paper
+	}
+}
+
+# No goods that perish quickly
+gdp_tgf_good_fits_flood_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_fruit
+		this = trade_good_type:trade_good_beer
+	}
+}
+
+# Trade goods raised by herders rather than grown on fields
+gdp_tgf_good_fits_herded_trigger = {
+	OR = {
+		trade_good_need_category = { this = trade_good_category:trade_category_beasts_of_burden }
+		this = trade_good_type:trade_good_wool
+	}
+}
+
+# Trade goods brought in by hunters
+gdp_tgf_good_fits_hunted_trigger = {
+	OR = {
+		this = trade_good_type:trade_good_furs
+		this = trade_good_type:trade_good_ivory
+	}
+}
+
+# While I actually know a person that would finish an entire bottle of olive oil in a day, that behaviour is deranged and should not be promoted
+gdp_tgf_good_fits_tasting_trigger = {
+	any_trade_category = { this = trade_good_category:trade_category_comforts }
+	this != trade_good_type:trade_good_oil
+}
+
 # this = trade market where $ROUTE$ sells a good and the local pool holds an adult to broker it
 gdp_tgf_broker_market_trigger = {
 	gdp_tgf_route_sells_here_trigger = { ROUTE = $ROUTE$ }
-	trade_market_owner.title_province = {
+	trade_market_capital.title_province = {
 		save_temporary_scope_as = tgf_broker_province_temp
 		any_pool_character = {
 			province = scope:tgf_broker_province_temp
@@ -1939,29 +2254,18 @@ disrupt_charter_trade_opportunity_target_trigger = {
 	NOT = { this = $SCHEME_OWNER$ }
 	is_landless_merchant = yes
 	save_temporary_scope_as = disruptee_temp
-	$SCHEME_OWNER$ = {
-		any_trade_route = {
-			has_trader = yes
-			any_trade_market_on_route = {
-				any_character_in_market = { this = scope:disruptee_temp }
-			}
-		}
-	}
-	disrupt_charter_trade_opportunity_target_valid_trigger = { SCHEME_OWNER = $SCHEME_OWNER$ }
-}
-
-disrupt_charter_trade_opportunity_target_valid_trigger = {
-	NOT = { this = $SCHEME_OWNER$ }
-	is_landless_merchant = yes
+	# must have actual Charter
 	merchant_has_charter_from_patron_trigger = {
 		EQUIPPED = no
-		INCLUDE_FORGERIES = yes
+		INCLUDE_FORGERIES = no
 	}
-	OR = {
-		suzerain.top_liege = $SCHEME_OWNER$.suzerain.top_liege
-		gdp_merchant_diplo_range_trigger = {
-			TARGET = this
-			MERCHANT = $SCHEME_OWNER$
+	# must share Patron
+	suzerain ?= $SCHEME_OWNER$.suzerain
+	# AI only act against actual trade rivals
+	$SCHEME_OWNER$ ?= {
+		trigger_if = {
+			limit = { is_ai = yes }
+			any_potential_trade_rival_on_routes = { this = scope:disruptee_temp }
 		}
 	}
 }
@@ -2367,6 +2671,83 @@ has_existing_loan_from_with_instrument_trigger = {
 	}
 }
 
+gdp_loan_money_builder_borrower_trigger = {
+	gdp_loan_money_builder_wants_gold_trigger = yes
+}
+
+gdp_loan_money_warmonger_borrower_trigger = {
+	gdp_loan_money_warmonger_wants_gold_trigger = yes
+	is_at_war = no
+}
+
+# Personality plus a reason to want more gold. Does not require an active war or building project.
+gdp_loan_money_warmonger_wants_gold_trigger = {
+	ai_has_warlike_personality = yes
+	has_treasury = no
+	war_chest_gold < war_chest_gold_maximum
+}
+
+gdp_loan_money_builder_wants_gold_trigger = {
+	has_treasury = no
+	gold < major_gold_value
+	OR = {
+		ai_has_pious_builder_personality = yes
+		ai_has_economical_boom_personality = yes
+	}
+	NOT = { government_has_flag = government_is_nomadic }
+}
+
+# A claim they are already pressing, and they are free to start that war.
+gdp_loan_money_wants_war_trigger = {
+	ai_has_warlike_personality = yes
+	has_treasury = no
+	is_at_war = no
+	save_temporary_scope_as = loan_borrower_temp
+	any_claim = {
+		pressed = yes
+		is_landless_type_title = no
+		holder ?= {
+			NOR = {
+				this = scope:loan_borrower_temp
+				target_is_liege_or_above = scope:loan_borrower_temp
+			}
+		}
+	}
+}
+
+gdp_loan_money_wants_building_trigger = {
+	has_treasury = no
+	NOT = { government_has_flag = government_is_nomadic }
+	OR = {
+		ai_has_pious_builder_personality = yes
+		ai_has_economical_boom_personality = yes
+	}
+	any_held_title = {
+		title_tier = county
+		title_province = { free_building_slots > 0 }
+	}
+}
+
+gdp_loan_money_eligible_borrower_trigger = {
+	OR = {
+		gold <= gdp_loan_money_debt_threshold_value
+		gdp_loan_money_warmonger_borrower_trigger = yes
+		gdp_loan_money_builder_borrower_trigger = yes
+	}
+}
+
+# Playable rulers the loan interaction can be sent to. $LENDER$ is the merchant.
+gdp_loan_money_action_candidate_trigger = {
+	this != $LENDER$
+	is_playable_character = yes
+	is_landed_or_landless_administrative = yes
+	gdp_loan_money_eligible_borrower_trigger = yes
+	gdp_merchant_diplo_range_trigger = {
+		TARGET = this
+		MERCHANT = $LENDER$
+	}
+}
+
 # Make a Request options, minus the mutual-exclusion all_false checks.
 # Evaluated with interaction scopes: actor = merchant, recipient = patron.
 patron_request_competitiveness_available_trigger = {
@@ -2427,7 +2808,6 @@ patron_request_marriage_candidate_has_match_trigger = {
 }
 
 patron_request_marriage_available_trigger = {
-	scope:actor.short_term_gold >= merchant_marriage_gold_value
 	custom_tooltip = {
 		text = patron_request_interaction.request_marriage.no_match
 		scope:recipient = {
@@ -2473,7 +2853,7 @@ merchant_is_silk_road_participant_trigger = {
 }
 
 trade_market_has_entrepot_district_trigger = {
-	trade_market_owner.duchy = {
+	trade_market_capital.duchy = {
 		any_de_jure_county = {
 			any_county_province = { province_has_district = entrepot_location_district }
 		}
@@ -2488,7 +2868,7 @@ gdp_entrepot_trade_opportunity_location_available_trigger = {
 
 # Scope: trade market
 gdp_entrepot_trade_opportunity_market_available_trigger = {
-	trade_market_owner.duchy = {
+	trade_market_capital.duchy = {
 		any_de_jure_county = {
 			any_county_province = {
 				gdp_entrepot_trade_opportunity_location_available_trigger = { MERCHANT = $MERCHANT$ }
@@ -2502,6 +2882,36 @@ patron_request_any_option_available_trigger = {
 		patron_request_competitiveness_available_trigger = yes
 		patron_request_marriage_available_trigger = yes
 		patron_request_hunt_available_trigger = yes
+	}
+}
+
+patron_request_send_option_selected_trigger = {
+	calc_true_if = {
+		amount = 1
+		scope:request_competitiveness = yes
+		scope:request_marriage = yes
+		scope:request_merchant_hunt = yes
+	}
+}
+
+merchant_patron_request_send_option_selected_trigger = {
+	calc_true_if = {
+		amount = 1
+		scope:request_gold = yes
+		scope:fund_maa = yes
+		scope:fund_mercenaries = yes
+		scope:fund_buildings = yes
+	}
+}
+
+merchant_ransom_send_option_selected_trigger = {
+	calc_true_if = {
+		amount = 1
+		scope:extortionate_gold = yes
+		scope:extortionate_half_gold = yes
+		scope:gold = yes
+		scope:half_gold = yes
+		scope:hook = yes
 	}
 }
 
@@ -2682,7 +3092,7 @@ gdp_tgf_county_held_by_root_or_ai_trigger = {
 
 gdp_ai_can_monopolize_market_trigger = {
 	can_create_trade_monopoly = { trade_good_category = $CATEGORY$ }
-	trade_market_owner.county.holder ?= {
+	trade_market_owner ?= {
 		is_ai = yes
 		NOT = {
 			any_liege_or_above = { is_ai = no }
@@ -2852,7 +3262,7 @@ gdp_ai_monopoly_purpose_category_trigger = {
 			}
 		}
 	}
-}
+} 
 
 gdp_ai_monopoly_trade_specialization_category_trigger = {
 	OR = {
@@ -3066,5 +3476,282 @@ merchant_trade_hook_from_sponsor_trigger = {
 		has_variable = merchant_sponsor_hook_payer
 		var:merchant_sponsor_hook_payer = scope:actor
 		has_variable = merchant_sponsor_hook_gold
+	}
+}
+
+gdp_eligible_for_merchant_legacy_trigger = {
+	has_gdp_dlc_trigger = yes
+	OR = {
+		game_rule_unrestricted_dynasty_legacies_trigger = yes
+		dynasty = {
+			OR = {
+				dynast = {
+					government_has_flag = government_is_merchant
+				}
+				has_dynasty_perk = gdp_merchant_legacy_1
+			}
+		}
+	}
+}
+
+gdp_challenge_competitor_route_trigger = {
+	has_trader = yes
+	current_capacity < max_capacity
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+		gdp_market_competitiveness_contested_trigger = { ROUTE_OWNER = root }
+		NOR = {
+			has_competitiveness_modifier_for_character = {
+				character = root
+				modifier = gdp_challenge_competitor_trade_opportunity_success_critical_modifier
+			}
+			has_competitiveness_modifier_for_character = {
+				character = root
+				modifier = gdp_challenge_competitor_trade_opportunity_success_modifier
+			}
+			has_competitiveness_modifier_for_character = {
+				character = root
+				modifier = gdp_challenge_competitor_trade_opportunity_failure_modifier
+			}
+		}
+	}
+}
+
+gdp_promote_goods_route_trigger = {
+	has_trader = yes
+	NOT = { has_variable = promote_goods_trade_opportunity_active }
+	save_temporary_scope_as = promote_goods_route_check
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+		save_temporary_scope_as = promote_goods_market_check
+		scope:promote_goods_route_check = {
+			trade_route_selling_any_good_in_market_trigger = { MARKET = scope:promote_goods_market_check }
+		}
+	}
+}
+
+gdp_market_investment_route_trigger = {
+	has_trader = yes
+	NOT = { has_trade_route_modifier = gdp_market_investment_trade_opportunity_capacity_modifier }
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+		# Do not run Encourage Investment against a player county holder.
+		trade_market_capital.county.holder = { is_ai = yes }
+	}
+}
+
+gdp_exploit_upheaval_route_trigger = {
+	has_trader = yes
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+		exploit_upheaval_market_modifier_trigger = yes
+	}
+}
+
+gdp_support_guilds_route_trigger = {
+	has_trader = yes
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+	}
+}
+
+gdp_seek_debtors_route_trigger = { # same as above but separate in case of future changes
+	has_trader = yes
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+	}
+}
+
+gdp_sabotage_competition_route_trigger = {
+	has_trader = yes
+	current_capacity < max_capacity
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+		gdp_market_competitiveness_contested_trigger = { ROUTE_OWNER = root }
+	}
+}
+
+gdp_build_category_connections_route_trigger = {
+	has_trader = yes
+	trade_route_owner = { save_temporary_scope_as = merchant_temp }
+	any_traded_good = {
+		any_trade_category = {
+			has_trade_good_category_xp_track = yes
+			save_temporary_scope_as = category_temp
+			"scope:merchant_temp.primary_title.trade_good_category_level(scope:category_temp)" < 55
+		}
+	}
+	any_trade_market_on_route = {
+		trade_market_capital.title_province = { gdp_contract_location_outside_own_realm_trigger = { MERCHANT = root } }
+	}
+}
+
+gdp_disrupt_charter_route_trigger = {
+	has_trader = yes
+	trade_route_owner = { save_temporary_scope_as = merchant_temp }
+	any_trade_market_on_route = {
+		any_character_in_market = {
+			is_landless_merchant = yes
+			any_held_title = {
+				is_target_in_global_variable_list = {
+					name = merchants_tally
+					target = this
+				}
+			}
+			disrupt_charter_trade_opportunity_target_trigger = { SCHEME_OWNER = scope:merchant_temp }
+		}
+	}
+}
+
+gdp_entrepot_buy_sell_route_trigger = {
+	has_trader = yes
+	NOR = {
+		has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_success_modifier
+		has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_success_critical_modifier
+		has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_failure_modifier
+		has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_success_modifier
+		has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_success_critical_modifier
+		has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_failure_modifier
+	}
+	save_temporary_scope_as = entrepot_route_check
+	any_trade_market_on_route = {
+		gdp_entrepot_trade_opportunity_market_available_trigger = { MERCHANT = root }
+		save_temporary_scope_as = entrepot_market_check
+		scope:entrepot_route_check = {
+			OR = {
+				AND = {
+					exists = scope:entrepot_buy_allowed
+					trade_route_buying_any_good_in_market_trigger = { MARKET = scope:entrepot_market_check }
+				}
+				AND = {
+					exists = scope:entrepot_sell_allowed
+					trade_route_selling_any_good_in_market_trigger = { MARKET = scope:entrepot_market_check }
+				}
+			}
+		}
+	}
+}
+
+gdp_entrepot_buy_route_trigger = {
+	has_trader = yes
+	NOR = {
+		has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_success_modifier
+		has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_success_critical_modifier
+		has_trade_route_modifier = gdp_entrepot_buy_trade_opportunity_failure_modifier
+	}
+	save_temporary_scope_as = entrepot_route_check
+	any_trade_market_on_route = {
+		gdp_entrepot_trade_opportunity_market_available_trigger = { MERCHANT = root }
+		save_temporary_scope_as = entrepot_market_check
+		scope:entrepot_route_check = {
+			trade_route_buying_any_good_in_market_trigger = { MARKET = scope:entrepot_market_check }
+		}
+	}
+}
+
+gdp_entrepot_sell_route_trigger = {
+	has_trader = yes
+	NOR = {
+		has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_success_modifier
+		has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_success_critical_modifier
+		has_trade_route_modifier = gdp_entrepot_sell_trade_opportunity_failure_modifier
+	}
+	save_temporary_scope_as = entrepot_route_check
+	any_trade_market_on_route = {
+		gdp_entrepot_trade_opportunity_market_available_trigger = { MERCHANT = root }
+		save_temporary_scope_as = entrepot_market_check
+		scope:entrepot_route_check = {
+			trade_route_selling_any_good_in_market_trigger = { MARKET = scope:entrepot_market_check }
+		}
+	}
+}
+
+gdp_negotiate_tolls_route_trigger = {
+	has_trader = yes
+	trade_route_owner = { save_temporary_scope_as = merchant_temp }
+	any_trade_market_on_route = {
+		pays_any_tolls_in_market_without_exception_trigger = { CHARACTER = scope:merchant_temp }
+		trade_market_capital.title_province = {
+			gdp_contract_location_outside_own_realm_trigger = { MERCHANT = scope:merchant_temp }
+		}
+		save_temporary_scope_as = market_temp
+		scope:merchant_temp = {
+			NOT = {
+				any_character_task_contract = {
+					OR = {
+						has_task_contract_type = negotiate_tolls
+						has_task_contract_type = smuggle_goods
+					}
+					task_contract_location.barony.trade_market = scope:market_temp
+				}
+			}
+		}
+	}
+}
+
+gdp_smuggle_goods_route_trigger = { # same as above but separate in case of future changes
+	has_trader = yes
+	trade_route_owner = { save_temporary_scope_as = merchant_temp }
+	any_trade_market_on_route = {
+		save_temporary_scope_as = market_temp
+		pays_any_tolls_in_market_without_exception_trigger = { CHARACTER = scope:merchant_temp }
+		scope:merchant_temp = {
+			NOT = {
+				any_character_task_contract = {
+					OR = {
+						has_task_contract_type = negotiate_tolls
+						has_task_contract_type = smuggle_goods
+					}
+					task_contract_location.barony.trade_market = scope:market_temp
+				}
+			}
+		}
+	}
+}
+
+gdp_silk_road_network_route_trigger = {
+	has_trader = yes
+	NOR = {
+		has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_success_modifier
+		has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_success_critical_modifier
+		has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_failure_modifier
+		has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_modifier
+		has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_critical_modifier
+		has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_failure_modifier
+	}
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+		is_target_in_global_variable_list = {
+			name = silk_road_markets
+			target = this
+		}
+	}
+}
+
+gdp_silk_road_caravan_route_trigger = {
+	has_trader = yes
+	NOR = {
+		has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_modifier
+		has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_critical_modifier
+		has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_failure_modifier
+	}
+	any_trade_market_on_route = {
+		gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
+		is_target_in_global_variable_list = {
+			name = silk_road_markets
+			target = this
+		}
+	}
+}
+
+gdp_is_using_monopoly_trigger = {
+	any_trade_route = {
+		any_trade_market_on_route = { this = $MONOPOLY$.monopoly_trade_market }
+		trigger_if = {
+			limit = {
+				$MONOPOLY$ ?= { is_complete_monopoly = no }
+			}
+			any_traded_good = { has_category = $MONOPOLY$.monopoly_trade_good_category }
+		}
 	}
 }

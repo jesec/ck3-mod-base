@@ -189,6 +189,29 @@ template Animation_Pulse_Alpha
     }
 }
 
+template Animation_Pulse_Alpha_Deep
+{
+    state = {
+        trigger_on_create = yes
+
+        name = max
+        next = min
+        duration = 0.8
+        using = Animation_Curve_Default
+
+        alpha = 0.8
+    }
+
+    state = {
+        name = min
+        next = max
+        duration = 1.4
+        using = Animation_Curve_Default
+
+        alpha = 0.05
+    }
+}
+
 template Animation_Pulse_Alpha_Fast
 {
     state = {

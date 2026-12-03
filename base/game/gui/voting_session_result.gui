@@ -52,13 +52,6 @@ types VotingResultTypes
 						text_label_center = {
 							text = "VOTING_SESSION_RESULT_WINDOW_APPROVALS"
 						}
-
-						text_multi = {
-							text = "VOTING_SESSION_RESULT_MEMBERS_APPROVE_DESC"
-							default_format = "#weak"
-							autoresize = yes
-							max_width = 300
-						}
 					}
 
 					blockoverride "member_datamodel" {
@@ -67,7 +60,12 @@ types VotingResultTypes
 
 					blockoverride "member_item" {
 						item = {
-							widget_session_approve_voter = {}
+							assembly_voting_member_item = {
+								blockoverride "member_vote_text" {
+									tooltip = "[Character.GetAiLawApprovalDesc( VotingSessionResultWindow.GetResultProposedLaw )]"
+									text = "VOTING_SESSION_RESULT_APPROVED"
+								}
+							}
 						}
 					}
 				}
@@ -96,6 +94,7 @@ types VotingResultTypes
 					minimumsize = { 600 200 }
 					using = Background_Law_Illustration
 
+					blockoverride "substituted_law" {}
 					blockoverride "law_datacontext" {
 						datacontext = "[VotingSessionResultWindow.GetResultProposedLaw]"
 					}
@@ -113,13 +112,6 @@ types VotingResultTypes
 						text_label_center = {
 							text = "VOTING_SESSION_RESULT_WINDOW_REJECTIONS"
 						}
-
-						text_multi = {
-							text = "VOTING_SESSION_RESULT_MEMBERS_REJECT_DESC"
-							default_format = "#weak"
-							autoresize = yes
-							max_width = 300
-						}
 					}
 
 					blockoverride "member_datamodel" {
@@ -128,8 +120,13 @@ types VotingResultTypes
 
 					blockoverride "member_item" {
 						item = {
-							widget_session_reject_voter = {}
-						}
+							assembly_voting_member_item = {
+								blockoverride "member_vote_text" {
+									tooltip = "[Character.GetAiLawApprovalDesc( VotingSessionResultWindow.GetResultProposedLaw )]"
+									text = "VOTING_SESSION_RESULT_REJECTED"
+								}
+							}
+						}	
 					}
 				}
 			}
@@ -168,28 +165,6 @@ types VotingResultTypes
 				onclick = "[VotingSessionResultWindow.Close]"
 
 				text = "VOTING_SESSION_RESULT_WINDOW_CLEAR_RESULT"
-			}
-		}
-	}
-
-	type widget_session_approve_voter = widget_assembly_member_approve {
-		blockoverride "member_vote_label" {
-			text_single = {
-				margin_right = 45
-				margin_bottom = 20
-				max_width = 180
-				text = "VOTING_SESSION_RESULT_APPROVED"
-			}
-		}
-	}
-
-	type widget_session_reject_voter = widget_assembly_member_disapprove {
-		blockoverride "member_vote_label" {
-			text_single = {
-				margin_right = 45
-				margin_bottom = 20
-				max_width = 180
-				text = "VOTING_SESSION_RESULT_REJECTED"
 			}
 		}
 	}

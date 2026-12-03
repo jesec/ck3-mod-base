@@ -251,6 +251,16 @@ scheme_prep_pick_best_stance = {
 		}
 		animation = marshal
 	}
+	## Title, faith and culture targets cannot be compared with characters below.
+	triggered_animation = {
+		trigger = {
+			NOT = { this = root }
+			scope:scheme = {
+				NOT = { is_scheme_target_type = character }
+			}
+		}
+		animation = personality_bold
+	}
 	# Scheme Target.
 	## Seduce/Elope/Court.
 	### You're enemies.

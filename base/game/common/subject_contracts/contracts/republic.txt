@@ -68,7 +68,7 @@
 					}
 				}
 				else = { # Everyone else
-					value = 0.4
+					value = 0.2
 				}
 
 				# If the liege's culture makes republics pay more, increase taxes accordingly
@@ -81,7 +81,7 @@
 							primary_title.tier >= tier_county
 						}
 					}
-					add = 0.1
+					add = 0.05
 				}
 
 				# Pay more if liege has unlocked relevant legacy perk(s)
@@ -91,7 +91,7 @@
 							has_dynasty_perk = fp2_urbanism_legacy_3
 						}
 					}
-					add = 0.15
+					add = gdp_republic_dedicated_contributors_tax_value
 				}
 			}
 			contribution_desc = {
@@ -519,7 +519,7 @@ republic_government_war_aids = {
 					add = gdp_republic_government_war_aids_enforced_value
 				}
 				else = {
-					add = -1
+					add = gdp_republic_government_war_aids_peace_value
 				}
 			}
 			subject_opinion = -10

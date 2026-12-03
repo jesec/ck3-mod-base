@@ -18,23 +18,13 @@
 			has_character_flag = trade_opportunity_cooldown_silk_road_network
 		}
 		merchant_is_silk_road_participant_trigger = yes
-		any_trade_route = {
-			has_trader = yes
-			NOR = {
-				has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_success_modifier
-				has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_success_critical_modifier
-				has_trade_route_modifier = gdp_silk_road_network_trade_opportunity_failure_modifier
-				has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_modifier
-				has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_critical_modifier
-				has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_failure_modifier
-			}
-			any_trade_market_on_route = {
-				gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-				is_target_in_global_variable_list = {
-					name = silk_road_markets
-					target = this
-				}
-			}
+		# Route
+		trigger_if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { gdp_silk_road_network_route_trigger = yes }
+		}
+		trigger_else = {
+			any_trade_route = { gdp_silk_road_network_route_trigger = yes }
 		}
 	}
 
@@ -57,7 +47,7 @@
 		var:task_contract_route ?= {
 			trader ?= root.task_contract_employer
 			any_trade_market_on_route = {
-				trade_market_owner.title_province = root.task_contract_location
+				trade_market_capital.title_province = root.task_contract_location
 				is_target_in_global_variable_list = {
 					name = silk_road_markets
 					target = this
@@ -172,20 +162,13 @@ silk_road_caravan = { # PAIRED: silk_road_network
 			has_character_flag = trade_opportunity_cooldown_silk_road_caravan
 		}
 		merchant_is_silk_road_participant_trigger = yes
-		any_trade_route = {
-			has_trader = yes
-			NOR = {
-				has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_modifier
-				has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_success_critical_modifier
-				has_trade_route_modifier = gdp_silk_road_caravan_trade_opportunity_failure_modifier
-			}
-			any_trade_market_on_route = {
-				gdp_trade_opportunity_market_on_route_destination_available_trigger = { MERCHANT = root }
-				is_target_in_global_variable_list = {
-					name = silk_road_markets
-					target = this
-				}
-			}
+		# Route
+		trigger_if = {
+			limit = { exists = var:trade_route_to_populate }
+			var:trade_route_to_populate = { gdp_silk_road_caravan_route_trigger = yes }
+		}
+		trigger_else = {
+			any_trade_route = { gdp_silk_road_caravan_route_trigger = yes }
 		}
 	}
 
@@ -209,7 +192,7 @@ silk_road_caravan = { # PAIRED: silk_road_network
 		var:task_contract_market ?= {
 			trader ?= root.task_contract_employer
 			any_trade_market_on_route = {
-				trade_market_owner.title_province = root.task_contract_location
+				trade_market_capital.title_province = root.task_contract_location
 				is_target_in_global_variable_list = {
 					name = silk_road_markets
 					target = this

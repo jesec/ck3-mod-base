@@ -1132,10 +1132,15 @@ overthrow_regent_scheme_interaction_actor_stress_effect = {
 			compassionate = major_stress_impact_gain
 			just = major_stress_impact_gain
 			loyal = major_stress_impact_gain
+			disloyal = major_stress_impact_loss
 		}
 		if = {
 			limit = { has_trait = loyal }
 			custom_tooltip = overthrow_regent_scheme_interaction_actor_stress_effect.tt.loyal.remove_loyal
+		}
+		if = {
+			limit = { has_trait = disloyal }
+			custom_tooltip = overthrow_regent_scheme_interaction_actor_stress_effect.tt.disloyal.remove_loyal
 		}
 	}
 	## Lose stress if current diarch is disloyal.
@@ -1152,24 +1157,6 @@ overthrow_regent_scheme_interaction_actor_stress_effect = {
 		if = {
 			limit = { has_trait = loyal }
 			custom_tooltip = overthrow_regent_scheme_interaction_actor_stress_effect.tt.loyal.remove_disloyal
-		}
-	}
-	# Disloyal stress.
-	## Disloyals don't care if they unseat another disloyal character enough to stress about it, even if they're a bit less likely to do it.
-	## Lose stress if current diarch is loyal.
-	else_if = {
-		limit = {
-			scope:recipient = { diarch_loyalty >= diarch_loyalty_visibly_loyal_threshold }
-		}
-		stress_and_fulfillment_impact = {
-			disloyal = major_stress_impact_loss
-			honest = medium_stress_impact_loss
-			compassionate = major_stress_impact_loss
-			just = major_stress_impact_loss
-		}
-		if = {
-			limit = { has_trait = disloyal }
-			custom_tooltip = overthrow_regent_scheme_interaction_actor_stress_effect.tt.disloyal.remove_loyal
 		}
 	}
 	# Else, standard.
